@@ -56,48 +56,72 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      background-color: var(--bg-page);
+      min-height: 100%;
+      background-color: var(--bg-app);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
       font-size: 14px;
       line-height: 1.45;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     /* =========================================================================
-       App Shell: Mobile Fullscreen / Desktop Phone Card
+       App Shell: Mobile Native Scroll / Desktop Phone Card
        ========================================================================= */
     .app-viewport {
       width: 100%;
-      height: 100%;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
     }
 
     .app-shell {
       width: 100%;
       max-width: 440px;
-      height: 100%;
-      max-height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-app);
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow: hidden;
+    }
+
+    .top-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-shrink: 0;
+      background-color: var(--bg-card);
     }
 
     @media (min-width: 480px) {
+      html, body {
+        height: 100%;
+        background-color: var(--bg-page);
+        overflow: hidden;
+      }
       .app-viewport {
+        height: 100%;
+        height: 100dvh;
+        min-height: 0;
+        align-items: center;
         padding: 16px;
       }
       .app-shell {
+        min-height: 0;
         height: min(860px, 100%);
+        max-height: 100%;
         border-radius: 24px;
         border: 1px solid var(--border-light);
         box-shadow: var(--shadow-app);
+        overflow: hidden;
+      }
+      .top-sticky {
+        position: static;
       }
     }
 
@@ -274,14 +298,26 @@
        3. Main Content Stage
        ========================================================================= */
     .main-stage {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 9px 11px 12px 11px;
+      flex: 1 0 auto;
+      padding: 9px 11px 16px 11px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .main-stage > * {
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 480px) {
+      .main-stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        padding: 9px 11px 12px 11px;
+      }
     }
 
     .scene-header {
@@ -795,11 +831,20 @@
        4. Fixed Bottom Dynamic Verdict Bar
        ========================================================================= */
     .bottom-dock {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
       flex-shrink: 0;
       background-color: var(--bg-card);
       border-top: 1px solid var(--border-light);
       padding: 9px 11px calc(9px + env(safe-area-inset-bottom, 0px)) 11px;
       box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (min-width: 480px) {
+      .bottom-dock {
+        position: static;
+      }
     }
 
     .verdict-card {
@@ -936,14 +981,14 @@
        Modals (闹钟/防线 & 祖训/熔断) + Toast
        ========================================================================= */
     .modal-backdrop {
-      position: absolute;
+      position: fixed;
       inset: 0;
       background-color: rgba(15, 23, 42, 0.5);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 50;
-      padding: 10px;
+      padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px;
     }
 
     .modal-backdrop.open {
@@ -953,13 +998,27 @@
 
     .modal-sheet {
       width: 100%;
+      max-width: 420px;
       background-color: var(--bg-card);
       border-radius: var(--radius-lg);
       padding: 14px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
-      max-height: 84%;
+      max-height: 84vh;
+      max-height: 84dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       animation: slideUp 0.18s ease;
+    }
+
+    @media (min-width: 480px) {
+      .modal-backdrop {
+        position: absolute;
+        padding: 10px;
+      }
+      .modal-sheet {
+        max-height: 84%;
+      }
     }
 
     .modal-header {
@@ -1035,8 +1094,8 @@
     }
 
     .toast {
-      position: absolute;
-      top: 56px;
+      position: fixed;
+      top: calc(56px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background-color: #0F172A;
@@ -1052,6 +1111,13 @@
       white-space: nowrap;
     }
 
+    @media (min-width: 480px) {
+      .toast {
+        position: absolute;
+        top: 56px;
+      }
+    }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -1065,6 +1131,7 @@
   <div class="app-viewport">
     <div class="app-shell">
 
+      <div class="top-sticky">
       <!-- =================================================================
            1. Top Compact Header
            ================================================================= -->
@@ -1107,6 +1174,7 @@
           <span class="tab-label">日线绿</span>
         </button>
       </nav>
+      </div>
 
       <!-- =================================================================
            3. Active Scenario Stage
@@ -1981,6 +2049,8 @@
             state.activeTab = target;
             renderTabs();
             renderStage();
+            mainStage.scrollTop = 0;
+            window.scrollTo(0, 0);
           }
         });
       });
