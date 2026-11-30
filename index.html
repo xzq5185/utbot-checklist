@@ -480,10 +480,18 @@
       color: var(--sell-accent);
     }
 
+    .tab-btn.tab-warn {
+      border-color: var(--warn-border);
+      background-color: #FFFDF5;
+    }
+    .tab-btn.tab-warn .tab-code-row {
+      color: var(--warn-dark);
+    }
+
     .tab-btn.active-warn {
       background-color: var(--warn-bg);
       border-color: var(--warn-accent);
-      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.18);
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.22);
     }
     .tab-btn.active-warn .tab-code-row,
     .tab-btn.active-warn .tab-label {
@@ -1555,7 +1563,7 @@
           D: [false, false, false],
           E: [false],
           US_A: [false, false, false, false],
-          US_B: [false, false, false],
+          US_B: [false, false, false, false, false],
           US_C: [false, false],
           US_D: [false, false],
           US_E: [false, false, false, false]
@@ -1645,7 +1653,7 @@
           theme: 'buy',
           items: [
             '仅看 <span class="hl-num">RTH</span> 常规盘日线，<span class="hl-num">UT Bot (10, 2, false)</span> 收盘确认<span class="hl-red">翻红</span>',
-            '股价已站稳日线 <span class="hl-num">MA20</span> 上方（<span class="hl-num">MA20</span> 下方假翻红一律无视）',
+            '股价已站稳日线 <span class="hl-num">MA20</span> 上方（<span class="hl-num">MA20</span> 下方假翻红一律无视，博反弹请切 <span class="hl-num">Tab E</span>）',
             '距离财报日 <span class="hl-num">&gt; 2</span> 个交易日',
             '昨日翻红阳线涨幅 <span class="hl-num">≤ 6%</span>，且 <span class="hl-num">22:45</span> 未大幅高开（<span class="hl-num">&lt; 3%</span>）'
           ]
@@ -1658,9 +1666,11 @@
           time: '22:45–23:15',
           theme: 'buy',
           items: [
-            '<span class="hl-red">严禁市价追高</span>',
-            '在「昨日大阳线 <span class="hl-num">50%</span> 中点」或「<span class="hl-num">UT Bot</span> 翻红转折价」挂当日有效限价买单',
-            '挂完关软件睡觉，接不到直接放它走，绝不追单'
+            '<span class="hl-warn">【总开关】</span>仅看 <span class="hl-num">RTH</span> 常规盘日线，<span class="hl-num">UT Bot (10, 2, false)</span> 收盘确认<span class="hl-red">翻红</span>',
+            '<span class="hl-warn">【总开关】</span>股价已站稳日线 <span class="hl-num">MA20</span> 上方（<span class="hl-num">MA20</span> 下方假翻红无视，博反弹请切 <span class="hl-num">Tab E</span>）',
+            '<span class="hl-warn">【总开关】</span>距离财报日 <span class="hl-num">&gt; 2</span> 个交易日',
+            '<span class="hl-warn">【分流条件】</span>昨日翻红阳线 <span class="hl-num">&gt; 6%</span>，或今晚 <span class="hl-num">22:45</span> 已高开 <span class="hl-num">&gt; 3%</span>',
+            '<span class="hl-warn">【挂单执行】</span>在「昨日大阳线 <span class="hl-num">50%</span> 中点」或「<span class="hl-num">UT Bot</span> 翻红转折价」挂当日有效限价买单，挂完睡觉，接不到直接放它走'
           ]
         },
         C: {
@@ -2008,7 +2018,7 @@
             '<button type="button" class="accordion-trigger" id="btnToggleCalc" data-calc-key="' + calcKey + '" aria-expanded="' + isOpen + '">' +
               '<span class="accordion-trigger-left">' +
                 '<span>美股仓位与以损定仓算账器</span>' +
-                '<span class="accordion-sub">' + subText + '</span>' +
+                '<span class="accordion-sub' + (isBounce ? ' hl-warn' : '') + '">' + subText + '</span>' +
               '</span>' +
               '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
             '</button>' +
@@ -2067,12 +2077,13 @@
         TAB_KEYS.forEach(function (key) {
           const cfg = scenarios[key];
           const isActive = key === activeTab;
+          const baseCls = cfg.theme === 'warn' ? ' tab-warn' : '';
           const activeCls = isActive
             ? (cfg.theme === 'buy' ? ' active-buy' : (cfg.theme === 'warn' ? ' active-warn' : ' active-sell'))
             : '';
           const dotCls = cfg.theme === 'buy' ? 'dot-buy' : (cfg.theme === 'warn' ? 'dot-warn' : 'dot-sell');
           html += (
-            '<button type="button" class="tab-btn' + activeCls + '" data-tab="' + key + '" role="tab" aria-selected="' + isActive + '">' +
+            '<button type="button" class="tab-btn' + baseCls + activeCls + '" data-tab="' + key + '" role="tab" aria-selected="' + isActive + '">' +
               '<span class="tab-code-row"><span class="tab-dot ' + dotCls + '"></span>' + cfg.tabCode + '</span>' +
               '<span class="tab-label">' + cfg.tabLabel + '</span>' +
             '</button>'
@@ -2149,10 +2160,10 @@
           } else if (tab === 'B') {
             html += (
               '<div class="us-notice-box notice-warn">' +
-                '📌 <strong>触发说明：</strong>满足总开关，但昨日阳线 <span class="hl-num">&gt; 6%</span> 或今晚 <span class="hl-num">22:45</span> 已高开 <span class="hl-num">&gt; 3%</span>，切入路径 B 挂单接回踩。' +
+                '⏰ <strong>执行窗口：</strong><span class="hl-num">22:45～23:15</span>（夏令时 <span class="hl-num">21:45～22:15</span>），<strong class="hl-red">严禁市价追高</strong>。' +
               '</div>'
             );
-            html += buildChecklistHTML('US_B', cfg.items, 'buy', '执行动作逐项打勾确认');
+            html += buildChecklistHTML('US_B', cfg.items, 'buy', '动手前 5 条逐项打勾确认');
             html += buildUsSizingCalcHTML('B', 20);
           } else if (tab === 'C') {
             html += buildChecklistHTML('US_C', cfg.items, 'sell', '持仓触发哪条即勾选对应动作');
