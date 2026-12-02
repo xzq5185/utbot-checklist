@@ -2555,10 +2555,20 @@
             html += buildGainCardHTML();
             html += buildChecklistHTML('CN_A', cfg.items, 'buy', '当日首次翻红 · 准入条件勾选');
             html += buildCnComboCalcHTML('A');
+            html += (
+              '<div class="us-notice-box notice-info">' +
+                '💡 <strong>超限分流：</strong>若首日大阳（超涨幅红线）或现价距红线止损 <strong><span class="hl-num">&gt; 8%</span></strong>，直接放弃追高，切去观察 <strong><span class="hl-num">Tab B</span></strong> 等“以横代跌”。' +
+              '</div>'
+            );
           } else if (tab === 'B') {
             html += (
               '<div class="us-notice-box notice-warn">' +
                 '⏰ <strong>执行窗口：</strong><span class="hl-num">14:50</span> 尾盘出信号直接一次性买满 <span class="hl-num">20%</span>；盘中整点（<span class="hl-num">10:30/11:30/14:00</span>）默认先买 <span class="hl-num">10%</span> 拿先手，<span class="hl-num">14:50</span> 不回落破位再补 <span class="hl-num">10%</span>（仅当板块/大盘强共振 + 当根 1H 倍量饱满 + 距红线止损 <span class="hl-num">≤ 4%～5%</span> 时，才允许整点一次买满 <span class="hl-num">20%</span>）。' +
+              '</div>'
+            );
+            html += (
+              '<div class="us-notice-box notice-info">' +
+                '🧭 <strong>强势不回调（以横代跌）处理：</strong>错过大阳后若标的在高位缩量横盘 <span class="hl-num">2～4</span> 天不深调，耐心等下方 <strong>UT Bot 日线红线自己爬上来</strong>把止损距离压缩到 <strong><span class="hl-num">≤ 8%</span></strong>，再等 <strong><span class="hl-num">1H</span> 经历洗盘翻绿并重新放量翻红</strong>时进场；绝不在止损 <span class="hl-num">&gt; 8%</span> 时提前硬追。' +
               '</div>'
             );
             html += buildGainCardHTML();
