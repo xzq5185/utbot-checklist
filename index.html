@@ -177,7 +177,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -186,21 +186,27 @@
       border: 1px solid var(--border-light);
       background-color: #F8FAFC;
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 6px 8px;
+      padding: 5px 6px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
-      min-height: 32px;
+      min-height: 30px;
       white-space: nowrap;
       transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
     .modal-btn:active {
       transform: scale(0.96);
+    }
+
+    .modal-btn.btn-screener {
+      color: #0369A1;
+      background-color: #F0F9FF;
+      border-color: #BAE6FD;
     }
 
     .modal-btn.btn-alarm {
@@ -213,6 +219,190 @@
       color: var(--buy-dark);
       background-color: var(--buy-bg);
       border-color: var(--buy-border);
+    }
+
+    /* Regime Valve (Dual-ChiNext/STAR50 Market Switch in Rules Modal) */
+    .regime-box {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-med);
+      background-color: #F8FAFC;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+
+    .regime-title {
+      margin: 0 0 6px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .regime-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .regime-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .regime-row {
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      border: 1px solid var(--border-light);
+      border-left-width: 4px;
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: #334155;
+    }
+
+    .regime-row.light-green {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      border-left-color: #059669;
+    }
+
+    .regime-row.light-yellow {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: var(--warn-accent);
+    }
+
+    .regime-row.light-red {
+      background-color: var(--buy-bg);
+      border-color: var(--buy-border);
+      border-left-color: var(--buy-accent);
+    }
+
+    /* Screener 4-Step Funnel SOP Modal */
+    .sop-boundary-bar {
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--warn-dark);
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      margin-bottom: 9px;
+    }
+
+    .sop-step-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background-color: #FFFFFF;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sop-step-card.checked {
+      border-color: #38BDF8;
+      background-color: #F0F9FF;
+    }
+
+    .sop-step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .sop-step-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid var(--border-med);
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .sop-step-check svg {
+      width: 12px;
+      height: 12px;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.15s ease;
+    }
+
+    .sop-step-card.checked .sop-step-check {
+      background-color: #0284C7;
+      border-color: #0284C7;
+    }
+
+    .sop-step-card.checked .sop-step-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sop-step-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .sop-step-list {
+      margin: 0;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: #334155;
+      list-style: none;
+    }
+
+    .sop-step-list li {
+      position: relative;
+    }
+
+    .sop-footer {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sop-progress-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .sop-reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-med);
+      background-color: #F8FAFC;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .sop-reset-btn:active {
+      transform: scale(0.96);
     }
 
     /* =========================================================================
@@ -1706,6 +1896,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" class="modal-btn btn-screener" id="btnOpenScreener">🔍 选股</button>
           <button type="button" class="modal-btn btn-alarm" id="btnOpenAlarm">闹钟/防线</button>
           <button type="button" class="modal-btn btn-rules" id="btnOpenRules">祖训/熔断</button>
         </div>
@@ -1834,6 +2025,26 @@
             <h2 class="modal-title" id="rulesTitle">交易祖训 &amp; 连亏熔断（最高铁律）</h2>
             <button type="button" class="modal-close" data-close-modal="modalRules" aria-label="关闭">&times;</button>
           </div>
+
+          <div class="regime-box">
+            <p class="regime-title">
+              <span>🚦 双创大盘环境降档阀（跨牛熊保护）</span>
+              <span class="regime-sub">盯 创业板指 / 科创50 日线 MA20</span>
+            </p>
+            <div class="regime-list">
+              <div class="regime-row light-green">
+                🟢 <strong>绿灯（常态 / 进攻）：</strong>创业板指或科创 50 站稳日线 <strong>MA20 上方</strong> &rarr; 满额运行 <strong>3&times;20%（上限 60%）</strong>。
+              </div>
+              <div class="regime-row light-yellow">
+                🟡 <strong>黄灯（熊市 / 退潮降档）：</strong>创业板指与科创 50 <strong>双双跌破日线 MA20 且均线向下压制</strong> &rarr; 哪怕画线选股扫出逆势形态，总持仓上限强制砍至 <strong>1&times;20%</strong>（最多 1 只最强票试探，80% 强制现金）。
+              </div>
+              <div class="regime-row light-red">
+                🔴 <strong>红灯（熊市熔断休眠）：</strong>黄灯降档期间若<strong>连续触发 2 笔止损</strong>，立刻彻底关机空仓休眠，不再博弈熊市逆势股，直到创业板指或科创 50 重新站回日线 MA20 再开机。
+              </div>
+            </div>
+          </div>
+
+          <p class="modal-sec-title">10 条最高铁律</p>
           <div class="info-block blk-buy">
             <p class="info-block-title">1. 严禁亏损补仓</p>
             <p class="info-block-text">40% 现金只做国债逆回购 / 场内货币 ETF，<strong>绝不给下跌套牢的个股摊低成本</strong>；只做右侧顺势接回。</p>
@@ -1873,6 +2084,84 @@
           <div class="info-block blk-buy">
             <p class="info-block-title">10. 时间止损</p>
             <p class="info-block-text">买入后连续 <strong>5～8 个交易日</strong>缩量死横（一直在成本 <strong>-2%～+3%</strong> 之间），不等翻绿，<strong>14:50 主动清仓腾坑位</strong>（卖完起飞绝不后悔）。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           Modal 3: A 股盘后选股「4 步漏斗 SOP」+ 科技细分错开纪律
+           ================================================================= -->
+      <div class="modal-backdrop" id="modalScreener" role="dialog" aria-modal="true" aria-labelledby="screenerTitle">
+        <div class="modal-sheet">
+          <div class="modal-header">
+            <h2 class="modal-title" id="screenerTitle">🔍 A 股盘后选股「4 步漏斗 SOP」</h2>
+            <button type="button" class="modal-close" data-close-modal="modalScreener" aria-label="关闭">&times;</button>
+          </div>
+
+          <div class="sop-boundary-bar">
+            ⚠️ <strong>适用边界：</strong>本策略专为<strong>高波动、高弹性活跃个股</strong>设计；银行、高股息红利等低波慢牛股不适用（切勿套用 <code>1H</code> 滚仓与时间止损）。
+          </div>
+
+          <div class="sop-step-card" data-sop-idx="0" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="sop-step-head">
+              <span class="sop-step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <p class="sop-step-title">第 1 步：画线选股 + ETF 雷达初筛（定形态与方向）</p>
+            </div>
+            <ul class="sop-step-list">
+              <li>• 用看盘软件「画线选股」快速扫描<strong>横盘突破、双底、底部反转、V 型反转</strong>等活跃形态。</li>
+              <li>• 同步核对自选行业 ETF 雷达（日线）：优先锁定<strong>刚站上 MA20 且翻红</strong>，或处于多头中<strong>缩量回踩 MA20</strong> 的强势板块；仍在 MA20 下方阴跌的弱势板块直接跳过。</li>
+            </ul>
+          </div>
+
+          <div class="sop-step-card" data-sop-idx="1" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="sop-step-head">
+              <span class="sop-step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <p class="sop-step-title">第 2 步：日线硬门槛过滤（达标进观察池）</p>
+            </div>
+            <ul class="sop-step-list">
+              <li>• <strong>双多头开关：</strong>股价稳站 <strong>日线 MA20 上方</strong> + 日线 <strong>UT Bot 已翻红</strong>。</li>
+              <li>• <strong>领涨优先：</strong>走势强于或同步于对应行业 ETF（比板块更早站上 MA20 优先，剔除滞涨跟风股）。</li>
+              <li>• <strong>流动性门槛：</strong>日均成交额 <strong>&ge; 5 亿</strong>（优选 5～10 亿以上），过滤无主力资金的冷门小票。</li>
+              <li>• <strong>黑名单检查：</strong>未触发「同票 1D 连损 2 次冷静 2 周」禁令。</li>
+            </ul>
+          </div>
+
+          <div class="sop-step-card" data-sop-idx="2" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="sop-step-head">
+              <span class="sop-step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <p class="sop-step-title">第 3 步：K 线形态定级 + 左看压力位（淘汰垃圾票）</p>
+            </div>
+            <ul class="sop-step-list">
+              <li>🟢 <strong>优先保留：</strong><strong>横盘刚突破（最优）</strong>；<strong>底部反转 / 双底 / V 反刚站上 MA20（次优）</strong>。</li>
+              <li>🔍 <strong>必做动作（左看压力位）：</strong>缩小 K 线扫一眼左侧前高套牢密集区，提前评估盈亏比空间，拒绝一买就撞强压、赔率倒挂的票。</li>
+              <li>❌ <strong>直接划掉：</strong>底部已连涨 <strong>30%～50%</strong> 以上的高位加速横盘票（防派发）；日线翻红超 <strong>5 个交易日</strong>仍在原地缩量死横、无放量突破箱顶迹象的死鱼股。</li>
+            </ul>
+          </div>
+
+          <div class="sop-step-card" data-sop-idx="3" role="checkbox" aria-checked="false" tabindex="0">
+            <div class="sop-step-head">
+              <span class="sop-step-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+              <p class="sop-step-title">第 4 步：分组入池 + 1H 缩量洗盘蹲点（无缝对接开单 Tab）</p>
+            </div>
+            <ul class="sop-step-list">
+              <li>• <strong>组 1「新鲜首红组」&rarr; 对接 Tab A：</strong>刚过箱顶/颈线当日翻红、温和放量、涨幅未超红线（10cm &lt;7% / 20cm &lt;10%）且距日线红线止损 <strong>&le; 8%</strong> &rarr; 直接按 Tab A 决策（注：刚日线清仓 1～3 天内反包的同票禁走此组）。</li>
+              <li>• <strong>组 2「1H 洗盘重点组」&rarr; 对接 Tab B：</strong>针对错过首日大阳、V 反连涨或现价距红线暂时 &gt; 8% 的强势股。切 <strong>1H 周期</strong>，出现 <strong>1H 翻绿（卖出信号）+ 成交量明显萎缩 + 低点稳守日线 MA20 与日线红线上方</strong> &rarr; <strong>⭐标星置顶</strong>；坐等日线红线爬升压进 &le; 8% 且 <strong>1H 重新放量翻红</strong>时按 Tab B 进场。</li>
+              <li>❌ <strong>观察期踢出：</strong>1H 翻绿时若伴随<strong>放巨量长阴砸穿突破阳线实体</strong>，或有效跌破日线 MA20 / 日线红线，判定假突破直接移出自选。</li>
+            </ul>
+          </div>
+
+          <div class="info-block blk-warn" style="margin-top:8px;">
+            <p class="info-block-title">🧩 科技细分与仓位错开纪律</p>
+            <p class="info-block-text">
+              • <strong>观察池不限细分：</strong>看好某个强细分方向可多只同入观察池“赛马”，谁先出标准 1H 缩量洗盘就盯谁。<br />
+              • <strong>实盘 3&times;20% 按科技细分错开：</strong>常态尽量分到 <strong>3 个不同科技细分方向</strong>（如半导体 + 通信 + 算力/机器人），防单产业链突发利空（不强求硬配银行/红利）。<br />
+              • <strong>主线进攻特例：</strong>极强主线同一细分赛道最多允许配 <strong>2 只（40%）</strong>，但必须<strong>错峰买入</strong>（不同日进场，最好第一只已有浮盈安全垫后再进第二只）；<strong>严禁 3 只（60%）全压同一个细分概念</strong>。
+            </p>
+          </div>
+
+          <div class="sop-footer">
+            <span class="sop-progress-text" id="sopProgressText">盘后复盘进度：0 / 4 步</span>
+            <button type="button" class="sop-reset-btn" id="btnResetSop">重置勾选</button>
           </div>
         </div>
       </div>
@@ -2108,6 +2397,7 @@
       const appTitle = document.getElementById('appTitle');
       const badgePrimary = document.getElementById('badgePrimary');
       const badgeSecondary = document.getElementById('badgeSecondary');
+      const btnOpenScreener = document.getElementById('btnOpenScreener');
       const btnOpenAlarm = document.getElementById('btnOpenAlarm');
       const marketButtons = Array.from(document.querySelectorAll('.market-btn'));
       const qqqLookupWrap = document.getElementById('qqqLookupWrap');
@@ -2486,6 +2776,7 @@
         appTitle.textContent = isUS ? 'UT Bot 纯 QQQ 三层仓位' : 'UT Bot 方案2 滚仓检查单';
         badgePrimary.textContent = isUS ? '50底仓 · 30波段 · 20现金' : '3×20% + 40%现金';
         badgeSecondary.textContent = isUS ? 'RTH 10, 2, false + MA20' : '10, 2, false';
+        btnOpenScreener.style.display = isUS ? 'none' : '';
         btnOpenAlarm.style.display = isUS ? 'none' : '';
 
         qqqLookupWrap.classList.toggle('visible', isUS);
@@ -2557,7 +2848,7 @@
             html += buildCnComboCalcHTML('A');
             html += (
               '<div class="us-notice-box notice-info">' +
-                '💡 <strong>超限分流：</strong>若首日大阳（超涨幅红线）或现价距红线止损 <strong><span class="hl-num">&gt; 8%</span></strong>，直接放弃追高，切去观察 <strong><span class="hl-num">Tab B</span></strong> 等“以横代跌”。' +
+                '💡 <strong>超限分流：</strong>若首日大阳（超涨幅红线）或现价距日线红线止损 <strong><span class="hl-num">&gt; 8%</span></strong>，直接放弃追高，切去观察 <strong><span class="hl-num">Tab B</span></strong> 等“以横代跌”。' +
               '</div>'
             );
           } else if (tab === 'B') {
@@ -2568,7 +2859,7 @@
             );
             html += (
               '<div class="us-notice-box notice-info">' +
-                '🧭 <strong>强势不回调（以横代跌）处理：</strong>错过大阳后若标的在高位缩量横盘 <span class="hl-num">2～4</span> 天不深调，耐心等下方 <strong>UT Bot 日线红线自己爬上来</strong>把止损距离压缩到 <strong><span class="hl-num">≤ 8%</span></strong>，再等 <strong><span class="hl-num">1H</span> 经历洗盘翻绿并重新放量翻红</strong>时进场；绝不在止损 <span class="hl-num">&gt; 8%</span> 时提前硬追。' +
+                '🧭 <strong>强势不回调（以横代跌）处理：</strong>错过大阳后若标的在高位缩量横盘 <span class="hl-num">2～4</span> 天不深调，耐心等下方 <strong>UT Bot 日线红线自己爬升</strong>把止损距离压缩到 <strong><span class="hl-num">≤ 8%</span></strong>，再等 <strong><span class="hl-num">1H</span> 经历洗盘翻绿并重新放量翻红</strong>时进场；绝不在止损 <span class="hl-num">&gt; 8%</span> 时提前硬追。' +
               '</div>'
             );
             html += buildGainCardHTML();
@@ -3435,8 +3726,51 @@
         if (el) el.classList.remove('open');
       }
 
+      btnOpenScreener.addEventListener('click', function () { openModal('modalScreener'); });
       btnOpenAlarm.addEventListener('click', function () { openModal('modalAlarm'); });
       document.getElementById('btnOpenRules').addEventListener('click', function () { openModal('modalRules'); });
+
+      // Screener 4-step SOP checklist & reset
+      const sopCards = Array.from(document.querySelectorAll('.sop-step-card'));
+      const sopProgressText = document.getElementById('sopProgressText');
+      const btnResetSop = document.getElementById('btnResetSop');
+      const sopChecks = sopCards.map(function () { return false; });
+
+      function updateSopProgress() {
+        const done = sopChecks.filter(Boolean).length;
+        if (sopProgressText) {
+          sopProgressText.textContent = '盘后复盘进度：' + done + ' / ' + sopChecks.length + ' 步';
+        }
+      }
+
+      sopCards.forEach(function (card) {
+        function toggleSop() {
+          const idx = parseInt(card.getAttribute('data-sop-idx'), 10);
+          sopChecks[idx] = !sopChecks[idx];
+          card.classList.toggle('checked', sopChecks[idx]);
+          card.setAttribute('aria-checked', String(sopChecks[idx]));
+          updateSopProgress();
+        }
+        card.addEventListener('click', toggleSop);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSop();
+          }
+        });
+      });
+
+      if (btnResetSop) {
+        btnResetSop.addEventListener('click', function () {
+          for (let i = 0; i < sopChecks.length; i++) {
+            sopChecks[i] = false;
+            sopCards[i].classList.remove('checked');
+            sopCards[i].setAttribute('aria-checked', 'false');
+          }
+          updateSopProgress();
+          showToast('已重置选股 SOP 勾选');
+        });
+      }
 
       document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
         btn.addEventListener('click', function () {
