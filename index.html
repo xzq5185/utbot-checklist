@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -216,7 +216,7 @@
     }
 
     /* =========================================================================
-       1.5 Top Market Switcher (A股 1D+1H / 美股 60/20/20)
+       1.5 Top Market Switcher (A股 1D+1H / 美股 纯QQQ)
        ========================================================================= */
     .market-bar {
       flex-shrink: 0;
@@ -269,8 +269,136 @@
       color: #0369A1;
     }
 
-    /* US 60/20/20 Allocation Card */
-    .us-alloc-card {
+    /* =========================================================================
+       1.6 QQQ State Quick-Lookup Bar (Above US Tab Bar, Collapsed by Default)
+       ========================================================================= */
+    .qqq-lookup-wrap {
+      display: none;
+      flex-shrink: 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 5px 9px;
+    }
+
+    .qqq-lookup-wrap.visible {
+      display: block;
+    }
+
+    .qqq-lookup-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid #BAE6FD;
+      background: linear-gradient(90deg, #F0F9FF 0%, #F8FAFC 100%);
+      color: #0369A1;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .qqq-lookup-btn:active {
+      transform: scale(0.99);
+    }
+
+    .qqq-lookup-arrow {
+      font-size: 11px;
+      transition: transform 0.18s ease;
+    }
+
+    .qqq-lookup-wrap.open .qqq-lookup-arrow {
+      transform: rotate(180deg);
+    }
+
+    .qqq-lookup-panel {
+      display: none;
+      margin-top: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .qqq-lookup-wrap.open .qqq-lookup-panel {
+      display: flex;
+    }
+
+    .qqq-state-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border-light);
+      border-left-width: 4px;
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      background-color: #F8FAFC;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: inherit;
+    }
+
+    .qqq-state-item:active {
+      transform: scale(0.99);
+    }
+
+    .qqq-state-item.st-bull {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      border-left-color: #059669;
+    }
+
+    .qqq-state-item.st-defense {
+      background-color: #FFF7ED;
+      border-color: #FED7AA;
+      border-left-color: #EA580C;
+    }
+
+    .qqq-state-item.st-sleep {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: #CA8A04;
+    }
+
+    .qqq-state-item.st-panic {
+      background-color: var(--buy-bg);
+      border-color: var(--buy-border);
+      border-left-color: var(--buy-accent);
+    }
+
+    .qqq-state-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .qqq-state-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .qqq-state-desc {
+      font-size: 10.5px;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* QQQ Quick Position Calculator */
+    .qqq-calc-card {
       background-color: var(--bg-card);
       border: 1px solid #BAE6FD;
       border-radius: var(--radius-md);
@@ -278,7 +406,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .us-alloc-trigger {
+    .qqq-calc-trigger {
       width: 100%;
       appearance: none;
       border: none;
@@ -293,83 +421,122 @@
       font-weight: 800;
     }
 
-    .us-alloc-body {
+    .qqq-calc-body {
       display: none;
-      padding: 8px 10px 9px 10px;
+      padding: 8px 10px 10px 10px;
       border-top: 1px solid #E0F2FE;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .us-alloc-card.open .us-alloc-body {
+    .qqq-calc-card.open .qqq-calc-body {
       display: flex;
     }
 
-    .us-alloc-card.open .accordion-chevron {
+    .qqq-calc-card.open .accordion-chevron {
       transform: rotate(180deg);
     }
 
-    .alloc-row {
+    .qqq-rhythm-bar {
+      font-size: 11px;
+      color: #0369A1;
+      background-color: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .qqq-tier-list {
       display: flex;
-      align-items: flex-start;
-      gap: 7px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .qqq-tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       padding: 6px 8px;
       border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
       background-color: #F8FAFC;
-      border: 1px solid var(--border-light);
     }
 
-    .alloc-row.alloc-core {
-      background-color: #F0F9FF;
-      border-color: #BAE6FD;
+    .qqq-tier-row.tier-core { background-color: #F0F9FF; border-color: #BAE6FD; }
+    .qqq-tier-row.tier-swing { background-color: #ECFDF5; border-color: #A7F3D0; }
+    .qqq-tier-row.tier-cash { background-color: #F8FAFC; border-color: #CBD5E1; }
+    .qqq-tier-row.tier-shot1 { background-color: var(--warn-bg); border-color: var(--warn-border); }
+    .qqq-tier-row.tier-shot2 { background-color: var(--buy-bg); border-color: var(--buy-border); }
+
+    .qqq-tier-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
 
-    .alloc-row.alloc-sat {
-      background-color: var(--buy-bg);
-      border-color: var(--buy-border);
-    }
-
-    .alloc-row.alloc-cash {
-      background-color: var(--sell-bg);
-      border-color: var(--sell-border);
-    }
-
-    .alloc-pct {
-      flex-shrink: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-light);
-      color: var(--text-main);
-      margin-top: 1px;
-    }
-
-    .alloc-core .alloc-pct { color: #0369A1; border-color: #7DD3FC; }
-    .alloc-sat .alloc-pct { color: var(--buy-accent); border-color: var(--buy-border); }
-    .alloc-cash .alloc-pct { color: var(--sell-accent); border-color: var(--sell-border); }
-
-    .alloc-text {
+    .qqq-tier-name {
       font-size: 11.5px;
-      line-height: 1.42;
-      color: #334155;
-    }
-
-    .alloc-text strong {
+      font-weight: 800;
       color: var(--text-main);
     }
 
+    .qqq-tier-sub {
+      font-size: 10px;
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+
+    .qqq-tier-right {
+      flex-shrink: 0;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+
+    .qqq-tier-amt {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .qqq-tier-shares {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0369A1;
+    }
+
+    .qqq-tier-half {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    /* Notice & Rule Info Cards */
     .us-notice-box {
       padding: 8px 10px;
       border-radius: var(--radius-md);
       font-size: 11.5px;
-      line-height: 1.45;
+      line-height: 1.46;
       border: 1px solid var(--border-light);
       background-color: var(--bg-card);
       color: #334155;
       box-shadow: var(--shadow-sm);
+    }
+
+    .us-notice-box.notice-info {
+      background-color: #F0F9FF;
+      border-color: #BAE6FD;
+      border-left: 4px solid #0284C7;
+      color: #0C4A6E;
     }
 
     .us-notice-box.notice-warn {
@@ -393,15 +560,196 @@
       color: var(--buy-dark);
     }
 
-    .stop-ref-grid {
-      margin-top: 7px;
+    /* A-Share Upgraded Calculator (Risk Sizing + R:R Combo) */
+    .board-pill-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #F1F5F9;
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--border-light);
+    }
+
+    .board-pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .board-pill-btn.active {
+      background-color: #FFFFFF;
+      color: var(--buy-accent);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .calc-block {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #F8FAFC;
+    }
+
+    .calc-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: #E2E8F0;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .metric-tag.tag-ok {
+      background-color: var(--sell-bg);
+      color: var(--sell-dark);
+      border: 1px solid var(--sell-border);
+    }
+
+    .metric-tag.tag-normal {
+      background-color: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+    }
+
+    .metric-tag.tag-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-dark);
+      border: 1px solid var(--warn-border);
+    }
+
+    .metric-tag.tag-danger {
+      background-color: var(--buy-accent);
+      color: #FFFFFF;
+    }
+
+    .rr-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .rr-ref-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 5px 6px;
+      text-align: center;
+    }
+
+    .rr-ref-ratio {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .rr-ref-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .rr-ref-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--buy-accent);
+    }
+
+    .rr-live-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .rr-live-big {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .rr-live-big.rr-good { color: var(--sell-accent); }
+    .rr-live-big.rr-low { color: var(--warn-accent); }
+
+    .order-split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 7px;
+      margin-top: 4px;
+    }
+
+    .order-box {
+      border-radius: 7px;
+      padding: 7px 8px;
+      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .order-box.box-full {
+      background-color: var(--buy-bg);
+      border-color: var(--buy-border);
+    }
+
+    .order-box.box-half {
+      background-color: #F0F9FF;
+      border-color: #BAE6FD;
+    }
+
+    .order-box-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .box-full .order-box-label { color: var(--buy-dark); }
+    .box-half .order-box-label { color: #0369A1; }
+
+    .order-box-shares {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .box-full .order-box-shares { color: var(--buy-accent); }
+    .box-half .order-box-shares { color: #0284C7; }
+
+    .order-box-meta {
+      font-size: 10.5px;
+      color: #475569;
+      line-height: 1.35;
     }
 
     /* =========================================================================
-       2. Top 5 Scenario Tabs
+       2. Top Scenario Tabs (5 cols for CN / 4 cols for US)
        ========================================================================= */
     .tab-bar {
       flex-shrink: 0;
@@ -411,6 +759,10 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
+    }
+
+    .tab-bar.tab-bar-4 {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .tab-btn {
@@ -1360,17 +1712,45 @@
       </header>
 
       <!-- =================================================================
-           1.5 Market Switcher (A股 1D+1H / 美股 60/20/20)
+           1.5 Market Switcher (A股 1D+1H / 美股 纯QQQ)
            ================================================================= -->
       <div class="market-bar">
         <div class="market-switch" role="tablist" aria-label="选择交易市场">
           <button type="button" class="market-btn mkt-cn active" data-market="CN" role="tab" aria-selected="true">A股 1D+1H</button>
-          <button type="button" class="market-btn mkt-us" data-market="US" role="tab" aria-selected="false">美股 60/20/20</button>
+          <button type="button" class="market-btn mkt-us" data-market="US" role="tab" aria-selected="false">美股 纯QQQ</button>
         </div>
       </div>
 
       <!-- =================================================================
-           2. Top 5 Scenario Tabs (Rendered Dynamically by Market)
+           1.6 QQQ State Quick-Lookup Bar (US Mode Only, Collapsed by Default)
+           ================================================================= -->
+      <div class="qqq-lookup-wrap" id="qqqLookupWrap">
+        <button type="button" class="qqq-lookup-btn" id="btnToggleQqqLookup" aria-expanded="false">
+          <span>🧭 QQQ 当前处于哪种状态？点此速查</span>
+          <span class="qqq-lookup-arrow">▾</span>
+        </button>
+        <div class="qqq-lookup-panel" id="qqqLookupPanel">
+          <button type="button" class="qqq-state-item st-bull" data-jump-us="A">
+            <span class="qqq-state-head"><span>🟢 顺风牛市 / 向上真突破</span><span class="qqq-state-tag">80% 持股 → Tab A</span></span>
+            <span class="qqq-state-desc">站稳 MA20 + 日线红线 + 站出箱顶 → 50% 底仓 + 30% 波段</span>
+          </button>
+          <button type="button" class="qqq-state-item st-defense" data-jump-us="B">
+            <span class="qqq-state-head"><span>🟠 趋势走坏 / 假突破跌回箱内</span><span class="qqq-state-tag">退守 50% → Tab B</span></span>
+            <span class="qqq-state-desc">RTH 收盘破红线、破 MA20 或跌回箱顶下 &gt;1% → 撤 30% 波段，退守 50% 底仓 + 50% 现金</span>
+          </button>
+          <button type="button" class="qqq-state-item st-sleep" data-jump-us="C">
+            <span class="qqq-state-head"><span>🟡 横盘震荡（路子 A · 休眠）</span><span class="qqq-state-tag">锁定 50% → Tab C</span></span>
+            <span class="qqq-state-desc">MA20 走平，近 15～20 日反复穿插 ≥2 次 → 波段休眠，锁定 50% 底仓 + 50% 现金</span>
+          </button>
+          <button type="button" class="qqq-state-item st-panic" data-jump-us="D">
+            <span class="qqq-state-head"><span>🔴 极端恐慌（MA20 下方急杀）</span><span class="qqq-state-tag">75%→100% → Tab D</span></span>
+            <span class="qqq-state-desc">高点回撤 ≥8%～10% + 放量止跌 → 两枪抄底（75%→100%），摸 MA20 先抽回 20% 现金</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           2. Top Scenario Tabs (Rendered Dynamically by Market)
            ================================================================= -->
       <nav class="tab-bar" id="tabBar" role="tablist" aria-label="选择当前持仓与信号处境"></nav>
       </div>
@@ -1412,7 +1792,7 @@
           <p class="modal-sec-title">每日固定时间表</p>
           <div class="info-block">
             <p class="info-block-title">09:30 – 10:29 · 绝不动手</p>
-            <p class="info-block-text">过滤早盘情绪毛刺，手放键盘外；路径 A 一律等 10:30 首根 1H 收盘定调。</p>
+            <p class="info-block-text">过滤早盘情绪毛刺，手放键盘外；路径 A 主力推荐 14:50 尾盘确认，盘中整点仅明显放量饱满时可先买 10%。</p>
           </div>
           <div class="info-block blk-buy">
             <p class="info-block-title">10:30 / 11:30 / 14:00 · 响应推送</p>
@@ -1446,7 +1826,7 @@
       </div>
 
       <!-- =================================================================
-           Modal 2: 8 条最高铁律（祖训）与连亏熔断
+           Modal 2: 10 条最高铁律（祖训）与连亏熔断
            ================================================================= -->
       <div class="modal-backdrop" id="modalRules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
         <div class="modal-sheet">
@@ -1460,7 +1840,7 @@
           </div>
           <div class="info-block blk-buy">
             <p class="info-block-title">2. 严禁高位追涨</p>
-            <p class="info-block-text">单日涨幅 &ge;6%（10:30 节点 &ge;5%）、近 2 日急拉超 15%、或日线 90 度垂直翻倍大幅远离 MA20，坚决不追。</p>
+            <p class="info-block-text">单日涨幅 &ge;7%（10cm）/ &ge;10%（20cm）、止损距红线 &gt;8%、近 2 日急拉超 15%、或日线 90 度垂直翻倍大幅远离 MA20，坚决不追。</p>
           </div>
           <div class="info-block blk-warn">
             <p class="info-block-title">3. 高位滞涨只卖不接</p>
@@ -1480,11 +1860,19 @@
           </div>
           <div class="info-block blk-warn">
             <p class="info-block-title">7. 同票冷静期</p>
-            <p class="info-block-text"><strong>同一标的日线（1D）连续止损 2 次</strong>，强制移出观察池至少 2 周，绝不与同一只票死磕。</p>
+            <p class="info-block-text">同一标的日线（1D）连续止损 2 次，强制移出观察池至少 <strong>2 周</strong>，绝不与同一只票死磕。</p>
           </div>
           <div class="info-block blk-warn">
-            <p class="info-block-title">8. 反包防打脸</p>
-            <p class="info-block-text">日线清仓后 <strong>1～3 天内立刻反包翻红</strong>的标的，禁用路径 A 抢跑，仅允许等路径 B（1H 回踩确认）或放量突破前高后再介入。</p>
+            <p class="info-block-title">8. 刚清仓反包防打脸</p>
+            <p class="info-block-text">刚日线止损清仓 <strong>1～3 个交易日内立刻反包翻红</strong>的同一只票，禁用路径 A 抢跑，必须等路径 B（1H 回踩再翻红）或放量突破前高。</p>
+          </div>
+          <div class="info-block blk-warn">
+            <p class="info-block-title">9. 死鱼股避雷</p>
+            <p class="info-block-text">优先选日均成交活跃（如 <strong>&ge; 5～10 亿</strong>）、有板块联动的放量翻红票；空仓看到已翻红超 <strong>5 天</strong>仍在原地磨洋工的直接划掉（除非放量长阳突破箱体上沿）。</p>
+          </div>
+          <div class="info-block blk-buy">
+            <p class="info-block-title">10. 时间止损</p>
+            <p class="info-block-text">买入后连续 <strong>5～8 个交易日</strong>缩量死横（一直在成本 <strong>-2%～+3%</strong> 之间），不等翻绿，<strong>14:50 主动清仓腾坑位</strong>（卖完起飞绝不后悔）。</p>
           </div>
         </div>
       </div>
@@ -1500,6 +1888,7 @@
          Persistent Storage Helpers (Safe localStorage fallback)
          ======================================================================= */
       const STORAGE_KEY_EQUITY_CN = 'utbot_total_equity_v2';
+      const STORAGE_KEY_RISK_CN = 'utbot_risk_pct_v1';
       const STORAGE_KEY_EQUITY_US = 'utbot_us_total_equity_v1';
       const STORAGE_KEY_MARKET = 'utbot_market_v1';
 
@@ -1517,6 +1906,20 @@
         const key = market === 'US' ? STORAGE_KEY_EQUITY_US : STORAGE_KEY_EQUITY_CN;
         try {
           window.localStorage.setItem(key, String(val));
+        } catch (e) {}
+      }
+
+      function loadRiskPctCN() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY_RISK_CN);
+          if (saved && parseFloat(saved) > 0) return saved;
+        } catch (e) {}
+        return '2';
+      }
+
+      function saveRiskPctCN(val) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY_RISK_CN, String(val));
         } catch (e) {}
       }
 
@@ -1540,70 +1943,71 @@
       const state = {
         market: loadMarket(), // 'CN' | 'US'
         activeTab: { CN: 'A', US: 'A' },
-        subModeA: '1030', // '1030' | '1450'
-        usAllocOpen: true,
-        calcOpen: { CN_A: true, CN_B: true, US_A: true, US_B: true, US_E: true },
+        cnBoard: '10', // '10' (<7%) | '20' (<10%)
+        qqqLookupOpen: false, // 默认折叠
+        qqqCalcOpen: true,
+        calcOpen: { CN_A: true, CN_B: true },
         inputs: {
+          totalEquity: loadTotalEquity('CN'),
+          riskPct: loadRiskPctCN(),
           prevClose: '',
           currPrice: '',
-          totalEquity: loadTotalEquity('CN'),
           dailyRedLine: '',
+          targetPrice: '',
           holdings: ''
         },
-        usInputs: {
+        qqqInputs: {
           totalEquity: loadTotalEquity('US'),
-          currPrice: '',
-          dailyRedLine: ''
+          qqqPrice: ''
         },
         checks: {
-          A_1030: [false, false, false, false],
-          A_1450: [false, false],
-          B: [false, false, false, false],
-          C: [false],
-          D: [false, false, false],
-          E: [false],
-          US_A: [false, false, false, false],
-          US_B: [false, false, false, false, false],
-          US_C: [false, false],
-          US_D: [false, false],
-          US_E: [false, false, false, false]
+          CN_A: [false, false, false, false],
+          CN_B: [false, false, false, false],
+          CN_C: [false],
+          CN_D: [false, false, false],
+          CN_E: [false],
+          US_A: [false, false, false],
+          US_B: [false, false],
+          US_C: [false, false, false],
+          US_D: [false, false, false, false]
         }
       };
 
       /* =======================================================================
-         Scenario Definitions (CN: A股 1D+1H / US: 美股 60/20/20)
+         Scenario Definitions
+         - CN: A股 1D+1H (5 Tabs: A/B/C/D/E)
+         - US: 纯 QQQ 三层仓位 + 四状态闭环 (4 Tabs: A/B/C/D)
          ======================================================================= */
+      const TAB_KEYS_CN = ['A', 'B', 'C', 'D', 'E'];
+      const TAB_KEYS_US = ['A', 'B', 'C', 'D'];
+
       const SCENARIOS_CN = {
         A: {
           tabCode: 'A 空仓',
-          tabLabel: '小高开',
-          title: 'A. 空仓·小高开（路径 A）',
-          desc: '昨日紧贴日线转折线，今日小高开日线首翻红',
-          time: '10:30 / 14:50',
+          tabLabel: '首次翻红',
+          title: 'A. 当日首次翻红（路径 A）',
+          desc: '涵盖小高开、平开或盘中拉起首次翻红',
+          time: '14:50 主力 / 整点',
           theme: 'buy',
-          items1030: [
-            '已过 <span class="hl-num">10:30</span>（<span class="hl-num">9:30–10:29</span> 绝不动手，过滤早盘毛刺）',
-            '站稳日线红线与 <span class="hl-num">MA20</span> 上方且<span class="hl-red">明显放量</span>（缩量则拖至 <span class="hl-num">14:50</span>）',
-            '非高位 <span class="hl-num">90</span> 度加速翻倍票，无放量长上影流星线',
-            '确认未触及<span class="hl-num">单票 20% / 3 只</span>持仓上限（跨板块分散）'
-          ],
-          items1450: [
-            '尾盘仍稳居日线红线上方，未出现放量滞涨形态',
-            '确认早盘未破位（<span class="hl-warn">若下午砸回红线下方收长上影，记住次日开盘 30 分钟反抽不过即速逃！</span>）'
+          items: [
+            '已避开 <span class="hl-num">9:30～10:29</span> 早盘毛刺（主力推荐 <span class="hl-num">14:50</span> 尾盘确认稳住一次买满 <span class="hl-num">20%</span>）',
+            '站稳<strong>日线红线 + <span class="hl-num">MA20</span> 上方</strong>，温和放量（<span class="hl-num">&gt; 昨量</span> 或 <span class="hl-num">&gt; 5日均量</span>），实体饱满无明显冲高回落长上影',
+            '涨幅 <span class="hl-num">&lt; 7%</span>（10cm）/ <span class="hl-num">&lt; 10%</span>（20cm），且现价到日线红线的止损距离 <span class="hl-num">≤ 8%</span>',
+            '未触及 <span class="hl-num">3×20%</span> 上限，且非「刚日线止损清仓 <span class="hl-num">1～3</span> 天内立刻反包翻红」的同一只票'
           ]
         },
         B: {
           tabCode: 'B 空仓',
           tabLabel: '1H二波',
-          title: 'B. 空仓·1H 二波（路径 B 主力买点）',
-          desc: '日线早已翻红，等 1H 翻绿洗盘后重新放量翻红',
-          time: '10:30/11:30/14:00/14:50',
+          title: 'B. 1H 二波（路径 B 主力买点）',
+          desc: '日线红线多头且站稳 MA20，1H 翻绿洗盘后重新放量翻红',
+          time: '14:50 / 整点',
           theme: 'buy',
           items: [
-            '日线<span class="hl-red">红线多头</span>且站稳 <span class="hl-num">MA20</span> 上方（大趋势总开关开启）',
-            '前期经历过 <span class="hl-num">1H</span> 翻绿洗盘（且全程守住日线红线）',
-            '<span class="hl-num">1H</span> 重新<span class="hl-red">明显放量翻红</span>（过滤横盘缩量毛刺）',
-            '非高位放量流星线 / 大幅远离 <span class="hl-num">MA20</span> 加速段'
+            '日线<span class="hl-red">红线多头</span>且<strong>站稳 <span class="hl-num">MA20</span> 上方</strong>（大趋势总开关开启）',
+            '<span class="hl-num">1H</span> 经翻绿洗盘后重新<span class="hl-red">放量翻红</span>，实体饱满无明显长上影',
+            '涨幅 <span class="hl-num">&lt; 7%</span>（10cm）/ <span class="hl-num">&lt; 10%</span>（20cm），且距日线红线止损距离 <span class="hl-num">≤ 8%</span>',
+            '未触及 <span class="hl-num">3×20%</span> 持仓上限，非高位放量流星线 / 大幅远离 <span class="hl-num">MA20</span> 加速段'
           ]
         },
         C: {
@@ -1645,75 +2049,58 @@
 
       const SCENARIOS_US = {
         A: {
-          tabCode: 'A 直接买',
-          tabLabel: '温和翻红',
-          title: 'A. 温和翻红（路径 A · 直接买）',
-          desc: '避开开盘前 15 分钟毛刺；严禁白天夜盘/盘前下单',
+          tabCode: 'A +30%波段',
+          tabLabel: '顺风突破',
+          title: 'A. 顺风与突破建仓（+30% 波段）',
+          desc: '箱体休眠期向上真突破或转强，总仓位从 50% 恢复至 80%（留 20% 现金）',
           time: '22:45–23:15',
           theme: 'buy',
           items: [
-            '仅看 <span class="hl-num">RTH</span> 常规盘日线，<span class="hl-num">UT Bot (10, 2, false)</span> 收盘确认<span class="hl-red">翻红</span>',
-            '股价已站稳日线 <span class="hl-num">MA20</span> 上方（<span class="hl-num">MA20</span> 下方假翻红一律无视，博反弹请切 <span class="hl-num">Tab E</span>）',
-            '距离财报日 <span class="hl-num">&gt; 2</span> 个交易日',
-            '昨日翻红阳线涨幅 <span class="hl-num">≤ 6%</span>，且 <span class="hl-num">22:45</span> 未大幅高开（<span class="hl-num">&lt; 3%</span>）'
+            '<span class="hl-num">RTH</span> 收盘价明确站在箱体上沿上方（高出约 <span class="hl-num">0.5%～1%</span> 以上），无明显长上影，且 <span class="hl-num">UT Bot</span> 翻红 + 稳站 <span class="hl-num">MA20</span> 上方',
+            '量能 / 时间二次验证（二选一）：<strong>放量突破</strong>（<span class="hl-num">&gt; 5日/20日均量</span> 且实体饱满）当晚可进；<strong>缩量 / 温和突破</strong>采用「两日收盘确认法」（连续 <span class="hl-num">2</span> 天 <span class="hl-num">RTH</span> 收盘稳在箱顶上方再进）',
+            '当晚 <span class="hl-num">22:45～23:15</span>（夏令时 <span class="hl-num">21:45～22:15</span>）窗口仍稳在箱顶上方（若低开直接跌回箱体内，判定假突破立刻取消下单）'
           ]
         },
         B: {
-          tabCode: 'B 接回踩',
-          tabLabel: '大阳高开',
-          title: 'B. 大阳/高开（路径 B · 挂单接回踩）',
-          desc: '满足总开关，但昨日阳线 > 6% 或今晚 22:45 已高开 > 3%',
-          time: '22:45–23:15',
-          theme: 'buy',
+          tabCode: 'B -30%波段',
+          tabLabel: '防守止损',
+          title: 'B. 波段防守与假突破止损（-30%）',
+          desc: '只砍 30% 波段仓，50% 底仓一根毫毛不动；只认 RTH 日线收盘',
+          time: '次晚 22:45',
+          theme: 'sell',
           items: [
-            '<span class="hl-warn">【总开关】</span>仅看 <span class="hl-num">RTH</span> 常规盘日线，<span class="hl-num">UT Bot (10, 2, false)</span> 收盘确认<span class="hl-red">翻红</span>',
-            '<span class="hl-warn">【总开关】</span>股价已站稳日线 <span class="hl-num">MA20</span> 上方（<span class="hl-num">MA20</span> 下方假翻红无视，博反弹请切 <span class="hl-num">Tab E</span>）',
-            '<span class="hl-warn">【总开关】</span>距离财报日 <span class="hl-num">&gt; 2</span> 个交易日',
-            '<span class="hl-warn">【分流条件】</span>昨日翻红阳线 <span class="hl-num">&gt; 6%</span>，或今晚 <span class="hl-num">22:45</span> 已高开 <span class="hl-num">&gt; 3%</span>',
-            '<span class="hl-warn">【挂单执行】</span>在「昨日大阳线 <span class="hl-num">50%</span> 中点」或「<span class="hl-num">UT Bot</span> 翻红转折价」挂当日有效限价买单，挂完睡觉，接不到直接放它走'
+            '<span class="hl-warn">假突破结构证伪：</span>突破买入后，<span class="hl-num">RTH</span> 收盘重新跌回箱体上沿下方<strong>超过 <span class="hl-num">1%</span></strong>，或放量阴线基本吞掉突破阳线实体 → 次晚卖出 <span class="hl-num">30%</span> 波段仓退回休眠（单次试错总账户损耗通常 <span class="hl-num">&lt; 1%</span>）',
+            '<span class="hl-green">指标兜底离场：</span><span class="hl-num">RTH</span> 日线收盘跌破 <strong><span class="hl-num">UT Bot</span> 红线（翻绿）</strong>或有效跌破 <strong><span class="hl-num">MA20</span></strong> → 次晚卖出 <span class="hl-num">30%</span> 波段仓，账户退回 <strong><span class="hl-num">50%</span> 底仓 + <span class="hl-num">50%</span> 现金</strong>'
           ]
         },
         C: {
-          tabCode: 'C 持仓',
-          tabLabel: '锁利避雷',
-          title: 'C. 持仓锁利与避雷',
-          desc: '20% 科技龙头持仓期间的止盈落袋与财报风控',
-          time: '盘中 / 财报前1日',
+          tabCode: 'C 50%守仓',
+          tabLabel: '横盘休眠',
+          title: 'C. 横盘休眠与破位观望（50% 守）',
+          desc: '波段关机退回现金，锁定 50% QQQ 底仓 + 50% 美元现金静等破局',
+          time: '50% 守仓',
           theme: 'sell',
           items: [
-            '<span class="hl-green">浮盈锁利：</span>单笔浮盈 <span class="hl-num">≥ 15%</span> 时，手动止盈一半落袋，剩下一半继续守日线趋势',
-            '<span class="hl-warn">财报避雷：</span>若持仓遇财报且浮盈 <span class="hl-num">&lt; 10%</span>，财报前一天主动减半或清仓，不赌隔夜盲盒'
+            '<span class="hl-warn">进入休眠判定：</span><span class="hl-num">MA20</span> 明显走平，且近 <span class="hl-num">15～20</span> 个交易日 <span class="hl-num">RTH</span> 收盘反复上下穿插 <span class="hl-num">MA20</span> 达 <strong><span class="hl-num">2</span> 次以上</strong>（或 <span class="hl-num">3</span> 周内 <span class="hl-num">UT Bot</span> 红绿切换 <span class="hl-num">2</span> 次）',
+            '<span class="hl-green">休眠期动作（路子 A）：</span><span class="hl-num">30%</span> 波段仓直接关机退回现金，锁定 <strong><span class="hl-num">50%</span> QQQ 底仓 + <span class="hl-num">50%</span> 美元现金</strong>（现金放货基/短债吃息），放弃箱体内窄幅高抛低吸，静等破局',
+            '<span class="hl-red">向下真破位判定：</span><span class="hl-num">RTH</span> 放量收破箱体下沿（或连续 <span class="hl-num">2</span> 日收盘在箱底下方），且 <span class="hl-num">UT Bot</span> 翻绿、位于 <span class="hl-num">MA20</span> 下方（盘中跌破尾盘拉回箱内属洗盘假摔，忽略）'
           ]
         },
         D: {
-          tabCode: 'D 止损',
-          tabLabel: '硬单离场',
-          title: 'D. 止损与离场（路线 2 · 硬止损试跑）',
-          desc: '核心原则：买入等收盘，卖出挂硬单',
-          time: '成交后睡前',
-          theme: 'sell',
-          items: [
-            '买入成交后，立刻在「日线红线下方 <span class="hl-num">1%～2%</span>」挂好条件止损单，盘中跌穿自动离场（防半夜大绿柱与次日跳空）',
-            '若被盘中插针洗出但尾盘拉回多头，次日再评估接回（绝不撤掉睡前硬止损单）'
-          ]
-        },
-        E: {
-          tabCode: '⚠️ E 特例',
-          tabLabel: '超跌≤10%',
-          title: '⚠️ E. 超跌反弹（特例 · ≤10%）',
-          desc: '空头趋势（MA20 下方）里偷一口情绪反弹，严禁幻想反转，严禁亏损补仓',
-          time: '仓位红线 ≤10%',
+          tabCode: '⚠️ D 抄底',
+          tabLabel: '恐慌两枪',
+          title: '⚠️ D. 极端恐慌两枪抄底（75%→100%）',
+          desc: '严禁一枪打满！分两枪动用 50% 现金，绑定 MA20 机械抽回现金',
+          time: '75%→100%',
           theme: 'warn',
           items: [
-            '<span class="hl-warn">恐慌情绪到位：</span>全网哀嚎/利空刷屏，且自己感到极度痛苦、买下去反人性（越痛苦越对）',
-            '<span class="hl-warn">空间与避雷：</span>现价距上方 <span class="hl-num">MA20</span> 仍有足够空间（<span class="hl-num">≥ 8%～10%</span>），且距财报 <span class="hl-num">&gt; 2</span> 天',
-            '<span class="hl-warn">RTH 日线止跌信号：</span>出现「放量长下影（金针探底）」或「放量止跌阳线」，且今晚 <span class="hl-num">22:45</span> 未跌破前低',
-            '<span class="hl-warn">双向挂单已就绪：</span>买完睡前必挂「前低硬止损单」+「<span class="hl-num">MA20</span> 附近止盈限价单」（中途可随时手动跑，到 <span class="hl-num">MA20</span> 必须落袋、绝不撤单）'
+            '<span class="hl-warn">第一枪（≈ 25%，总仓拉至 75%～80%）：</span>QQQ 自阶段高点回撤 <strong><span class="hl-num">≥ 8%～10%</span></strong>（或触及 <span class="hl-num">MA60 / MA120</span> 支撑）+ 市场极端恐慌 + <span class="hl-num">RTH</span> 日线收出「放量长下影」或「止跌阳线」，次晚 <span class="hl-num">22:45</span> 未破前低时打进',
+            '<span class="hl-red">第二枪（≈ 25%，总仓拉满 100%）：</span>仅留给极端踩踏——自高点回撤 <strong><span class="hl-num">≥ 15%～20%</span></strong>、跌破第一枪前低引发二次踩踏或触及 <strong><span class="hl-num">MA200</span> 年线</strong>时动用',
+            '<span class="hl-green">反弹必做动作 A（恢复安全垫）：</span>一旦反弹摸到 <strong><span class="hl-num">MA20</span></strong>（或自抄底价反弹满 <strong><span class="hl-num">8%～10%</span></strong>），<strong>无条件先抽回 <span class="hl-num">20%</span> 恐慌现金</strong>，超额利润直接落袋',
+            '<span class="hl-green">反弹分流动作 B（余 30% 看 MA20 脸色）：</span>若放量站稳 <span class="hl-num">MA20</span> 且日线 <span class="hl-num">UT Bot</span> 翻红，剩余 <span class="hl-num">30%</span> <strong>就地转为顺势波段仓</strong>（无缝回到 <span class="hl-num">80%</span> 牛市）；若撞上 <span class="hl-num">MA20</span> 冲高回落无法站稳翻红，则<strong>全部抽回现金</strong>退回 <span class="hl-num">50%</span> 底仓 + <span class="hl-num">50%</span> 现金'
           ]
         }
       };
-
-      const TAB_KEYS = ['A', 'B', 'C', 'D', 'E'];
 
       /* =======================================================================
          DOM Elements
@@ -1723,6 +2110,8 @@
       const badgeSecondary = document.getElementById('badgeSecondary');
       const btnOpenAlarm = document.getElementById('btnOpenAlarm');
       const marketButtons = Array.from(document.querySelectorAll('.market-btn'));
+      const qqqLookupWrap = document.getElementById('qqqLookupWrap');
+      const btnToggleQqqLookup = document.getElementById('btnToggleQqqLookup');
       const tabBar = document.getElementById('tabBar');
       const mainStage = document.getElementById('mainStage');
       const verdictCard = document.getElementById('verdictCard');
@@ -1754,6 +2143,18 @@
         }, 1500);
       }
 
+      function fmtCNY(num) {
+        return '¥' + Math.round(num).toLocaleString('zh-CN');
+      }
+
+      function fmtUSD(num) {
+        return '$' + Math.round(num).toLocaleString('en-US');
+      }
+
+      function getCnGainLimit() {
+        return state.cnBoard === '20' ? 10 : 7;
+      }
+
       function computeGain() {
         const prev = parsePos(state.inputs.prevClose);
         const curr = parsePos(state.inputs.currPrice);
@@ -1761,130 +2162,169 @@
         return { valid: true, pct: ((curr - prev) / prev) * 100 };
       }
 
-      function computeSizing() {
+      /* A-Share Upgraded Calculator: Risk Sizing + R:R Combo */
+      function computeCnCombo() {
         const equity = parsePos(state.inputs.totalEquity);
+        const riskPct = parsePos(state.inputs.riskPct);
         const price = parsePos(state.inputs.currPrice);
-        const redLine = parsePos(state.inputs.dailyRedLine);
 
-        if (equity === null || price === null) {
-          return { ready: false };
+        const stopRaw = String(state.inputs.dailyRedLine || '').trim();
+        const targetRaw = String(state.inputs.targetPrice || '').trim();
+        const stopVal = stopRaw === '' ? null : parseFloat(stopRaw);
+        const targetVal = targetRaw === '' ? null : parseFloat(targetRaw);
+
+        let stopError = null;
+        if (stopRaw !== '') {
+          if (!Number.isFinite(stopVal) || stopVal <= 0) {
+            stopError = '止损价须大于 0 且低于现价';
+          } else if (price !== null && stopVal >= price) {
+            stopError = '止损价须低于现价';
+          }
         }
 
-        // Card 1: Fixed 20% Plan (Even lots = multiples of 200 shares)
-        const fixedBudget = equity * 0.20;
-        const fixedShares = Math.floor(fixedBudget / (price * 200)) * 200;
-        const fixedCost = fixedShares * price;
-        const fixedActualPct = (fixedCost / equity) * 100;
+        let targetError = null;
+        if (targetRaw !== '') {
+          if (!Number.isFinite(targetVal) || targetVal <= 0) {
+            targetError = '目标价须高于现价';
+          } else if (price !== null && targetVal <= price) {
+            targetError = '目标价须高于现价';
+          }
+        }
 
-        // Stop distance if redLine is provided and valid (< price)
-        let hasStop = false;
+        const hasValidStop = price !== null && stopVal !== null && stopError === null && stopVal > 0 && stopVal < price;
+        const hasValidTarget = price !== null && targetVal !== null && targetError === null && targetVal > price;
+
+        let riskPerShare = null;
         let stopDistPct = null;
-        let fixedLossPct = null;
-        let riskTargetPct = null;
-        let riskShares = 0;
-        let riskActualPct = 0;
+        let rrMode = 'none'; // 'target' | 'reverse' | 'none'
+        let expGainPct = null;
+        let rrRatio = null;
+        let refTargets = null;
 
-        if (redLine !== null && redLine < price) {
-          hasStop = true;
-          stopDistPct = ((price - redLine) / price) * 100;
-          fixedLossPct = (fixedActualPct * stopDistPct) / 100;
+        if (hasValidStop) {
+          riskPerShare = price - stopVal;
+          stopDistPct = (riskPerShare / price) * 100;
 
-          // Card 2: Risk-Based Sizing (2% max equity loss, capped at 20%)
-          const rawRiskBudget = (equity * 0.02) / (stopDistPct / 100);
-          const cappedBudget = Math.min(fixedBudget, rawRiskBudget);
-          riskTargetPct = Math.min(20, (rawRiskBudget / equity) * 100);
-          riskShares = Math.floor(cappedBudget / (price * 200)) * 200;
-          riskActualPct = ((riskShares * price) / equity) * 100;
+          if (hasValidTarget) {
+            rrMode = 'target';
+            expGainPct = ((targetVal - price) / price) * 100;
+            rrRatio = (targetVal - price) / riskPerShare;
+          } else if (targetRaw === '') {
+            rrMode = 'reverse';
+            refTargets = [1.5, 2.0, 3.0].map(function (mult) {
+              const tp = price + mult * riskPerShare;
+              const pct = ((tp - price) / price) * 100;
+              return { mult: mult, price: tp, pct: pct };
+            });
+          }
+        }
+
+        let orderReady = false;
+        let cap20Budget = 0;
+        let riskBudget = null;
+        let finalBudget = 0;
+        let cappedBy = '';
+        let fullShares = 0;
+        let fullAmount = 0;
+        let fullActualPct = 0;
+        let halfShares = 0;
+        let halfAmount = 0;
+        let halfActualPct = 0;
+        let estLossAmt = null;
+        let estLossPct = null;
+
+        if (equity !== null && price !== null && stopError === null) {
+          cap20Budget = equity * 0.20;
+          if (hasValidStop && riskPct !== null) {
+            riskBudget = (equity * (riskPct / 100)) / (stopDistPct / 100);
+            finalBudget = Math.min(cap20Budget, riskBudget);
+            cappedBy = riskBudget < cap20Budget ? ('以损定仓 ' + riskPct + '% 风险') : '20% 仓位上限';
+            orderReady = true;
+          } else if (stopRaw === '') {
+            finalBudget = cap20Budget;
+            cappedBy = '20% 仓位上限（未填止损价）';
+            orderReady = true;
+          }
+
+          if (orderReady) {
+            fullShares = Math.floor(finalBudget / (price * 100)) * 100;
+            fullAmount = fullShares * price;
+            fullActualPct = (fullAmount / equity) * 100;
+
+            halfShares = Math.floor((finalBudget / 2) / (price * 100)) * 100;
+            if (fullShares >= 200 && halfShares === 0) halfShares = 100;
+            halfAmount = halfShares * price;
+            halfActualPct = (halfAmount / equity) * 100;
+
+            if (hasValidStop && fullShares > 0) {
+              estLossAmt = fullShares * riskPerShare;
+              estLossPct = (estLossAmt / equity) * 100;
+            }
+          }
         }
 
         return {
-          ready: true,
           equity: equity,
+          riskPct: riskPct,
           price: price,
-          redLine: redLine,
-          fixedBudget: fixedBudget,
-          fixedShares: fixedShares,
-          fixedHalf: fixedShares / 2,
-          fixedActualPct: fixedActualPct,
-          hasStop: hasStop,
-          stopInvalid: redLine !== null && redLine >= price,
+          stopVal: stopVal,
+          targetVal: targetVal,
+          stopError: stopError,
+          targetError: targetError,
+          hasValidStop: hasValidStop,
+          hasValidTarget: hasValidTarget,
+          riskPerShare: riskPerShare,
           stopDistPct: stopDistPct,
-          fixedLossPct: fixedLossPct,
-          riskTargetPct: riskTargetPct,
-          riskShares: riskShares,
-          riskHalf: riskShares / 2,
-          riskActualPct: riskActualPct
-        };
-      }
-
-      function computeUsSizing(maxPct) {
-        const capPct = maxPct || 20;
-        const equity = parsePos(state.usInputs.totalEquity);
-        const price = parsePos(state.usInputs.currPrice);
-        const stopRef = parsePos(state.usInputs.dailyRedLine);
-
-        if (equity === null || price === null) {
-          return { ready: false, capPct: capPct };
-        }
-
-        // Card 1: Fixed Cap Plan (US stocks allow 1-share increments)
-        const fixedBudget = equity * (capPct / 100);
-        const fixedShares = Math.floor(fixedBudget / price);
-        const fixedCost = fixedShares * price;
-        const fixedActualPct = (fixedCost / equity) * 100;
-
-        let hasStop = false;
-        let stopDistPct = null;
-        let fixedLossPct = null;
-        let riskTargetPct = null;
-        let riskShares = 0;
-        let riskCost = 0;
-        let riskActualPct = 0;
-
-        if (stopRef !== null && stopRef < price) {
-          hasStop = true;
-          stopDistPct = ((price - stopRef) / price) * 100;
-          fixedLossPct = (fixedActualPct * stopDistPct) / 100;
-
-          // Card 2: Risk-Based Sizing (2% max equity loss, capped at capPct%)
-          const rawRiskBudget = (equity * 0.02) / (stopDistPct / 100);
-          const cappedBudget = Math.min(fixedBudget, rawRiskBudget);
-          riskTargetPct = Math.min(capPct, (rawRiskBudget / equity) * 100);
-          riskShares = Math.floor(cappedBudget / price);
-          riskCost = riskShares * price;
-          riskActualPct = (riskCost / equity) * 100;
-        }
-
-        return {
-          ready: true,
-          capPct: capPct,
-          equity: equity,
-          price: price,
-          stopRef: stopRef,
-          fixedBudget: fixedBudget,
-          fixedShares: fixedShares,
-          fixedCost: fixedCost,
-          fixedActualPct: fixedActualPct,
-          hasStop: hasStop,
-          stopInvalid: stopRef !== null && stopRef >= price,
-          stopDistPct: stopDistPct,
-          fixedLossPct: fixedLossPct,
-          riskTargetPct: riskTargetPct,
-          riskShares: riskShares,
-          riskCost: riskCost,
-          riskActualPct: riskActualPct
+          rrMode: rrMode,
+          expGainPct: expGainPct,
+          rrRatio: rrRatio,
+          refTargets: refTargets,
+          orderReady: orderReady,
+          cappedBy: cappedBy,
+          fullShares: fullShares,
+          fullAmount: fullAmount,
+          fullActualPct: fullActualPct,
+          halfShares: halfShares,
+          halfAmount: halfAmount,
+          halfActualPct: halfActualPct,
+          estLossAmt: estLossAmt,
+          estLossPct: estLossPct
         };
       }
 
       function computeHalfSell() {
         const raw = parseInt(state.inputs.holdings, 10);
         if (!Number.isFinite(raw) || raw <= 0) return { ready: false };
-        // Round to nearest 100 for half-sell, handling odd lots cleanly
         let sell = Math.round((raw / 2) / 100) * 100;
         if (raw >= 200 && sell === 0) sell = 100;
         if (sell > raw) sell = Math.floor(raw / 100) * 100;
         const keep = raw - sell;
         return { ready: true, total: raw, sell: sell, keep: keep };
+      }
+
+      /* US Pure QQQ Quick Position Calculator */
+      function computeQqqTiers() {
+        const equity = parsePos(state.qqqInputs.totalEquity);
+        const price = parsePos(state.qqqInputs.qqqPrice);
+        if (equity === null) return { ready: false };
+
+        function calc(pct) {
+          const amt = equity * (pct / 100);
+          const shares = price !== null ? Math.floor(amt / price) : null;
+          return { pct: pct, amt: amt, shares: shares };
+        }
+
+        return {
+          ready: true,
+          equity: equity,
+          price: price,
+          core50: calc(50),
+          swing30: calc(30),
+          swingHalf15: calc(15),
+          cash20: calc(20),
+          shot1_25: calc(25),
+          shot2_25: calc(25)
+        };
       }
 
       /* =======================================================================
@@ -1894,24 +2334,31 @@
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
       }
 
-      function buildGainCardHTML(limitPct, modeKey) {
+      function buildGainCardHTML() {
+        const limitPct = getCnGainLimit();
         return (
           '<div class="tool-card">' +
             '<div class="tool-card-top">' +
-              '<span class="tool-card-label">实时涨幅红线校验（上限 &lt;' + limitPct + '%）</span>' +
-              '<span class="gain-badge" id="gainBadge">待输入</span>' +
+              '<span class="tool-card-label">实时涨幅红线（上限 &lt;' + limitPct + '%）</span>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<div class="board-pill-row" role="group" aria-label="板块涨跌幅上限">' +
+                  '<button type="button" class="board-pill-btn' + (state.cnBoard === '10' ? ' active' : '') + '" data-cn-board="10">10cm</button>' +
+                  '<button type="button" class="board-pill-btn' + (state.cnBoard === '20' ? ' active' : '') + '" data-cn-board="20">20cm</button>' +
+                '</div>' +
+                '<span class="gain-badge" id="gainBadge">待输入</span>' +
+              '</div>' +
             '</div>' +
             '<div class="input-row-2">' +
               '<div class="input-group">' +
-                '<label for="inputPrevClose">昨收价 (元)</label>' +
+                '<label for="inputPrevClose">昨收价 (¥)</label>' +
                 '<input type="number" id="inputPrevClose" class="num-input" inputmode="decimal" step="0.01" placeholder="如 40.12" value="' + escapeAttr(state.inputs.prevClose) + '" />' +
               '</div>' +
               '<div class="input-group">' +
-                '<label for="inputCurrPrice">现价 (元 · 同步下方算账器)</label>' +
+                '<label for="inputCurrPrice">现价 (¥ · 同步算账器)</label>' +
                 '<input type="number" id="inputCurrPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="如 42.10" value="' + escapeAttr(state.inputs.currPrice) + '" />' +
               '</div>' +
             '</div>' +
-            '<div class="inline-alert" id="gainInlineAlert" data-mode="' + modeKey + '"></div>' +
+            '<div class="inline-alert" id="gainInlineAlert"></div>' +
           '</div>'
         );
       }
@@ -1940,61 +2387,43 @@
         );
       }
 
-      function buildUsAllocCardHTML() {
-        const isOpen = !!state.usAllocOpen;
-        return (
-          '<div class="us-alloc-card' + (isOpen ? ' open' : '') + '" id="usAllocCard">' +
-            '<button type="button" class="us-alloc-trigger" id="btnToggleUsAlloc" aria-expanded="' + isOpen + '">' +
-              '<span>美股 60 / 20 / 20 资金配比总纲</span>' +
-              '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
-            '</button>' +
-            '<div class="us-alloc-body">' +
-              '<div class="alloc-row alloc-core">' +
-                '<span class="alloc-pct">60%</span>' +
-                '<div class="alloc-text"><strong>QQQ（核心压舱石）：</strong>屏蔽短线指标，机械阶梯买入（从阶段高点回撤 <span class="hl-num">-5%</span> / <span class="hl-num">-10%</span> / <span class="hl-num">-15%</span> 或回踩日线 <span class="hl-num">MA60</span> / <span class="hl-num">MA120</span> 分批加仓）。</div>' +
-              '</div>' +
-              '<div class="alloc-row alloc-sat">' +
-                '<span class="alloc-pct">20%</span>' +
-                '<div class="alloc-text"><strong>科技龙头（卫星仓）：</strong>同一时间只做 <span class="hl-num">1</span> 只，严禁亏损补仓、严禁跨池挪用资金。</div>' +
-              '</div>' +
-              '<div class="alloc-row alloc-cash">' +
-                '<span class="alloc-pct">20%</span>' +
-                '<div class="alloc-text"><strong>美元现金（预备队）：</strong>平时吃息，专供 QQQ 深度回调时抄底。</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>'
-        );
-      }
-
-      function buildSizingCalcHTML(tabKey) {
+      /* A-Share Upgraded Calculator HTML */
+      function buildCnComboCalcHTML(tabKey) {
         const calcKey = 'CN_' + tabKey;
         const isOpen = !!state.calcOpen[calcKey];
         return (
           '<div class="accordion-card' + (isOpen ? ' open' : '') + '" id="sizingCalcCard">' +
             '<button type="button" class="accordion-trigger" id="btnToggleCalc" data-calc-key="' + calcKey + '" aria-expanded="' + isOpen + '">' +
               '<span class="accordion-trigger-left">' +
-                '<span>仓位与以损定仓算账器</span>' +
-                '<span class="accordion-sub">固定20% vs 2%风控参考</span>' +
+                '<span>以损定仓 + 盈亏比合体算账器</span>' +
+                '<span class="accordion-sub">≤8%止损 · R:R · 20%/10%股数</span>' +
               '</span>' +
               '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
             '</button>' +
             '<div class="accordion-body">' +
-              '<div class="input-row-3" style="margin-top:8px;">' +
+              '<div class="input-row-2" style="margin-top:8px;">' +
                 '<div class="input-group">' +
-                  '<label for="inputTotalEquity">总资金 (元)</label>' +
+                  '<label for="inputTotalEquity">总资金 (¥)</label>' +
                   '<input type="number" id="inputTotalEquity" class="num-input" inputmode="numeric" step="10000" value="' + escapeAttr(state.inputs.totalEquity) + '" />' +
                 '</div>' +
                 '<div class="input-group">' +
-                  '<label for="inputCalcPrice">现价 (元)</label>' +
-                  '<input type="number" id="inputCalcPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="同步上方" value="' + escapeAttr(state.inputs.currPrice) + '" />' +
-                '</div>' +
-                '<div class="input-group">' +
-                  '<label for="inputRedLine">日线红线价 (选填)</label>' +
-                  '<input type="number" id="inputRedLine" class="num-input" inputmode="decimal" step="0.01" placeholder="如 37.82" value="' + escapeAttr(state.inputs.dailyRedLine) + '" />' +
+                  '<label for="inputRiskPct">单笔风险 (%)</label>' +
+                  '<input type="number" id="inputRiskPct" class="num-input" inputmode="decimal" step="0.5" placeholder="如 2" value="' + escapeAttr(state.inputs.riskPct) + '" />' +
                 '</div>' +
               '</div>' +
-              '<div class="explain-box">' +
-                '💡 <strong>什么是以损定仓？</strong>用【总资金×2%最大可亏额 ÷ 现价到日线红线的止损距离】，防止高波动宽止损股票亏超预期。下方同时给出「固定20%」与「以损定仓参考」，由你自由决定按哪个买。' +
+              '<div class="input-row-3" style="margin-top:7px;">' +
+                '<div class="input-group">' +
+                  '<label for="inputCalcPrice">现价 / 买入价</label>' +
+                  '<input type="number" id="inputCalcPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="如 42.10" value="' + escapeAttr(state.inputs.currPrice) + '" />' +
+                '</div>' +
+                '<div class="input-group">' +
+                  '<label for="inputRedLine">止损价 (日线红线)</label>' +
+                  '<input type="number" id="inputRedLine" class="num-input" inputmode="decimal" step="0.01" placeholder="如 39.20" value="' + escapeAttr(state.inputs.dailyRedLine) + '" />' +
+                '</div>' +
+                '<div class="input-group">' +
+                  '<label for="inputTargetPrice">目标价 (选填)</label>' +
+                  '<input type="number" id="inputTargetPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="压力/前高" value="' + escapeAttr(state.inputs.targetPrice) + '" />' +
+                '</div>' +
               '</div>' +
               '<div id="sizingOutput"></div>' +
             '</div>' +
@@ -2002,65 +2431,66 @@
         );
       }
 
-      function buildUsSizingCalcHTML(tabKey, maxPct) {
-        const calcKey = 'US_' + tabKey;
-        const isOpen = !!state.calcOpen[calcKey];
-        const isBounce = maxPct === 10;
-        const priceLabel = tabKey === 'B' ? '挂单/现价 ($)' : '现价 ($)';
-        const stopLabel = isBounce ? '前低止损价 ($)' : '日线红线价 ($)';
-        const stopPlaceholder = isBounce ? '如 115.00' : '如 128.50';
-        const subText = isBounce ? '特例上限10% vs 2%风控' : '上限20% vs 2%风控参考';
-        const explainText = isBounce
-          ? '💡 <strong>特例仓位红线（≤10%）：</strong>超跌反弹最大仓位严格锁死 <strong>10%</strong>，并同步按【总资金×2% ÷ 现价到前低止损距离】给出以损定仓参考。'
-          : '💡 <strong>美股以损定仓（$）：</strong>用【总资金×2%最大可亏额 ÷ 现价到止损参考价的距离】，同时对比「固定' + maxPct + '%卫星仓」与「2%风控参考」。';
+      /* US Pure QQQ Quick Position Calculator HTML */
+      function buildQqqQuickCalcHTML() {
+        const isOpen = !!state.qqqCalcOpen;
         return (
-          '<div class="accordion-card' + (isOpen ? ' open' : '') + '" id="sizingCalcCard">' +
-            '<button type="button" class="accordion-trigger" id="btnToggleCalc" data-calc-key="' + calcKey + '" aria-expanded="' + isOpen + '">' +
-              '<span class="accordion-trigger-left">' +
-                '<span>美股仓位与以损定仓算账器</span>' +
-                '<span class="accordion-sub' + (isBounce ? ' hl-warn' : '') + '">' + subText + '</span>' +
-              '</span>' +
+          '<div class="qqq-calc-card' + (isOpen ? ' open' : '') + '" id="qqqCalcCard">' +
+            '<button type="button" class="qqq-calc-trigger" id="btnToggleQqqCalc" aria-expanded="' + isOpen + '">' +
+              '<span>📐 QQQ 仓位速算器（50底 / 30波段 / 20现金）</span>' +
               '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
             '</button>' +
-            '<div class="accordion-body">' +
-              '<div class="input-row-3" style="margin-top:8px;">' +
+            '<div class="qqq-calc-body">' +
+              '<div class="qqq-rhythm-bar">' +
+                '🕐 早 <span class="hl-num">08:00</span> 仅看 <strong>QQQ RTH 日线</strong>收盘复盘（UT Bot 10,2,false + MA20）；动手窗口锁死 <span class="hl-num">22:45～23:15</span>（夏令时 <span class="hl-num">21:45～22:15</span>）。' +
+              '</div>' +
+              '<div class="input-row-2">' +
                 '<div class="input-group">' +
-                  '<label for="inputUsTotalEquity">美股总资金 ($)</label>' +
-                  '<input type="number" id="inputUsTotalEquity" class="num-input" inputmode="numeric" step="1000" value="' + escapeAttr(state.usInputs.totalEquity) + '" />' +
+                  '<label for="inputQqqEquity">美股总资金 ($ · 必填)</label>' +
+                  '<input type="number" id="inputQqqEquity" class="num-input" inputmode="numeric" step="1000" placeholder="如 20000" value="' + escapeAttr(state.qqqInputs.totalEquity) + '" />' +
                 '</div>' +
                 '<div class="input-group">' +
-                  '<label for="inputUsPrice">' + priceLabel + '</label>' +
-                  '<input type="number" id="inputUsPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="如 135.20" value="' + escapeAttr(state.usInputs.currPrice) + '" />' +
-                '</div>' +
-                '<div class="input-group">' +
-                  '<label for="inputUsRedLine">' + stopLabel + '</label>' +
-                  '<input type="number" id="inputUsRedLine" class="num-input" inputmode="decimal" step="0.01" placeholder="' + stopPlaceholder + '" value="' + escapeAttr(state.usInputs.dailyRedLine) + '" />' +
+                  '<label for="inputQqqPrice">QQQ 现价 ($ · 选填算股数)</label>' +
+                  '<input type="number" id="inputQqqPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="不填只看金额" value="' + escapeAttr(state.qqqInputs.qqqPrice) + '" />' +
                 '</div>' +
               '</div>' +
-              '<div class="explain-box">' + explainText + '</div>' +
-              '<div id="sizingOutput"></div>' +
+              '<div id="qqqCalcOutput"></div>' +
             '</div>' +
           '</div>'
         );
       }
 
       /* =======================================================================
-         Render Header, Tabs & Active Stage
+         Render Header, Quick-Lookup, Tabs & Active Stage
          ======================================================================= */
       function getCurrentScenarios() {
         return state.market === 'US' ? SCENARIOS_US : SCENARIOS_CN;
       }
 
+      function getCurrentTabKeys() {
+        return state.market === 'US' ? TAB_KEYS_US : TAB_KEYS_CN;
+      }
+
       function getCurrentTab() {
-        return state.activeTab[state.market];
+        const keys = getCurrentTabKeys();
+        let tab = state.activeTab[state.market];
+        if (keys.indexOf(tab) === -1) {
+          tab = 'A';
+          state.activeTab[state.market] = 'A';
+        }
+        return tab;
       }
 
       function renderHeader() {
         const isUS = state.market === 'US';
-        appTitle.textContent = isUS ? 'UT Bot 美股 60/20/20' : 'UT Bot 方案2 滚仓检查单';
-        badgePrimary.textContent = isUS ? '60QQQ · 20科技 · 20现金' : '3×20% + 40%现金';
-        badgeSecondary.textContent = isUS ? 'RTH 10, 2, false' : '10, 2, false';
+        appTitle.textContent = isUS ? 'UT Bot 纯 QQQ 三层仓位' : 'UT Bot 方案2 滚仓检查单';
+        badgePrimary.textContent = isUS ? '50底仓 · 30波段 · 20现金' : '3×20% + 40%现金';
+        badgeSecondary.textContent = isUS ? 'RTH 10, 2, false + MA20' : '10, 2, false';
         btnOpenAlarm.style.display = isUS ? 'none' : '';
+
+        qqqLookupWrap.classList.toggle('visible', isUS);
+        qqqLookupWrap.classList.toggle('open', isUS && state.qqqLookupOpen);
+        btnToggleQqqLookup.setAttribute('aria-expanded', String(isUS && state.qqqLookupOpen));
 
         marketButtons.forEach(function (btn) {
           const m = btn.getAttribute('data-market');
@@ -2072,9 +2502,12 @@
 
       function renderTabs() {
         const scenarios = getCurrentScenarios();
+        const keys = getCurrentTabKeys();
         const activeTab = getCurrentTab();
+        tabBar.classList.toggle('tab-bar-4', state.market === 'US');
+
         let html = '';
-        TAB_KEYS.forEach(function (key) {
+        keys.forEach(function (key) {
           const cfg = scenarios[key];
           const isActive = key === activeTab;
           const baseCls = cfg.theme === 'warn' ? ' tab-warn' : '';
@@ -2099,7 +2532,7 @@
         let html = '';
 
         if (state.market === 'US') {
-          html += buildUsAllocCardHTML();
+          html += buildQqqQuickCalcHTML();
         }
 
         html += (
@@ -2114,22 +2547,25 @@
 
         if (state.market === 'CN') {
           if (tab === 'A') {
-            const is1030 = state.subModeA === '1030';
             html += (
-              '<div class="sub-toggle" role="group">' +
-                '<button type="button" class="sub-toggle-btn' + (is1030 ? ' active' : '') + '" data-submode="1030">10:30 首根 1H</button>' +
-                '<button type="button" class="sub-toggle-btn' + (!is1030 ? ' active-warn' : '') + '" data-submode="1450">14:50 尾盘终审</button>' +
+              '<div class="us-notice-box notice-warn">' +
+                '⏰ <strong>执行窗口：</strong><span class="hl-num">9:30～10:29</span> 绝不动手；<strong><span class="hl-num">14:50</span> 尾盘确认稳住一次性买满 <span class="hl-num">20%</span>（主力推荐）</strong>。若盘中整点（<span class="hl-num">10:30/11:30/14:00</span>）出信号：缩量拉红无条件等 <span class="hl-num">14:50</span>；明显放量且无上影可先买 <span class="hl-num">10%</span>，<span class="hl-num">14:50</span> 不跳水再补 <span class="hl-num">10%</span>。' +
               '</div>'
             );
-            html += buildGainCardHTML(is1030 ? 5 : 6, is1030 ? 'A_1030' : 'A_1450');
-            html += buildChecklistHTML(is1030 ? 'A_1030' : 'A_1450', is1030 ? cfg.items1030 : cfg.items1450, 'buy');
-            html += buildSizingCalcHTML('A');
+            html += buildGainCardHTML();
+            html += buildChecklistHTML('CN_A', cfg.items, 'buy', '当日首次翻红 · 准入条件勾选');
+            html += buildCnComboCalcHTML('A');
           } else if (tab === 'B') {
-            html += buildGainCardHTML(6, 'B');
-            html += buildChecklistHTML('B', cfg.items, 'buy');
-            html += buildSizingCalcHTML('B');
+            html += (
+              '<div class="us-notice-box notice-warn">' +
+                '⏰ <strong>执行窗口：</strong><span class="hl-num">14:50</span> 尾盘出信号直接一次性买满 <span class="hl-num">20%</span>；盘中整点（<span class="hl-num">10:30/11:30/14:00</span>）默认先买 <span class="hl-num">10%</span> 拿先手，<span class="hl-num">14:50</span> 不回落破位再补 <span class="hl-num">10%</span>（仅当板块/大盘强共振 + 当根 1H 倍量饱满 + 距红线止损 <span class="hl-num">≤ 4%～5%</span> 时，才允许整点一次买满 <span class="hl-num">20%</span>）。' +
+              '</div>'
+            );
+            html += buildGainCardHTML();
+            html += buildChecklistHTML('CN_B', cfg.items, 'buy', '1H 二波 · 准入条件勾选');
+            html += buildCnComboCalcHTML('B');
           } else if (tab === 'C') {
-            html += buildChecklistHTML('C', cfg.items, 'sell');
+            html += buildChecklistHTML('CN_C', cfg.items, 'sell');
             html += (
               '<div class="tool-card">' +
                 '<div class="tool-card-top">' +
@@ -2143,58 +2579,60 @@
               '</div>'
             );
           } else if (tab === 'D') {
-            html += buildChecklistHTML('D', cfg.items, 'buy');
+            html += buildChecklistHTML('CN_D', cfg.items, 'buy');
           } else if (tab === 'E') {
-            html += buildChecklistHTML('E', cfg.items, 'sell');
+            html += buildChecklistHTML('CN_E', cfg.items, 'sell');
           }
         } else {
-          // US 60/20/20 Scenarios
+          // US Pure QQQ 4-State Closed Loop
           if (tab === 'A') {
             html += (
-              '<div class="us-notice-box notice-warn">' +
-                '⏰ <strong>执行窗口：</strong><span class="hl-num">22:45～23:15</span>（夏令时 <span class="hl-num">21:45～22:15</span>），避开开盘前 15 分钟毛刺；<strong>严禁白天夜盘 / 盘前下单</strong>。' +
+              '<div class="us-notice-box notice-info">' +
+                '📏 <strong>箱体画线尺子：</strong>取近 <strong><span class="hl-num">15～20</span> 个交易日</strong> <span class="hl-num">RTH</span> 日线高点收盘连线作为箱体上沿，低点支撑带作为箱体下沿。' +
               '</div>'
             );
-            html += buildChecklistHTML('US_A', cfg.items, 'buy', '动手前 4 条逐项打勾确认');
-            html += buildUsSizingCalcHTML('A', 20);
+            html += buildChecklistHTML('US_A', cfg.items, 'buy', '真突破确认（早 08:00 看 RTH 日线收盘）');
+            html += (
+              '<div class="us-notice-box notice-warn">' +
+                '🎯 <strong>建仓节奏：</strong>温和突破一次性买回 <strong><span class="hl-num">30%</span></strong>；若突破当日罕见大涨 <strong><span class="hl-num">&gt; 2.5%～3%</span></strong>，拆成<strong>先买 <span class="hl-num">15%</span> 拿先手 + 回踩箱顶/MA20 不破再补 <span class="hl-num">15%</span></strong>。' +
+              '</div>'
+            );
+            html += (
+              '<div class="us-notice-box">' +
+                '💡 <strong>底仓补缺备注：</strong>若此前恐慌未买够 <span class="hl-num">50%</span> 底仓、遇 V 反连阳刚站上 <span class="hl-num">MA20</span>，严禁一把追满，先补一半缺口治踏空，留一半等首次缩量回踩 <span class="hl-num">MA20/MA10</span> 再补。' +
+              '</div>'
+            );
           } else if (tab === 'B') {
             html += (
-              '<div class="us-notice-box notice-warn">' +
-                '⏰ <strong>执行窗口：</strong><span class="hl-num">22:45～23:15</span>（夏令时 <span class="hl-num">21:45～22:15</span>），<strong class="hl-red">严禁市价追高</strong>。' +
-              '</div>'
-            );
-            html += buildChecklistHTML('US_B', cfg.items, 'buy', '动手前 5 条逐项打勾确认');
-            html += buildUsSizingCalcHTML('B', 20);
-          } else if (tab === 'C') {
-            html += buildChecklistHTML('US_C', cfg.items, 'sell', '持仓触发哪条即勾选对应动作');
-          } else if (tab === 'D') {
-            html += (
               '<div class="us-notice-box notice-sell">' +
-                '🛡️ <strong>核心原则：买入等收盘，卖出挂硬单</strong>。成交后睡前必挂条件止损单，盘中跌穿自动离场。' +
+                '🛡️ <strong>核心铁律：</strong>只砍 <strong><span class="hl-num">30%</span> 波段仓</strong>，<strong><span class="hl-num">50%</span> 底仓一根毫毛不动</strong>；QQQ 盘中毛刺多，<strong>不挂紧贴红线或箱顶的盘中硬止损，只认 RTH 日线收盘</strong>，次晚 <span class="hl-num">22:45～23:15</span> 执行退出。' +
               '</div>'
             );
-            html += buildChecklistHTML('US_D', cfg.items, 'sell', '睡前硬止损动作确认');
-            html += (
-              '<div class="tool-card">' +
-                '<div class="tool-card-top">' +
-                  '<span class="tool-card-label">睡前硬止损挂单参考（红线下方 1%～2%）</span>' +
-                '</div>' +
-                '<div class="input-group">' +
-                  '<label for="inputUsStopRef">日线红线价 ($ · 同步算账器)</label>' +
-                  '<input type="number" id="inputUsStopRef" class="num-input focus-green" inputmode="decimal" step="0.01" placeholder="如 128.50" value="' + escapeAttr(state.usInputs.dailyRedLine) + '" />' +
-                '</div>' +
-                '<div id="usStopRefOutput"></div>' +
-              '</div>'
-            );
-          } else if (tab === 'E') {
+            html += buildChecklistHTML('US_B', cfg.items, 'sell', '两道机械离场线（谁先触发按谁走）');
             html += (
               '<div class="us-notice-box notice-danger">' +
-                '⚠️ <strong>核心定性：</strong>空头趋势（<span class="hl-num">MA20</span> 下方）里偷一口情绪反弹，<strong>严禁幻想反转，严禁亏损补仓</strong>。<br />' +
-                '🛑 <strong>仓位红线：</strong>最大仓位严格锁死 <span class="hl-num">≤ 10%</span>。' +
+                '🚨 <strong>防连环打脸补丁：</strong>假突破止损后，<strong>立刻将箱体上沿上移至本次假突破留下的最高点</strong>；后续必须放量收过该新高点才允许重新动用 <span class="hl-num">30%</span> 波段仓，严禁在旧箱顶反复挨耳光。' +
               '</div>'
             );
-            html += buildChecklistHTML('US_E', cfg.items, 'warn', '明确买入点（动手前 4 条勾选）');
-            html += buildUsSizingCalcHTML('E', 10);
+            html += (
+              '<div class="us-notice-box notice-info">' +
+                '✅ <strong>良性回踩过滤：</strong>盘中刺破箱顶但 <span class="hl-num">RTH</span> 收盘重新拉回箱顶上方，属良性回踩确认，<strong>不动</strong>。' +
+              '</div>'
+            );
+          } else if (tab === 'C') {
+            html += buildChecklistHTML('US_C', cfg.items, 'sell', '横盘休眠判定与向下真破位核对');
+            html += (
+              '<div class="us-notice-box notice-danger">' +
+                '🛑 <strong>破位初期纪律：</strong>因 <span class="hl-num">30%</span> 波段已提前变现，向下破位时<strong>一股不用卖</strong>；但<strong>严禁在破位第一脚急着抄底接飞刀</strong>，死拿 <span class="hl-num">50%</span> 现金等待杀出深度后转入 <span class="hl-num">Tab D</span>。' +
+              '</div>'
+            );
+          } else if (tab === 'D') {
+            html += (
+              '<div class="us-notice-box notice-danger">' +
+                '🚨 <strong>严禁一枪打满 · 严禁中途追反弹：</strong>动用 <span class="hl-num">50%</span> 现金必须在 <span class="hl-num">MA20</span> 下方分两枪建仓并绑定 <span class="hl-num">MA20</span> 机械抽回现金。<span class="hl-red">若错过首日止跌、QQQ 已在 MA20 下方连涨数日靠近 MA20，全程观望绝不中途追买！</span>' +
+              '</div>'
+            );
+            html += buildChecklistHTML('US_D', cfg.items, 'warn', '两枪抄底与 MA20 机械撤退闭环');
           }
         }
 
@@ -2207,23 +2645,23 @@
          Bind Stage Events
          ======================================================================= */
       function bindStageEvents() {
-        // US 60/20/20 allocation accordion
-        const btnToggleUsAlloc = document.getElementById('btnToggleUsAlloc');
-        const usAllocCard = document.getElementById('usAllocCard');
-        if (btnToggleUsAlloc && usAllocCard) {
-          btnToggleUsAlloc.addEventListener('click', function () {
-            state.usAllocOpen = !state.usAllocOpen;
-            usAllocCard.classList.toggle('open', state.usAllocOpen);
-            btnToggleUsAlloc.setAttribute('aria-expanded', String(state.usAllocOpen));
+        // US QQQ quick calc accordion
+        const btnToggleQqqCalc = document.getElementById('btnToggleQqqCalc');
+        const qqqCalcCard = document.getElementById('qqqCalcCard');
+        if (btnToggleQqqCalc && qqqCalcCard) {
+          btnToggleQqqCalc.addEventListener('click', function () {
+            state.qqqCalcOpen = !state.qqqCalcOpen;
+            qqqCalcCard.classList.toggle('open', state.qqqCalcOpen);
+            btnToggleQqqCalc.setAttribute('aria-expanded', String(state.qqqCalcOpen));
           });
         }
 
-        // Sub-mode switcher (CN A)
-        mainStage.querySelectorAll('[data-submode]').forEach(function (btn) {
+        // CN board limit switch (10cm / 20cm)
+        mainStage.querySelectorAll('[data-cn-board]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            const next = btn.getAttribute('data-submode');
-            if (state.subModeA !== next) {
-              state.subModeA = next;
+            const next = btn.getAttribute('data-cn-board');
+            if (state.cnBoard !== next) {
+              state.cnBoard = next;
               renderStage();
             }
           });
@@ -2254,17 +2692,20 @@
           });
         });
 
-        // CN inputs
+        // CN inputs (manual values preserved across tabs)
         const prevInput = document.getElementById('inputPrevClose');
         const currInput = document.getElementById('inputCurrPrice');
         const calcPriceInput = document.getElementById('inputCalcPrice');
         const equityInput = document.getElementById('inputTotalEquity');
+        const riskPctInput = document.getElementById('inputRiskPct');
         const redLineInput = document.getElementById('inputRedLine');
+        const targetPriceInput = document.getElementById('inputTargetPrice');
 
         if (prevInput) {
           prevInput.addEventListener('input', function () {
             state.inputs.prevClose = prevInput.value;
-            updateAllDynamic();
+            updateGainDisplay();
+            updateVerdict();
           });
         }
         if (currInput) {
@@ -2273,7 +2714,9 @@
             if (calcPriceInput && calcPriceInput.value !== currInput.value) {
               calcPriceInput.value = currInput.value;
             }
-            updateAllDynamic();
+            updateGainDisplay();
+            updateCnComboDisplay();
+            updateVerdict();
           });
         }
         if (calcPriceInput) {
@@ -2282,62 +2725,43 @@
             if (currInput && currInput.value !== calcPriceInput.value) {
               currInput.value = calcPriceInput.value;
             }
-            updateAllDynamic();
+            updateGainDisplay();
+            updateCnComboDisplay();
+            updateVerdict();
           });
         }
         if (equityInput) {
           equityInput.addEventListener('input', function () {
             state.inputs.totalEquity = equityInput.value;
             saveTotalEquity('CN', equityInput.value);
-            updateSizingDisplay();
+            updateCnComboDisplay();
+            updateVerdict();
+          });
+        }
+        if (riskPctInput) {
+          riskPctInput.addEventListener('input', function () {
+            state.inputs.riskPct = riskPctInput.value;
+            saveRiskPctCN(riskPctInput.value);
+            updateCnComboDisplay();
             updateVerdict();
           });
         }
         if (redLineInput) {
           redLineInput.addEventListener('input', function () {
             state.inputs.dailyRedLine = redLineInput.value;
-            updateSizingDisplay();
+            updateCnComboDisplay();
+            updateVerdict();
+          });
+        }
+        if (targetPriceInput) {
+          targetPriceInput.addEventListener('input', function () {
+            state.inputs.targetPrice = targetPriceInput.value;
+            updateCnComboDisplay();
             updateVerdict();
           });
         }
 
-        // US inputs
-        const usEquityInput = document.getElementById('inputUsTotalEquity');
-        const usPriceInput = document.getElementById('inputUsPrice');
-        const usRedLineInput = document.getElementById('inputUsRedLine');
-        const usStopRefInput = document.getElementById('inputUsStopRef');
-
-        if (usEquityInput) {
-          usEquityInput.addEventListener('input', function () {
-            state.usInputs.totalEquity = usEquityInput.value;
-            saveTotalEquity('US', usEquityInput.value);
-            updateUsSizingDisplay();
-            updateVerdict();
-          });
-        }
-        if (usPriceInput) {
-          usPriceInput.addEventListener('input', function () {
-            state.usInputs.currPrice = usPriceInput.value;
-            updateUsSizingDisplay();
-            updateVerdict();
-          });
-        }
-        if (usRedLineInput) {
-          usRedLineInput.addEventListener('input', function () {
-            state.usInputs.dailyRedLine = usRedLineInput.value;
-            updateUsSizingDisplay();
-            updateVerdict();
-          });
-        }
-        if (usStopRefInput) {
-          usStopRefInput.addEventListener('input', function () {
-            state.usInputs.dailyRedLine = usStopRefInput.value;
-            updateUsStopRefDisplay();
-            updateVerdict();
-          });
-        }
-
-        // Accordion toggle (shared CN & US)
+        // CN accordion toggle
         const btnToggleCalc = document.getElementById('btnToggleCalc');
         const calcCard = document.getElementById('sizingCalcCard');
         if (btnToggleCalc && calcCard) {
@@ -2349,12 +2773,32 @@
           });
         }
 
-        // Half-sell input (CN C)
+        // CN Half-sell input (Tab C)
         const holdingsInput = document.getElementById('inputHoldings');
         if (holdingsInput) {
           holdingsInput.addEventListener('input', function () {
             state.inputs.holdings = holdingsInput.value;
             updateHalfSellDisplay();
+            updateVerdict();
+          });
+        }
+
+        // US QQQ quick calc inputs (2 independent inputs)
+        const qqqEquityInput = document.getElementById('inputQqqEquity');
+        const qqqPriceInput = document.getElementById('inputQqqPrice');
+
+        if (qqqEquityInput) {
+          qqqEquityInput.addEventListener('input', function () {
+            state.qqqInputs.totalEquity = qqqEquityInput.value;
+            saveTotalEquity('US', qqqEquityInput.value);
+            updateQqqCalcDisplay();
+            updateVerdict();
+          });
+        }
+        if (qqqPriceInput) {
+          qqqPriceInput.addEventListener('input', function () {
+            state.qqqInputs.qqqPrice = qqqPriceInput.value;
+            updateQqqCalcDisplay();
             updateVerdict();
           });
         }
@@ -2366,11 +2810,10 @@
       function updateAllDynamic() {
         if (state.market === 'CN') {
           updateGainDisplay();
-          updateSizingDisplay();
+          updateCnComboDisplay();
           updateHalfSellDisplay();
         } else {
-          updateUsSizingDisplay();
-          updateUsStopRefDisplay();
+          updateQqqCalcDisplay();
         }
         updateVerdict();
       }
@@ -2381,6 +2824,7 @@
         if (!badge || !alertBox) return;
 
         const g = computeGain();
+        const limitPct = getCnGainLimit();
         badge.className = 'gain-badge';
         alertBox.className = 'inline-alert';
         alertBox.textContent = '';
@@ -2394,19 +2838,10 @@
         const pctText = sign + g.pct.toFixed(2) + '%';
         badge.textContent = pctText;
 
-        const mode = alertBox.getAttribute('data-mode');
-        if (mode === 'A_1030' && g.pct >= 5 - 1e-9) {
+        if (g.pct >= limitPct - 1e-9) {
           badge.classList.add('veto');
           alertBox.classList.add('show', 'alert-veto');
-          alertBox.textContent = '涨幅达 5%（' + pctText + '），放弃路径 A，严禁追高！';
-        } else if (mode === 'A_1450' && g.pct >= 6 - 1e-9) {
-          badge.classList.add('patch');
-          alertBox.classList.add('show', 'alert-patch');
-          alertBox.textContent = '涨幅达 6% 逼近涨停：停止当日补仓！早盘已买 50% 自动转为日线底仓，余 50% 等后续 1H 回踩补入。';
-        } else if (mode === 'B' && g.pct >= 6 - 1e-9) {
-          badge.classList.add('veto');
-          alertBox.classList.add('show', 'alert-veto');
-          alertBox.textContent = '涨幅达 6%（' + pctText + '），触发追高红线，放弃本次信号！';
+          alertBox.textContent = '涨幅达 ' + limitPct + '%（' + pctText + '，' + state.cnBoard + 'cm 板块上限），触发追高红线，放弃本次信号！';
         } else if (g.pct >= 0) {
           badge.classList.add('ok-up');
         } else {
@@ -2414,159 +2849,207 @@
         }
       }
 
-      function updateSizingDisplay() {
+      function updateCnComboDisplay() {
         const out = document.getElementById('sizingOutput');
         if (!out) return;
 
-        const s = computeSizing();
-        if (!s.ready) {
-          out.innerHTML = '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">填入「总资金」和「现价」即可自动测算固定 20% 偶数手与拆仓方案。</div>';
+        const c = computeCnCombo();
+        let html = '';
+
+        // Validation errors first (strictly prevent negative or NaN)
+        if (c.stopError) {
+          html += '<div class="plan-tip" style="background:var(--buy-bg);color:var(--buy-dark);border:1px solid var(--buy-border);">⛔ ' + c.stopError + '（已拦截，请检查止损价与现价）</div>';
+        }
+        if (c.targetError) {
+          html += '<div class="plan-tip tip-warn">⚠️ ' + c.targetError + '（目标价留空可自动倒推 1.5 / 2.0 / 3.0 盈亏比参考价）</div>';
+        }
+
+        if (c.price === null && !c.stopError && !c.targetError) {
+          html += '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">填入「现价 / 买入价」与「止损价（日线红线）」，自动输出止损空间、盈亏比（含倒推参考价）及建议下单股数。</div>';
+          out.innerHTML = html;
           return;
         }
 
-        // Card 1: Fixed 20%
-        let fixedExtra = '';
-        if (s.hasStop) {
-          const warnCls = s.fixedLossPct > 2.0 ? ' plan-warn' : '';
-          fixedExtra =
-            '<div class="plan-line">止损距离：<strong>-' + s.stopDistPct.toFixed(1) + '%</strong></div>' +
-            '<div class="plan-line' + warnCls + '">若止损亏总资金：<strong>' + s.fixedLossPct.toFixed(2) + '%</strong></div>';
-        } else if (s.stopInvalid) {
-          fixedExtra = '<div class="plan-line plan-warn">日线红线价需低于现价</div>';
-        }
+        // Output 1: Stop-Loss Distance (<= 8% redline)
+        if (c.hasValidStop) {
+          let stopTagCls = 'tag-normal';
+          let stopTagText = '合规（5%～8%）';
+          let stopSubText = '每股止损 R = ¥' + c.riskPerShare.toFixed(2) + '，位于 5%～8% 正常区间。';
 
-        const fixedCard =
-          '<div class="plan-card plan-fixed">' +
-            '<div class="plan-head"><span>固定 20% 方案</span><span>常用</span></div>' +
-            '<div class="plan-shares">' + (s.fixedShares > 0 ? s.fixedShares + ' 股' : '不足2手') + '</div>' +
-            '<div class="plan-line">计划：¥' + Math.round(s.fixedBudget).toLocaleString('zh-CN') + '</div>' +
-            '<div class="plan-line">5:5拆仓：' + s.fixedHalf + '+' + s.fixedHalf + ' 股</div>' +
-            '<div class="plan-line">实际仓位：' + s.fixedActualPct.toFixed(1) + '%</div>' +
-            fixedExtra +
-          '</div>';
+          if (c.stopDistPct <= 5 + 1e-9) {
+            stopTagCls = 'tag-ok';
+            stopTagText = '极窄止损 ≤5%';
+            stopSubText = '每股止损 R = ¥' + c.riskPerShare.toFixed(2) + '，极窄止损，满足路径 B 激进条件！';
+          } else if (c.stopDistPct > 8 + 1e-9) {
+            stopTagCls = 'tag-danger';
+            stopTagText = '⚠️ >8% 止损过宽';
+            stopSubText = '<span class="hl-red">止损过宽，建议放弃或减仓</span>（每股止损 R = ¥' + c.riskPerShare.toFixed(2) + '）。';
+          }
 
-        // Card 2: Risk-Based 2%
-        let riskCard = '';
-        let smartTip = '';
+          html += (
+            '<div class="calc-block">' +
+              '<div class="calc-block-head">' +
+                '<span>1. 止损空间（红线 ≤ 8%）</span>' +
+                '<span class="metric-tag ' + stopTagCls + '">-' + c.stopDistPct.toFixed(2) + '% · ' + stopTagText + '</span>' +
+              '</div>' +
+              '<div class="plan-line">' + stopSubText + '</div>' +
+            '</div>'
+          );
 
-        if (!s.hasStop) {
-          riskCard =
-            '<div class="plan-card plan-risk">' +
-              '<div class="plan-head"><span>以损定仓参考</span><span>2%风控</span></div>' +
-              '<div class="plan-line" style="margin-top:6px;">填入上方「日线红线价」即可自动测算缩仓参考。</div>' +
-            '</div>';
-        } else {
-          riskCard =
-            '<div class="plan-card plan-risk">' +
-              '<div class="plan-head"><span>以损定仓参考</span><span>2%风控</span></div>' +
-              '<div class="plan-shares">' + (s.riskShares > 0 ? s.riskShares + ' 股' : '不足2手') + '</div>' +
-              '<div class="plan-line">止损距离：-' + s.stopDistPct.toFixed(1) + '%</div>' +
-              '<div class="plan-line">建议仓位：<strong>' + s.riskTargetPct.toFixed(1) + '%</strong></div>' +
-              '<div class="plan-line">5:5拆仓：' + s.riskHalf + '+' + s.riskHalf + ' 股</div>' +
-              '<div class="plan-line">实际仓位：' + s.riskActualPct.toFixed(1) + '%</div>' +
-            '</div>';
+          // Output 2: Risk-Reward Ratio (Auto Dual Mode)
+          if (c.rrMode === 'target') {
+            let rrTagCls = 'tag-normal';
+            let rrTagText = '盈亏比合格';
+            let rrNumCls = '';
+            if (c.rrRatio < 1.5 - 1e-9) {
+              rrTagCls = 'tag-warn';
+              rrTagText = '⚠️ 肉太少、不划算';
+              rrNumCls = ' rr-low';
+            } else if (c.rrRatio >= 2.0 - 1e-9) {
+              rrTagCls = 'tag-ok';
+              rrTagText = '✅ 盈亏比优秀';
+              rrNumCls = ' rr-good';
+            }
 
-          if (s.stopDistPct <= 10.0) {
-            smartTip = '<div class="plan-tip tip-ok">✅ 止损 ≤ 10%（-' + s.stopDistPct.toFixed(1) + '%），直接按固定 20% 买即可，风险完全可控。</div>';
-          } else {
-            smartTip = '<div class="plan-tip tip-warn">⚠️ 止损 > 10% 偏宽（-' + s.stopDistPct.toFixed(1) + '%），参考缩仓至 ' + s.riskTargetPct.toFixed(1) + '%，或等回踩离红线更近再买。</div>';
+            html += (
+              '<div class="calc-block">' +
+                '<div class="calc-block-head">' +
+                  '<span>2. 盈亏比测算（模式 ① · 已填目标价）</span>' +
+                  '<span class="metric-tag ' + rrTagCls + '">' + rrTagText + '</span>' +
+                '</div>' +
+                '<div class="rr-live-row">' +
+                  '<span class="rr-live-big' + rrNumCls + '">' + c.rrRatio.toFixed(2) + ' : 1</span>' +
+                  '<span style="font-size:11.5px;font-weight:700;color:var(--buy-accent);">预期涨幅 +' + c.expGainPct.toFixed(2) + '%（目标 ¥' + c.targetVal.toFixed(2) + '）</span>' +
+                '</div>' +
+              '</div>'
+            );
+          } else if (c.rrMode === 'reverse' && c.refTargets) {
+            let refBoxes = '';
+            c.refTargets.forEach(function (t) {
+              refBoxes += (
+                '<div class="rr-ref-box">' +
+                  '<div class="rr-ref-ratio">' + t.mult.toFixed(1) + ' : 1</div>' +
+                  '<div class="rr-ref-price">¥' + t.price.toFixed(2) + '</div>' +
+                  '<div class="rr-ref-pct">+' + t.pct.toFixed(1) + '%</div>' +
+                '</div>'
+              );
+            });
+            html += (
+              '<div class="calc-block">' +
+                '<div class="calc-block-head">' +
+                  '<span>2. 盈亏比倒推参考价（模式 ② · 未填目标价）</span>' +
+                  '<span class="metric-tag">对照 K 线压力位</span>' +
+                '</div>' +
+                '<div class="rr-ref-grid">' + refBoxes + '</div>' +
+              '</div>'
+            );
           }
         }
 
-        out.innerHTML = '<div class="compare-grid">' + fixedCard + riskCard + '</div>' + smartTip;
+        // Output 3: Suggested Order Shares (min(20% cap, risk-based))
+        if (c.orderReady) {
+          const lossLine = c.estLossAmt !== null
+            ? '若止损预计亏 ' + fmtCNY(c.estLossAmt) + '（' + c.estLossPct.toFixed(2) + '%）'
+            : '填入止损价后自动叠加单笔风险约束';
+          html += (
+            '<div class="calc-block">' +
+              '<div class="calc-block-head">' +
+                '<span>3. 建议下单股数（100 股向下取整）</span>' +
+                '<span class="metric-tag tag-normal">' + c.cappedBy + '</span>' +
+              '</div>' +
+              '<div class="order-split-grid">' +
+                '<div class="order-box box-full">' +
+                  '<span class="order-box-label">满仓上限（20% / 以损定仓）</span>' +
+                  '<span class="order-box-shares">' + (c.fullShares > 0 ? c.fullShares + ' 股' : '不足1手') + '</span>' +
+                  '<span class="order-box-meta">' + fmtCNY(c.fullAmount) + '（占总资金 ' + c.fullActualPct.toFixed(1) + '%）</span>' +
+                '</div>' +
+                '<div class="order-box box-half">' +
+                  '<span class="order-box-label">先买一半（10% 先手）</span>' +
+                  '<span class="order-box-shares">' + (c.halfShares > 0 ? c.halfShares + ' 股' : '不足1手') + '</span>' +
+                  '<span class="order-box-meta">' + fmtCNY(c.halfAmount) + '（占总资金 ' + c.halfActualPct.toFixed(1) + '%）</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="plan-line" style="margin-top:5px;">' + lossLine + '</div>' +
+            '</div>'
+          );
+        }
+
+        out.innerHTML = html;
       }
 
-      function updateUsSizingDisplay() {
-        const out = document.getElementById('sizingOutput');
+      function updateQqqCalcDisplay() {
+        const out = document.getElementById('qqqCalcOutput');
         if (!out) return;
 
-        const tab = getCurrentTab();
-        const capPct = tab === 'E' ? 10 : 20;
-        const isBounce = capPct === 10;
-        const stopName = isBounce ? '前低止损价' : '日线红线价';
-        const s = computeUsSizing(capPct);
-
-        if (!s.ready) {
-          out.innerHTML = '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">填入「美股总资金 ($)」和「现价 ($)」即可自动测算上限 ' + capPct + '% 股数与以损定仓参考。</div>';
+        const q = computeQqqTiers();
+        if (!q.ready) {
+          out.innerHTML = '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;margin-top:0;">填入「美股总资金 ($)」即可实时拆算 5 个仓位档位金额；选填 QQQ 现价自动折算整股数。</div>';
           return;
         }
 
-        let fixedExtra = '';
-        if (s.hasStop) {
-          const warnCls = s.fixedLossPct > 2.0 ? ' plan-warn' : '';
-          fixedExtra =
-            '<div class="plan-line">止损距离：<strong>-' + s.stopDistPct.toFixed(1) + '%</strong></div>' +
-            '<div class="plan-line' + warnCls + '">若止损亏总资金：<strong>' + s.fixedLossPct.toFixed(2) + '%</strong></div>';
-        } else if (s.stopInvalid) {
-          fixedExtra = '<div class="plan-line plan-warn">' + stopName + '需低于现价</div>';
+        function shareHTML(tier) {
+          if (tier.shares === null) return '';
+          return '<span class="qqq-tier-shares">' + tier.shares + ' 股</span>';
         }
 
-        const fixedCard =
-          '<div class="plan-card plan-fixed">' +
-            '<div class="plan-head"><span>固定 ' + capPct + '% ' + (isBounce ? '特例上限' : '卫星仓') + '</span><span>' + (isBounce ? '≤10%红线' : '常用') + '</span></div>' +
-            '<div class="plan-shares">' + (s.fixedShares > 0 ? s.fixedShares + ' 股' : '不足1股') + '</div>' +
-            '<div class="plan-line">预算：$' + Math.round(s.fixedBudget).toLocaleString('en-US') + '</div>' +
-            '<div class="plan-line">实买：$' + Math.round(s.fixedCost).toLocaleString('en-US') + '（' + s.fixedActualPct.toFixed(1) + '%）</div>' +
-            fixedExtra +
-          '</div>';
+        const halfText = q.swingHalf15.shares !== null
+          ? '大涨拆半 15%：' + fmtUSD(q.swingHalf15.amt) + ' · ' + q.swingHalf15.shares + ' 股'
+          : '大涨拆半 15%：' + fmtUSD(q.swingHalf15.amt);
 
-        let riskCard = '';
-        let smartTip = '';
-
-        if (!s.hasStop) {
-          riskCard =
-            '<div class="plan-card plan-risk">' +
-              '<div class="plan-head"><span>以损定仓参考</span><span>2%风控</span></div>' +
-              '<div class="plan-line" style="margin-top:6px;">填入上方「' + stopName + ' ($)」即可自动测算缩仓参考。</div>' +
-            '</div>';
-        } else {
-          riskCard =
-            '<div class="plan-card plan-risk">' +
-              '<div class="plan-head"><span>以损定仓参考</span><span>2%风控</span></div>' +
-              '<div class="plan-shares">' + (s.riskShares > 0 ? s.riskShares + ' 股' : '不足1股') + '</div>' +
-              '<div class="plan-line">止损距离：-' + s.stopDistPct.toFixed(1) + '%</div>' +
-              '<div class="plan-line">建议仓位：<strong>' + s.riskTargetPct.toFixed(1) + '%</strong></div>' +
-              '<div class="plan-line">实买：$' + Math.round(s.riskCost).toLocaleString('en-US') + '（' + s.riskActualPct.toFixed(1) + '%）</div>' +
-            '</div>';
-
-          const hardStopLow = (s.stopRef * 0.98).toFixed(2);
-          const hardStopHigh = (s.stopRef * 0.99).toFixed(2);
-          const hardStopText = isBounce
-            ? ' 睡前必挂前低 $' + s.stopRef.toFixed(2) + ' 硬止损 + MA20 止盈单。'
-            : ' 睡前硬止损参考（红线下方 1%–2%）：$' + hardStopLow + ' ～ $' + hardStopHigh + '。';
-
-          if (s.fixedLossPct <= 2.0) {
-            smartTip = '<div class="plan-tip tip-ok">✅ 止损亏总资金 ≤ 2%（-' + s.stopDistPct.toFixed(1) + '%），按上限 ' + capPct + '% 买风险可控。' + hardStopText + '</div>';
-          } else {
-            smartTip = '<div class="plan-tip tip-warn">⚠️ 止损距离偏宽（-' + s.stopDistPct.toFixed(1) + '%），建议按 2% 风控缩仓至 ' + s.riskTargetPct.toFixed(1) + '%（' + s.riskShares + ' 股）。' + hardStopText + '</div>';
-          }
-        }
-
-        out.innerHTML = '<div class="compare-grid">' + fixedCard + riskCard + '</div>' + smartTip;
-      }
-
-      function updateUsStopRefDisplay() {
-        const out = document.getElementById('usStopRefOutput');
-        if (!out) return;
-
-        const red = parsePos(state.usInputs.dailyRedLine);
-        if (red === null) {
-          out.innerHTML = '<div style="margin-top:5px;font-size:11px;color:#64748B;">输入日线红线价 ($)，自动给出红线下方 1%～2% 的睡前条件止损参考价。</div>';
-          return;
-        }
-        const p1 = (red * 0.99).toFixed(2);
-        const p2 = (red * 0.98).toFixed(2);
-        out.innerHTML =
-          '<div class="stop-ref-grid">' +
-            '<div class="half-box sell-box">' +
-              '<span class="half-label">红线下方 1%（紧凑）</span>' +
-              '<span class="half-val">$' + p1 + '</span>' +
+        out.innerHTML = (
+          '<div class="qqq-tier-list">' +
+            '<div class="qqq-tier-row tier-core">' +
+              '<div class="qqq-tier-left">' +
+                '<span class="qqq-tier-name">50% 压舱底仓</span>' +
+                '<span class="qqq-tier-sub">长拿底仓，趋势破位不动</span>' +
+              '</div>' +
+              '<div class="qqq-tier-right">' +
+                '<span class="qqq-tier-amt">' + fmtUSD(q.core50.amt) + '</span>' +
+                shareHTML(q.core50) +
+              '</div>' +
             '</div>' +
-            '<div class="half-box">' +
-              '<span class="half-label">红线下方 2%（抗毛刺）</span>' +
-              '<span class="half-val">$' + p2 + '</span>' +
+            '<div class="qqq-tier-row tier-swing">' +
+              '<div class="qqq-tier-left">' +
+                '<span class="qqq-tier-name">30% 顺势波段仓</span>' +
+                '<span class="qqq-tier-sub">突破 / 顺风建仓</span>' +
+                '<span class="qqq-tier-half">' + halfText + '</span>' +
+              '</div>' +
+              '<div class="qqq-tier-right">' +
+                '<span class="qqq-tier-amt">' + fmtUSD(q.swing30.amt) + '</span>' +
+                shareHTML(q.swing30) +
+              '</div>' +
             '</div>' +
-          '</div>';
+            '<div class="qqq-tier-row tier-cash">' +
+              '<div class="qqq-tier-left">' +
+                '<span class="qqq-tier-name">20% 安全垫现金</span>' +
+                '<span class="qqq-tier-sub">常态常备美元现金（吃货基息）</span>' +
+              '</div>' +
+              '<div class="qqq-tier-right">' +
+                '<span class="qqq-tier-amt">' + fmtUSD(q.cash20.amt) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="qqq-tier-row tier-shot1">' +
+              '<div class="qqq-tier-left">' +
+                '<span class="qqq-tier-name">恐慌第一枪（25%）</span>' +
+                '<span class="qqq-tier-sub">极端恐慌首批抄底（总仓拉至 75%）</span>' +
+              '</div>' +
+              '<div class="qqq-tier-right">' +
+                '<span class="qqq-tier-amt">' + fmtUSD(q.shot1_25.amt) + '</span>' +
+                shareHTML(q.shot1_25) +
+              '</div>' +
+            '</div>' +
+            '<div class="qqq-tier-row tier-shot2">' +
+              '<div class="qqq-tier-left">' +
+                '<span class="qqq-tier-name">恐慌第二枪（25%）</span>' +
+                '<span class="qqq-tier-sub">二次踩踏 / 年线打满（总仓拉满 100%）</span>' +
+              '</div>' +
+              '<div class="qqq-tier-right">' +
+                '<span class="qqq-tier-amt">' + fmtUSD(q.shot2_25.amt) + '</span>' +
+                shareHTML(q.shot2_25) +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
       }
 
       function updateHalfSellDisplay() {
@@ -2592,6 +3075,9 @@
           '</div>';
       }
 
+      /* =======================================================================
+         Dynamic Verdict Bar (CN & US)
+         ======================================================================= */
       function updateVerdict() {
         const tab = getCurrentTab();
         verdictCard.className = 'verdict-card';
@@ -2603,84 +3089,90 @@
         }
 
         const g = computeGain();
-        const s = computeSizing();
+        const c = computeCnCombo();
         const h = computeHalfSell();
+        const limitPct = getCnGainLimit();
 
-        // CN Scenario A
+        // CN Scenario A: 当日首次翻红
         if (tab === 'A') {
-          const is1030 = state.subModeA === '1030';
-          const key = is1030 ? 'A_1030' : 'A_1450';
-          const rem = state.checks[key].filter(function (v) { return !v; }).length;
+          const rem = state.checks.CN_A.filter(function (v) { return !v; }).length;
 
-          if (is1030 && g.valid && g.pct >= 5 - 1e-9) {
+          if (g.valid && g.pct >= limitPct - 1e-9) {
             verdictCard.classList.add('state-veto');
             verdictBadge.textContent = '红线拦截';
-            verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ 5%';
-            verdictHeadline.textContent = '涨幅达 5%，放弃路径 A，严禁追高！';
-            verdictSub.textContent = '宁可踏空或等后续 1H 回踩，绝不在早盘追高被 T+1 锁死。';
+            verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ ' + limitPct + '%';
+            verdictHeadline.textContent = '涨幅触及 ' + limitPct + '% 红线（' + state.cnBoard + 'cm），放弃追高！';
+            verdictSub.textContent = '宁可踏空或等后续 1H 回踩，绝不在高位追涨。';
             return;
           }
-          if (!is1030 && g.valid && g.pct >= 6 - 1e-9) {
-            verdictCard.classList.add('state-warn');
-            verdictBadge.textContent = '14:50 停补补丁';
-            verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ 6%';
-            verdictHeadline.textContent = '涨幅达 6% 逼近涨停：停止当日补仓！';
-            verdictSub.textContent = '早盘已买 50% 自动转为日线底仓，余 50% 等后续 1H 回踩补入。';
+          if (c.hasValidStop && c.stopDistPct > 8 + 1e-9) {
+            verdictCard.classList.add('state-veto');
+            verdictBadge.textContent = '止损过宽 >8%';
+            verdictExtra.textContent = '止损 -' + c.stopDistPct.toFixed(1) + '%';
+            verdictHeadline.textContent = '现价距日线红线超 8%，建议放弃或按以损定仓大幅缩仓！';
+            verdictSub.textContent = '不扛宽止损硬买，等回踩靠近红线再考虑。';
             return;
           }
           if (rem > 0) {
             verdictBadge.textContent = '暂缓执行';
             verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = is1030 ? '勾完 10:30 全部条件后亮出买点指令' : '勾完 14:50 终审条件后亮出补仓指令';
-            verdictSub.textContent = '建议填入昨收与现价，自动校验涨幅红线。';
+            verdictHeadline.textContent = '勾完 4 项准入条件后亮出买点指令';
+            verdictSub.textContent = '主力推荐 14:50 尾盘确认买满 20%；缩量拉红无条件等 14:50。';
             return;
           }
 
           verdictCard.classList.add('state-buy');
-          if (is1030) {
-            verdictBadge.textContent = '通过 · 路径A先手';
-            if (s.ready && s.fixedHalf > 0) verdictExtra.textContent = '参考先买 ' + s.fixedHalf + ' 股';
-            verdictHeadline.textContent = '10:30 先买 50%（留 50% 等 14:50 终审）';
-            verdictSub.textContent = '若下午砸回红线下方收长上影，记住次日开盘 30 分钟反抽不过即速逃！';
-          } else {
-            verdictBadge.textContent = '通过 · 尾盘补齐';
-            if (s.ready && s.fixedHalf > 0) verdictExtra.textContent = '参考补齐 ' + s.fixedHalf + ' 股';
-            verdictHeadline.textContent = '14:50 补齐另 50%，凑成偶数手 5:5 结构';
-            verdictSub.textContent = '50% 日线底仓守 1D 红线，50% 滚仓响应 1H 报警。';
+          verdictBadge.textContent = '通过 · 首次翻红';
+          if (c.orderReady && c.fullShares > 0) {
+            verdictExtra.textContent = '满仓 ' + c.fullShares + '股 / 先手 ' + c.halfShares + '股';
           }
+          verdictHeadline.textContent = '14:50 尾盘稳住买满 20%（整点放量无上影可先 10%+10%）';
+          verdictSub.textContent = '9:30–10:29 绝不动手；若盘中先手后跳水砸破红线，次日早盘反抽不过即速逃。';
           return;
         }
 
-        // CN Scenario B
+        // CN Scenario B: 1H 二波
         if (tab === 'B') {
-          const rem = state.checks.B.filter(function (v) { return !v; }).length;
-          if (g.valid && g.pct >= 6 - 1e-9) {
+          const rem = state.checks.CN_B.filter(function (v) { return !v; }).length;
+          if (g.valid && g.pct >= limitPct - 1e-9) {
             verdictCard.classList.add('state-veto');
             verdictBadge.textContent = '红线拦截';
-            verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ 6%';
-            verdictHeadline.textContent = '涨幅达 6%，触发追高红线，放弃本次信号！';
+            verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ ' + limitPct + '%';
+            verdictHeadline.textContent = '涨幅触及 ' + limitPct + '% 红线（' + state.cnBoard + 'cm），放弃本次信号！';
             verdictSub.textContent = '宁可踏空不违纪，耐心等待下一次低吸机会。';
             return;
           }
+          if (c.hasValidStop && c.stopDistPct > 8 + 1e-9) {
+            verdictCard.classList.add('state-veto');
+            verdictBadge.textContent = '止损过宽 >8%';
+            verdictExtra.textContent = '止损 -' + c.stopDistPct.toFixed(1) + '%';
+            verdictHeadline.textContent = '距日线红线止损超 8%，建议放弃或按以损定仓缩仓！';
+            verdictSub.textContent = '仅当止损 ≤ 8%（激进买满需 ≤ 4%～5%）时执行路径 B。';
+            return;
+          }
           if (rem > 0) {
             verdictBadge.textContent = '暂缓执行';
             verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '完成全部 4 项 1H 二波核对后全额建仓';
-            verdictSub.textContent = '确认日线红线多头且站稳 MA20、1H 刚洗完盘并放量翻红。';
+            verdictHeadline.textContent = '完成全部 4 项 1H 二波准入核对后执行建仓';
+            verdictSub.textContent = '确认日线红线多头且站稳 MA20，1H 洗盘后放量翻红。';
             return;
           }
 
           verdictCard.classList.add('state-buy');
-          verdictBadge.textContent = '通过 · 全额建仓';
-          if (s.ready && s.fixedShares > 0) verdictExtra.textContent = '固定20%: ' + s.fixedShares + '股';
-          verdictHeadline.textContent = '全额建仓（买偶数手，5:5 拆分为底仓 + 1H 滚仓）';
-          verdictSub.textContent = '建仓后挂好 1H 报警，平时不盯盘，14:50 统一终审。';
+          verdictBadge.textContent = '通过 · 1H二波';
+          if (c.orderReady && c.fullShares > 0) {
+            verdictExtra.textContent = '满仓 ' + c.fullShares + '股 / 先手 ' + c.halfShares + '股';
+          }
+          verdictHeadline.textContent = '14:50 一次买满 20%；盘中整点默认先买 10%，14:50 不破再补 10%';
+          verdictSub.textContent = (c.hasValidStop && c.stopDistPct <= 5 + 1e-9)
+            ? '当前止损 ≤5%（极窄），若板块/大盘强共振 + 1H 倍量饱满，允许整点一次买满 20%。'
+            : '建仓后挂好 1H 报警，平时不盯盘，14:50 统一终审。';
           return;
         }
 
-        // CN Scenario C
+        // CN Scenario C: 1H 翻绿
         if (tab === 'C') {
-          const rem = state.checks.C.filter(function (v) { return !v; }).length;
+          const rem = state.checks.CN_C.filter(function (v) { return !v; }).length;
           if (rem > 0) {
             verdictBadge.textContent = '待确认';
             verdictHeadline.textContent = '确认 1H 收盘翻绿后执行对半卖出';
@@ -2695,9 +3187,9 @@
           return;
         }
 
-        // CN Scenario D
+        // CN Scenario D: 1H 再翻红
         if (tab === 'D') {
-          const rem = state.checks.D.filter(function (v) { return !v; }).length;
+          const rem = state.checks.CN_D.filter(function (v) { return !v; }).length;
           if (rem > 0) {
             verdictCard.classList.add('state-warn');
             verdictBadge.textContent = '闸门未全过';
@@ -2713,9 +3205,9 @@
           return;
         }
 
-        // CN Scenario E
+        // CN Scenario E: 日线翻绿
         if (tab === 'E') {
-          const rem = state.checks.E.filter(function (v) { return !v; }).length;
+          const rem = state.checks.CN_E.filter(function (v) { return !v; }).length;
           if (rem > 0) {
             verdictBadge.textContent = '14:50 终审';
             verdictHeadline.textContent = '确认 14:50 跌破日线红线后清仓离场';
@@ -2730,125 +3222,124 @@
       }
 
       function updateUsVerdict(tab) {
-        // US Tab A: 温和翻红（直接买）
+        const q = computeQqqTiers();
+
+        // US Tab A: 顺风与突破建仓 (+30%)
         if (tab === 'A') {
           const rem = state.checks.US_A.filter(function (v) { return !v; }).length;
-          const s = computeUsSizing(20);
           if (rem > 0) {
-            verdictBadge.textContent = '暂缓执行';
+            verdictBadge.textContent = '暂缓建仓';
             verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '勾完 4 项条件后于 22:45–23:15 直接买入';
-            verdictSub.textContent = '严禁白天夜盘 / 盘前下单；MA20 下方假翻红一律无视。';
+            verdictHeadline.textContent = '勾完 3 项真突破确认后，于 22:45–23:15 买回 30% 波段';
+            verdictSub.textContent = '缩量突破执行两日收盘确认法；若 22:45 低开跌回箱内立刻取消下单。';
             return;
           }
           verdictCard.classList.add('state-buy');
-          verdictBadge.textContent = '通过 · 路径A直接买';
-          if (s.ready && s.fixedShares > 0) {
-            verdictExtra.textContent = '20%: ' + s.fixedShares + '股 ($' + Math.round(s.fixedCost).toLocaleString('en-US') + ')';
+          verdictBadge.textContent = '通过 · 买回 30% 波段';
+          if (q.ready) {
+            verdictExtra.textContent = q.swing30.shares !== null
+              ? '30%: ' + fmtUSD(q.swing30.amt) + ' (' + q.swing30.shares + '股)'
+              : '30%: ' + fmtUSD(q.swing30.amt);
           }
-          verdictHeadline.textContent = '22:45–23:15 直接建仓 20% 科技龙头卫星仓';
-          verdictSub.textContent = '成交后立刻切到 Tab D，在日线红线下方 1%–2% 挂好硬止损单再睡觉。';
+          verdictHeadline.textContent = '22:45–23:15 买回 30% QQQ 波段，总仓恢复 80%！';
+          verdictSub.textContent = '若突破日罕见大涨 >2.5%～3%，拆成先买 15% + 回踩箱顶/MA20 不破再补 15%。';
           return;
         }
 
-        // US Tab B: 大阳/高开（挂单接回踩）
+        // US Tab B: 波段防守与假突破止损 (-30%)
         if (tab === 'B') {
-          const rem = state.checks.US_B.filter(function (v) { return !v; }).length;
-          const s = computeUsSizing(20);
-          if (rem > 0) {
-            verdictBadge.textContent = '待核对';
-            verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '严禁市价追高，挂好当日限价接回踩单';
-            verdictSub.textContent = '在昨日大阳线 50% 中点或 UT Bot 翻红转折价挂单，接不到直接放走。';
+          const fakeBreak = !!state.checks.US_B[0];
+          const trendBreak = !!state.checks.US_B[1];
+          if (!fakeBreak && !trendBreak) {
+            verdictBadge.textContent = '防守观察';
+            verdictHeadline.textContent = '未触发离场线，继续持有 80%（50% 底仓 + 30% 波段）';
+            verdictSub.textContent = '只认 RTH 日线收盘；盘中刺破箱顶尾盘拉回属良性回踩，不动。';
             return;
           }
-          verdictCard.classList.add('state-buy');
-          verdictBadge.textContent = '通过 · 挂单接回踩';
-          if (s.ready && s.fixedShares > 0) {
-            verdictExtra.textContent = '挂单: ' + s.fixedShares + '股 ($' + Math.round(s.fixedCost).toLocaleString('en-US') + ')';
+          if (fakeBreak) {
+            verdictCard.classList.add('state-sell');
+            verdictBadge.textContent = '假突破止损 · 撤 30%';
+            if (q.ready) verdictExtra.textContent = '撤出 ' + fmtUSD(q.swing30.amt);
+            verdictHeadline.textContent = '次晚 22:45 卖出 30% 波段，并立刻上移箱体上沿至假突破最高点！';
+            verdictSub.textContent = '50% 底仓一根毫毛不动；严禁在旧箱顶反复挨耳光。';
+            return;
           }
-          verdictHeadline.textContent = '限价买单已挂妥，关软件睡觉绝不追单';
-          verdictSub.textContent = '接不到直接放它走；若顺利成交，睡前补挂日线红线下方 1%–2% 硬止损单。';
+          verdictCard.classList.add('state-sell');
+          verdictBadge.textContent = '指标兜底 · 撤 30%';
+          if (q.ready) verdictExtra.textContent = '退守 50% 底仓 + 50% 现金';
+          verdictHeadline.textContent = '次晚 22:45 卖出 30% 波段仓，退守 50% 底仓 + 50% 现金！';
+          verdictSub.textContent = '只砍 30% 波段仓，50% 压舱底仓不动，现金吃息等待下一轮转强或深杀。';
           return;
         }
 
-        // US Tab C: 持仓锁利与避雷
+        // US Tab C: 横盘休眠与破位观望 (50% 守)
         if (tab === 'C') {
-          const c0 = !!state.checks.US_C[0];
-          const c1 = !!state.checks.US_C[1];
-          if (!c0 && !c1) {
-            verdictBadge.textContent = '持仓观察';
-            verdictHeadline.textContent = '未触发锁利 / 财报避雷，继续守日线趋势';
-            verdictSub.textContent = '浮盈 ≥ 15% 勾选第 1 项；遇财报且浮盈 < 10% 勾选第 2 项。';
-            return;
-          }
-          if (c0 && c1) {
-            verdictCard.classList.add('state-sell');
-            verdictBadge.textContent = '锁利 + 避雷';
-            verdictHeadline.textContent = '先止盈落袋一半，财报前视浮盈垫决定减半或清仓';
-            verdictSub.textContent = '绝不赌隔夜财报盲盒，保住利润优先。';
-            return;
-          }
-          if (c0) {
-            verdictCard.classList.add('state-sell');
-            verdictBadge.textContent = '浮盈锁利';
-            verdictExtra.textContent = '浮盈 ≥ 15%';
-            verdictHeadline.textContent = '手动止盈一半落袋，剩下一半继续守日线趋势';
-            verdictSub.textContent = '先把安全垫装进口袋，余仓继续挂好日线红线下方硬止损。';
-            return;
-          }
-          verdictCard.classList.add('state-warn');
-          verdictBadge.textContent = '财报避雷';
-          verdictExtra.textContent = '浮盈 < 10%';
-          verdictHeadline.textContent = '财报前一天主动减半或清仓，不赌隔夜盲盒！';
-          verdictSub.textContent = '无厚利润垫不抗财报跳空风险，等财报落地后再按规则评估。';
-          return;
-        }
-
-        // US Tab D: 止损与离场（硬止损试跑）
-        if (tab === 'D') {
-          const rem = state.checks.US_D.filter(function (v) { return !v; }).length;
-          const red = parsePos(state.usInputs.dailyRedLine);
-          if (red !== null) {
-            verdictExtra.textContent = '硬止损: $' + (red * 0.98).toFixed(2) + '–$' + (red * 0.99).toFixed(2);
-          }
-          if (rem > 0) {
-            verdictBadge.textContent = '待挂硬止损';
-            verdictHeadline.textContent = '睡前务必在日线红线下方 1%–2% 挂好条件止损单';
-            verdictSub.textContent = '买入等收盘，卖出挂硬单；严防半夜大绿柱与次日跳空。';
+          const brokeDown = !!state.checks.US_C[2];
+          if (brokeDown) {
+            verdictCard.classList.add('state-warn');
+            verdictBadge.textContent = '向下真破位 · 观望';
+            verdictExtra.textContent = '严禁接飞刀';
+            verdictHeadline.textContent = '一股不用卖！死拿 50% 现金等杀出深度后转入 Tab D';
+            verdictSub.textContent = '30% 波段已提前变现，绝不在破位第一脚急着抄底。';
             return;
           }
           verdictCard.classList.add('state-clear');
-          verdictBadge.textContent = '风控已落锁';
-          verdictHeadline.textContent = '硬止损已挂妥，安心睡觉不盯夜盘';
-          verdictSub.textContent = '若盘中被插针洗出但尾盘拉回多头，次日再评估接回。';
+          verdictBadge.textContent = '路子 A · 50% 守仓';
+          if (q.ready) verdictExtra.textContent = '底仓 ' + fmtUSD(q.core50.amt) + ' / 现金 ' + fmtUSD(q.core50.amt);
+          verdictHeadline.textContent = '波段关机休眠，锁定 50% QQQ 底仓 + 50% 美元现金吃息';
+          verdictSub.textContent = '放弃箱体内窄幅高抛低吸，静等向上真突破（Tab A）或极端恐慌（Tab D）。';
           return;
         }
 
-        // US Tab E: 超跌反弹（特例·≤10%）
-        if (tab === 'E') {
-          const rem = state.checks.US_E.filter(function (v) { return !v; }).length;
-          const s = computeUsSizing(10);
-          if (rem > 0) {
-            verdictCard.classList.add('state-warn');
-            verdictBadge.textContent = '特例慎入 · 暂缓';
-            verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '4 项超跌条件全满足后才可轻仓（≤10%）偷反弹';
-            verdictSub.textContent = 'MA20 下方属逆势特例：严禁幻想反转，严禁亏损补仓。';
+        // US Tab D: 极端恐慌两枪抄底 (75%→100%)
+        if (tab === 'D') {
+          const shot1 = !!state.checks.US_D[0];
+          const shot2 = !!state.checks.US_D[1];
+          const exitA = !!state.checks.US_D[2];
+          const exitB = !!state.checks.US_D[3];
+
+          if (exitA || exitB) {
+            verdictCard.classList.add('state-clear');
+            verdictBadge.textContent = 'MA20 机械撤退';
+            if (q.ready) verdictExtra.textContent = '先抽回 20%: ' + fmtUSD(q.cash20.amt);
+            verdictHeadline.textContent = '摸 MA20 无条件先抽回 20% 现金，余 30% 看站稳翻红决定去留！';
+            verdictSub.textContent = '放量站稳 MA20 且翻红转 30% 波段（回 80% 牛市）；撞线回落全抽回退守 50%。';
             return;
           }
-          verdictCard.classList.add('state-warn');
-          verdictBadge.textContent = '特例放行 · ≤10%';
-          if (s.ready && s.fixedShares > 0) {
-            verdictExtra.textContent = '上限10%: ' + s.fixedShares + '股 ($' + Math.round(s.fixedCost).toLocaleString('en-US') + ')';
+          if (shot2) {
+            verdictCard.classList.add('state-warn');
+            verdictBadge.textContent = '恐慌第二枪 · 100%';
+            if (q.ready) {
+              verdictExtra.textContent = q.shot2_25.shares !== null
+                ? '25%: ' + fmtUSD(q.shot2_25.amt) + ' (' + q.shot2_25.shares + '股)'
+                : '25%: ' + fmtUSD(q.shot2_25.amt);
+            }
+            verdictHeadline.textContent = '极端踩踏打光剩余 25% 现金（总仓拉满 100%），绑定 MA20 抽现！';
+            verdictSub.textContent = '反弹摸 MA20 或满 8%～10% 立即执行必做动作 A，先抽回 20% 现金。';
+            return;
           }
-          verdictHeadline.textContent = '轻仓偷反弹（严格 ≤10%），睡前必挂双向硬单！';
-          verdictSub.textContent = '前低硬止损 + MA20 附近止盈限价单缺一不可，到 MA20 必须落袋、绝不撤单。';
+          if (shot1) {
+            verdictCard.classList.add('state-warn');
+            verdictBadge.textContent = '恐慌第一枪 · 75%';
+            if (q.ready) {
+              verdictExtra.textContent = q.shot1_25.shares !== null
+                ? '25%: ' + fmtUSD(q.shot1_25.amt) + ' (' + q.shot1_25.shares + '股)'
+                : '25%: ' + fmtUSD(q.shot1_25.amt);
+            }
+            verdictHeadline.textContent = '次晚 22:45 打出第一枪 25%（总仓拉至 75%～80%），留第二枪防踩踏！';
+            verdictSub.textContent = '严禁一枪打满；反弹摸 MA20 无条件先抽回 20% 恐慌现金。';
+            return;
+          }
+
+          verdictCard.classList.add('state-warn');
+          verdictBadge.textContent = '恐慌待命 · 严禁追涨';
+          verdictHeadline.textContent = '等待 ≥8%～10% 回撤 + 放量止跌，分两枪抄底绝不一枪打满';
+          verdictSub.textContent = '若错过首日止跌、QQQ 已连涨靠近 MA20，全程观望绝不中途追买！';
         }
       }
 
       /* =======================================================================
-         Global Navigation, Market Switcher, Reset & Modal Wiring
+         Global Navigation, Market Switcher, QQQ Lookup, Reset & Modal Wiring
          ======================================================================= */
       marketButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -2861,8 +3352,28 @@
             renderStage();
             mainStage.scrollTop = 0;
             window.scrollTo(0, 0);
-            showToast(next === 'US' ? '已切换：美股 60/20/20' : '已切换：A股 1D+1H');
+            showToast(next === 'US' ? '已切换：美股 纯QQQ 三层仓位' : '已切换：A股 1D+1H');
           }
+        });
+      });
+
+      btnToggleQqqLookup.addEventListener('click', function () {
+        state.qqqLookupOpen = !state.qqqLookupOpen;
+        qqqLookupWrap.classList.toggle('open', state.qqqLookupOpen);
+        btnToggleQqqLookup.setAttribute('aria-expanded', String(state.qqqLookupOpen));
+      });
+
+      document.querySelectorAll('[data-jump-us]').forEach(function (item) {
+        item.addEventListener('click', function () {
+          const targetTab = item.getAttribute('data-jump-us');
+          state.activeTab.US = targetTab;
+          state.qqqLookupOpen = false;
+          qqqLookupWrap.classList.remove('open');
+          btnToggleQqqLookup.setAttribute('aria-expanded', 'false');
+          renderTabs();
+          renderStage();
+          mainStage.scrollTop = 0;
+          window.scrollTo(0, 0);
         });
       });
 
@@ -2882,39 +3393,26 @@
       document.getElementById('btnResetPage').addEventListener('click', function () {
         const tab = getCurrentTab();
         if (state.market === 'CN') {
-          if (tab === 'A') {
-            const key = state.subModeA === '1030' ? 'A_1030' : 'A_1450';
-            state.checks[key] = state.checks[key].map(function () { return false; });
+          const cnKey = 'CN_' + tab;
+          if (state.checks[cnKey]) {
+            state.checks[cnKey] = state.checks[cnKey].map(function () { return false; });
+          }
+          if (tab === 'A' || tab === 'B') {
             state.inputs.prevClose = '';
             state.inputs.currPrice = '';
             state.inputs.dailyRedLine = '';
-          } else if (tab === 'B') {
-            state.checks.B = state.checks.B.map(function () { return false; });
-            state.inputs.prevClose = '';
-            state.inputs.currPrice = '';
-            state.inputs.dailyRedLine = '';
+            state.inputs.targetPrice = '';
           } else if (tab === 'C') {
-            state.checks.C = [false];
             state.inputs.holdings = '';
-          } else if (tab === 'D') {
-            state.checks.D = [false, false, false];
-          } else if (tab === 'E') {
-            state.checks.E = [false];
           }
         } else {
           const usKey = 'US_' + tab;
           if (state.checks[usKey]) {
             state.checks[usKey] = state.checks[usKey].map(function () { return false; });
           }
-          if (tab === 'A' || tab === 'B' || tab === 'E') {
-            state.usInputs.currPrice = '';
-            state.usInputs.dailyRedLine = '';
-          } else if (tab === 'D') {
-            state.usInputs.dailyRedLine = '';
-          }
         }
         renderStage();
-        showToast('已重置本页勾选与临时输入');
+        showToast('已重置本页勾选');
       });
 
       function openModal(id) {
