@@ -2077,7 +2077,8 @@
           </div>
 
           <div class="sop-boundary-bar">
-            ⚠️ <strong>适用边界：</strong>专为高弹性科技主线核心中军设计（彻底排除银行与红利）；盘中严禁临时起意买池外票。
+            ⚠️ <strong>适用边界：</strong>专为高弹性科技主线核心中军设计（彻底排除银行与红利）；盘中严禁临时起意买池外票。<br />
+            🚨 <strong>看图防雷：</strong>先看黄线（日线 MA20）再看红线：只要现价跌破日线 MA20，即便日线 UT Bot 仍亮红线也视为高波动滞后假象，严禁介入。
           </div>
 
           <div class="sop-step-card" data-sop-idx="0" role="checkbox" aria-checked="false" tabindex="0">
@@ -2110,6 +2111,7 @@
             <ul class="sop-step-list">
               <li>• 优先 <strong>10cm 趋势中军</strong>或大成交额机构 <strong>20cm</strong>。</li>
               <li>• 往前翻 2 个月日线，<strong>一眼踢掉满屏长上影“避雷针”及暴脉冲“画门”神经刀</strong>。</li>
+              <li>• <strong>20cm 量化否决：</strong>20cm 若近 1 个月频繁出现<strong>单日振幅 &gt; 10% 暴涨暴跌</strong>或<strong>次日反包砸盘</strong>，直接一票否决（高 ATR 神经刀天生克制趋势止损）。</li>
               <li>• 严防把“板块涨它不涨”的<strong>掉队弱股</strong>误当成良性回调。</li>
             </ul>
           </div>
@@ -2653,6 +2655,9 @@
               '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
             '</button>' +
             '<div class="accordion-body">' +
+              '<div class="explain-box" style="border-left-color:var(--buy-accent);background:var(--buy-bg);color:var(--buy-dark);">' +
+                '🚨 <strong>看图防雷：</strong>先看黄线（日线 MA20）再看红线：只要现价跌破日线 MA20，即便日线 UT Bot 仍亮红线也视为高波动滞后假象，严禁介入。' +
+              '</div>' +
               '<div class="input-row-2" style="margin-top:8px;">' +
                 '<div class="input-group">' +
                   '<label for="inputTotalEquity">总资金 (¥)</label>' +
@@ -2818,7 +2823,8 @@
           } else if (tab === 'B') {
             html += (
               '<div class="us-notice-box notice-danger">' +
-                '🚨 <strong>高亮警示：</strong><span class="hl-num">9:30–10:29</span> 绝不买；<strong>买入成交后立刻关掉 1H 图，持仓期彻底禁用 1H。</strong>' +
+                '🚨 <strong>高亮警示：</strong><span class="hl-num">9:30–10:29</span> 绝不买；<strong>买入成交后立刻关掉 1H 图，持仓期彻底禁用 1H。</strong><br />' +
+                '⚠️ <strong>看图防雷：</strong>先看黄线（日线 <span class="hl-num">MA20</span>）再看红线：只要现价跌破日线 <span class="hl-num">MA20</span>，即便日线 <span class="hl-num">UT Bot</span> 仍亮红线也视为高波动滞后假象，严禁介入。' +
               '</div>'
             );
             html += (
