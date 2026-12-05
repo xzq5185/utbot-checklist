@@ -1276,6 +1276,302 @@
       color: var(--warn-dark);
     }
 
+    /* =========================================================================
+       A-Share V2.0 Four-Dimension Kit, Step Checklists & Scheme B Exit Cards
+       ========================================================================= */
+    .four-kit-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .four-kit-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: linear-gradient(90deg, #FFF1F0 0%, #FFFFFF 100%);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--buy-dark);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .four-kit-card.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .four-kit-body {
+      display: none;
+      padding: 7px 10px 9px 10px;
+      border-top: 1px solid var(--border-light);
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .four-kit-card.open .four-kit-body {
+      display: flex;
+    }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .kit-item {
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--buy-accent);
+      border-radius: var(--radius-sm);
+      background-color: #F8FAFC;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .kit-item.kit-ma { border-left-color: #D97706; }
+    .kit-item.kit-ut { border-left-color: #E53935; }
+    .kit-item.kit-chip { border-left-color: #7C3AED; }
+    .kit-item.kit-vol { border-left-color: #0284C7; }
+
+    .kit-item-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .step-group-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .step-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .step-group-sub {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin: 4px 0 2px 0;
+      line-height: 1.38;
+    }
+
+    .sub-accordion {
+      margin-top: 6px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .sub-acc-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background-color: #F1F5F9;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      text-align: left;
+    }
+
+    .sub-acc-body {
+      display: none;
+      padding: 7px 8px;
+      font-size: 11px;
+      line-height: 1.44;
+      color: #334155;
+      border-top: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+    }
+
+    .sub-accordion.open .sub-acc-body {
+      display: block;
+    }
+
+    .sub-accordion.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .chip-ref-item {
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background-color: #F8FAFC;
+      margin-bottom: 5px;
+    }
+
+    .chip-ref-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .ceiling-box {
+      margin-top: 8px;
+      padding: 8px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+    }
+
+    .ceiling-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--warn-dark);
+      margin-bottom: 4px;
+    }
+
+    .ceiling-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ceiling-price-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #B45309;
+    }
+
+    .ceiling-formula-note {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #78350F;
+    }
+
+    .ceiling-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .ceiling-status.st-ok {
+      background-color: var(--sell-bg);
+      color: var(--sell-dark);
+      border: 1px solid var(--sell-border);
+    }
+
+    .ceiling-status.st-over {
+      background-color: var(--buy-bg);
+      color: var(--buy-dark);
+      border: 1px solid var(--buy-border);
+    }
+
+    .ceiling-tips {
+      font-size: 11px;
+      line-height: 1.44;
+      color: #475569;
+      border-top: 1px dashed #FCD34D;
+      padding-top: 5px;
+    }
+
+    .scheme-b-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--sell-accent);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scheme-b-card.step-two {
+      border-left-color: var(--buy-accent);
+    }
+
+    .scheme-b-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .scheme-b-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .scheme-b-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .alarm-box-card {
+      background-color: var(--buy-bg);
+      border: 1px solid var(--buy-border);
+      border-left: 4px solid var(--buy-accent);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alarm-box-title {
+      margin: 0 0 5px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--buy-dark);
+    }
+
+    .alarm-item {
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .alarm-item:last-child {
+      margin-bottom: 0;
+    }
+
     /* Checklist Card */
     .checklist-card {
       background-color: var(--bg-card);
@@ -2015,53 +2311,53 @@
       </div>
 
       <!-- =================================================================
-           Modal 2: 祖训与熔断（V1.0 冻结版）
+           Modal 2: 祖训与熔断（A股 V2.0 四维共振实战版）
            ================================================================= -->
       <div class="modal-backdrop" id="modalRules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
         <div class="modal-sheet">
           <div class="modal-header">
-            <h2 class="modal-title" id="rulesTitle">祖训 / 熔断（V1.0 冻结版）</h2>
+            <h2 class="modal-title" id="rulesTitle">祖训 / 熔断（A股 V2.0 实战版）</h2>
             <button type="button" class="modal-close" data-close-modal="modalRules" aria-label="关闭">&times;</button>
           </div>
 
           <div class="regime-box">
             <p class="regime-title">
-              <span>🚦 大盘黄灯降档阀（跨牛熊保护）</span>
-              <span class="regime-sub">盯 创业板指 / 科创50 日线 MA20</span>
+              <span>🚦 大盘总温控（沪深300 / 中证1000 / 双创）</span>
+              <span class="regime-sub">盯 日线 MA20 方向</span>
             </p>
             <div class="regime-list">
               <div class="regime-row light-green">
-                🟢 <strong>绿灯（常态运行）：</strong>创业板指或科创 50 任一稳站日线 <strong>MA20 上方</strong> &rarr; 允许按 <strong>3&times;20%（上限 60%）</strong> 运行；<span class="hl-red">宁缺毋滥，没极品形态就空着，绝不强凑 3 只。</span>
+                🟢 <strong>绿灯（常态运行）：</strong>大盘与主线指数稳站日线 <strong>MA20 上方</strong> &rarr; 允许按单笔 <strong>20%</strong>、最多 3 只（上限 60%）运行；<span class="hl-red">宁缺毋滥，绝不强凑满仓。</span>
               </div>
               <div class="regime-row light-yellow">
-                🟡 <strong>黄灯（双创降档）：</strong>创业板指与科创 50 <strong>双双跌破日线 MA20 且受压</strong>时，持仓上限强制降档至 <strong>1&times;20%</strong>（80% 强制现金）。
+                🟡 <strong>黄灯（弱市降档）：</strong>沪深300 / 中证1000（或双创）压在日线 <strong>MA20 下方</strong>时，当前总仓位严格锁死在 <strong>20% ～ 40%</strong>（最多同时持 1～2 只最强中军）。
               </div>
               <div class="regime-row light-red">
-                🔴 <strong>红灯（空仓休眠）：</strong>黄灯降档期<strong>连续止损 2 笔</strong>强制 <strong>0% 空仓休眠</strong>，直到双创任一重新站稳 MA20。
+                🔴 <strong>红灯（空仓休眠）：</strong>黄灯降档期<strong>连续止损 2 笔</strong>强制 <strong>0% 空仓休眠</strong>，直到大盘重新站稳日线 MA20。
               </div>
             </div>
           </div>
 
-          <p class="modal-sec-title">核心标准与冻结铁律</p>
+          <p class="modal-sec-title">V2.0 核心标准与铁律</p>
           <div class="info-block blk-buy">
-            <p class="info-block-title">1. 核心参数与复权标准</p>
-            <p class="info-block-text">全程强制开启<strong>「前复权」</strong>；日线与 1H 统一参数 <strong>UT Bot (10, 2, false) + MA20</strong>；<strong>1H 仅作买点 B 一次性扳机，买完即关</strong>，持仓期彻底禁用 1H。</p>
+            <p class="info-block-title">1. 四维正交看盘铁律（封顶不再加指标）</p>
+            <p class="info-block-text">全程开启<strong>「前复权」</strong>；仅保留 <strong>MA20</strong> + <strong>UT Bot (10,2,false)</strong> + <strong>日线筹码峰 (480,88,1)</strong> + <strong>主力量能 (30,80,64)/VOL</strong>。<strong>切 1H 必须隐藏筹码峰</strong>，严禁在日线 MA20 下方抄底。</p>
           </div>
           <div class="info-block blk-warn">
-            <p class="info-block-title">2. 仓位总纲（宁缺毋滥）</p>
-            <p class="info-block-text">单笔固定 <strong>20%</strong>，最多 <strong>3 只（上限 60% + 常备 40% 现金）</strong>。<strong>宁缺毋滥，没极品形态就空着，绝不强凑 3 只。</strong></p>
+            <p class="info-block-title">2. 单票 20% 与同板块限额</p>
+            <p class="info-block-text">单笔固定 <strong>20%</strong>，同一细分板块或高度联动大类<strong>最多只持 1 只最强中军</strong>，不重复押注防共振扫损。</p>
           </div>
           <div class="info-block blk-buy">
-            <p class="info-block-title">3. 零滚仓与弹性止盈铁律</p>
-            <p class="info-block-text">买入后禁止按 1H 翻绿卖半再接回；浮盈 &lt; 8%～10% 且无放量长阴见顶时尽量不动手；安全垫后自主减半（10%）落袋，<strong>卖掉的一半永不接回</strong>。</p>
+            <p class="info-block-title">3. 正式定版止盈：方案 B（降维卖半 + 日线清仓）</p>
+            <p class="info-block-text">浮盈 &ge; 15%、高乖离(&gt;20%)+获利盘&gt;95%+发散、或撞老箱顶滞涨时切 1H 监控，<strong>1H UT Bot 翻绿果断卖半落袋</strong>；剩余底仓由<strong>日线 UT Bot 翻绿收盘无条件清零</strong>。</p>
           </div>
           <div class="info-block blk-warn">
             <p class="info-block-title">4. 同票冷静期（2 周熔断）</p>
             <p class="info-block-text">同一只票按日线规则<strong>连续止损 2 次</strong>，强制移出观察池冷静 <strong>2 周</strong>，绝不与同一只票死磕。</p>
           </div>
           <div class="info-block blk-sell">
-            <p class="info-block-title">5. V1.0 封版铁律（20 笔样本锁）</p>
-            <p class="info-block-text"><strong>本版为 V1.0 冻结版，实盘跑满 20 笔交易样本前禁止修改核心规则。</strong>执行期间只做机械记录与复盘，不因单笔盈亏临时改参数或加规则。</p>
+            <p class="info-block-title">5. 10 秒非技术面排雷铁律</p>
+            <p class="info-block-text">开仓前必须扫 F10 / 公告及 K 线底部 <code>E</code> 图标，确认未来 <strong>3～5 个交易日</strong>无财报/业绩预告、大额解禁、股东减持或监管问询。</p>
           </div>
         </div>
       </div>
@@ -2208,9 +2504,13 @@
       const state = {
         market: loadMarket(), // 'CN' | 'US'
         activeTab: { CN: 'A', US: 'A' },
-        cnBoard: '10', // '10' (<7%) | '20' (<10%)
+        cnBoard: '10', // '10' (<=7%) | '20' (<10%)
         qqqLookupOpen: false, // 默认折叠
         qqqCalcOpen: true,
+        fourKitOpen: true,
+        chipRefOpen: false,
+        chipRelaxOpen: false,
+        relayTipOpen: false,
         calcOpen: { CN_A: true, CN_B: true },
         inputs: {
           totalEquity: loadTotalEquity('CN'),
@@ -2226,8 +2526,9 @@
           qqqPrice: ''
         },
         checks: {
-          CN_A: [false, false, false, false],
-          CN_B: [false, false, false, false],
+          CN_AUDIT: [false, false, false, false, false, false, false, false, false, false],
+          CN_A: [false, false],
+          CN_B: [false, false],
           CN_C: [false, false, false],
           US_A: [false, false, false],
           US_B: [false, false],
@@ -2238,7 +2539,7 @@
 
       /* =======================================================================
          Scenario Definitions
-         - CN: A股纯个股闭环执行版 V1.0 (3 Tabs: A/B/C)
+         - CN: A股 V2.0 四维共振实战版 (3 Tabs: A/B/C)
          - US: 纯 QQQ 三层仓位 + 四状态闭环 (4 Tabs: A/B/C/D)
          ======================================================================= */
       const TAB_KEYS_CN = ['A', 'B', 'C'];
@@ -2248,42 +2549,38 @@
         A: {
           tabCode: 'A 首红20%',
           tabLabel: '日线首红',
-          title: 'A. 日线首红 (20%)',
-          desc: '不看 1H · 9:30–10:29 绝不买 · 等 14:50 稳住一次买入 20%',
+          title: 'A. 日线首红 (20%) · V2.0 四维共振',
+          desc: '不看 1H · 9:30–10:29 绝不买 · 当日涨幅 ≤7%（20cm <10%）· 14:50 一次买满 20%',
           time: '14:50 买满20%',
           theme: 'buy',
           items: [
-            '<span class="hl-warn">前置核对：</span>看盘软件已开<strong>「前复权」</strong>；所属主线行业 ETF 稳站日线 <span class="hl-num">MA20</span> 上方',
-            '<span class="hl-red">日线信号：</span>个股站稳日线 <span class="hl-num">MA20</span> 且日线 <span class="hl-num">UT Bot (10, 2, false)</span> <strong>首次翻红</strong>、温和放量',
-            '<span class="hl-warn">红线风控：</span>当日涨幅 <span class="hl-num">10cm &lt; 7%</span> / <span class="hl-num">20cm &lt; 10%</span>；现价距日线红线止损 <span class="hl-num">≤ 8%</span>',
-            '<span class="hl-red">尾盘执行：</span>已过 <span class="hl-num">14:50</span> 确认日线红线稳住、无长上影砸盘（若首红暴拉超线，强制放弃并转入 <span class="hl-num">Tab B</span> 观察）'
+            '<span class="hl-warn">前置核对：</span>已开<strong>「前复权」</strong>；日线 <span class="hl-num">UT Bot (10,2,false)</span> 首次翻红且站稳日线 <span class="hl-num">MA20</span>，当日涨幅 <span class="hl-num">≤ 7%</span>（20cm <span class="hl-num">&lt; 10%</span>）',
+            '<span class="hl-red">尾盘执行：</span>已过 <span class="hl-num">14:50</span> 确认日线红线稳住、无长上影砸盘（若首红暴拉超线或止损 <span class="hl-num">&gt; 8%</span>，强制放弃并转入 <span class="hl-num">Tab B</span> 等缩量回踩）'
           ]
         },
         B: {
           tabCode: 'B 二波20%',
           tabLabel: '1H回踩',
-          title: 'B. 1H 回踩二波 (20%)',
-          desc: '仅限日线首红后的第一次缩量回踩 · 买完即关 1H 图',
+          title: 'B. 1H 回踩二波 (20%) · V2.0 四维共振',
+          desc: '仅限日线首红后缩量回踩 · 严禁超过「最高买入价」· 买完即关 1H 图',
           time: '14:00 / 14:50',
           theme: 'buy',
           items: [
-            '<span class="hl-warn">适用前提：</span>错过首红（或首红暴拉放弃）；仅限日线首红后的<strong>「第一次」缩量回踩</strong>（回踩 MA5/MA10 或高位窄幅横盘），低点不破日线 <span class="hl-num">MA20</span> 与日线红线，回调期间无放量长阴砸盘',
-            '<span class="hl-warn">位置锁（防派发）：</span>进场时现价向上偏离日线 <span class="hl-num">MA20</span> 不超过 <strong><span class="hl-num">10%～12%</span></strong>（严防高位暴涨后山顶横盘派发伪装成窄止损）',
-            '<span class="hl-red">止损空间锁：</span><span class="hl-num">1H</span> 缩量翻绿洗盘后重新放量翻红时，现价距<strong>「日线」红线</strong>止损 <span class="hl-num">≤ 8%</span>（回调绿盘期间严禁左侧抄底）',
-            '<span class="hl-red">积极档执行：</span>已避开 <span class="hl-num">9:30–10:29</span>；按 <strong>14:00 先买 10% + 14:50 补 10%</strong>（或同时满足 ETF 红盘走强 + 13:00–14:00 倍量翻红 + 止损 <span class="hl-num">≤ 6%</span> 时 14:00 一步打满 20%）'
+            '<span class="hl-warn">回踩与位置锁：</span>仅限首红后缩量回踩且低点不破日线 <span class="hl-num">MA20</span> 与红线；现价未突破「<span class="hl-num">Tab B</span> 最高买入价」（止损 <span class="hl-num">≤ 8%</span>）且距 <span class="hl-num">MA20</span> 乖离 <span class="hl-num">≤ 12%</span>',
+            '<span class="hl-red">积极档执行：</span>已避开 <span class="hl-num">9:30–10:29</span>；<span class="hl-num">1H</span> 缩量绿盘拖低并在最高买入价以下翻红时，按 <span class="hl-num">14:00</span> 先 <span class="hl-num">10%</span> + <span class="hl-num">14:50</span> 补 <span class="hl-num">10%</span>（止损 <span class="hl-num">≤ 6%</span> 且强共振+倍量可一步打满 <span class="hl-num">20%</span>）'
           ]
         },
         C: {
-          tabCode: 'C 持仓离场',
-          tabLabel: '日线闭环',
-          title: 'C. 持仓与日线离场',
-          desc: '零滚仓铁律：买入后彻底屏蔽 1H，全权交由日线红线防守',
-          time: '14:50 终审',
+          tabCode: 'C 止盈逃顶',
+          tabLabel: '方案B闭环',
+          title: 'C. 止盈与逃顶执行（正式定版：方案 B）',
+          desc: '降维卖半 + 日线清仓 · 不猜最高点，两步机械锁住整段鱼身、杜绝 A 杀腰斩',
+          time: '方案B定稿',
           theme: 'sell',
           items: [
-            '<span class="hl-warn">零滚仓与不死磕：</span>买入后彻底屏蔽 <span class="hl-num">1H</span>，禁止按 <span class="hl-num">1H</span> 翻绿卖半再接回；日线红线不破允许中军蓄势，仅当 <strong>3 坑位（60%）已满且有明显更强新票急需腾坑位</strong>时才考虑换出最弱一只',
-            '<span class="hl-green">弹性止盈（只卖不接）：</span>浮盈 <span class="hl-num">&lt; 8%～10%</span> 且无放量长阴见顶时尽量不动手保盈亏比；拉开安全垫后撞强压滞涨 / 乖离 <span class="hl-num">MA20 &gt; 12%～15%</span> 可在 <span class="hl-num">14:50</span> 单向卖半（10%）落袋，<strong>卖掉的一半永不接回</strong>',
-            '<span class="hl-red">最终底线清仓：</span><span class="hl-num">14:50</span> 确认日线收盘有效跌破日线 <span class="hl-num">UT Bot</span> 红线（翻绿），无条件全仓清出（若最后 10 分钟尾盘砸穿，次日开盘或早盘反抽无力直接补刀离场，绝不侥幸硬扛）'
+            '<span class="hl-warn">【第一步 · 高位戒备】</span>已满足任意 1 条解锁条件（浮盈 <span class="hl-num">≥15%</span> / 乖离 <span class="hl-num">&gt;20%</span>+获利盘 <span class="hl-num">&gt;95%</span>+发散 / 撞老箱顶滞涨）：停止一切加仓，已切至 <span class="hl-num">1H</span> 监控',
+            '<span class="hl-green">【第一步 · 降维卖半】</span><span class="hl-num">1H</span> 级别 <span class="hl-num">UT Bot</span> 翻绿：已果断<strong>卖出一半</strong>落袋为安（卖掉的一半永不接回）',
+            '<span class="hl-red">【第二步 · 日线终结清底仓】</span>日线 <span class="hl-num">UT Bot</span> 正式翻绿弹出「卖出」：收盘<strong>无条件清零全部底仓</strong>，绝不幻想反弹'
           ]
         }
       };
@@ -2443,8 +2740,15 @@
         }
 
         const hasValidStop = price !== null && stopVal !== null && stopError === null && stopVal > 0 && stopVal < price;
+        const hasStopValOnly = stopVal !== null && stopError === null && stopVal > 0;
         const hasValidMa20 = price !== null && ma20Val !== null && ma20Error === null && ma20Val > 0;
         const hasValidTarget = price !== null && targetVal !== null && targetError === null && targetVal > price;
+
+        // Tab B Ceiling Price = Daily UT Bot Red Line / 0.92 (independent of currPrice)
+        let tabBCeilingPrice = null;
+        if (hasStopValOnly) {
+          tabBCeilingPrice = stopVal / 0.92;
+        }
 
         let ma20BiasPct = null;
         let ma20Over12 = false;
@@ -2533,6 +2837,8 @@
           ma20Error: ma20Error,
           targetError: targetError,
           hasValidStop: hasValidStop,
+          hasStopValOnly: hasStopValOnly,
+          tabBCeilingPrice: tabBCeilingPrice,
           hasValidMa20: hasValidMa20,
           hasValidTarget: hasValidTarget,
           ma20BiasPct: ma20BiasPct,
@@ -2641,7 +2947,140 @@
         );
       }
 
-      /* A-Share Upgraded Calculator HTML */
+      /* Module 1: Ultimate 4-Indicator Orthogonal Kit */
+      function buildFourKitCardHTML() {
+        const isOpen = !!state.fourKitOpen;
+        return (
+          '<div class="four-kit-card' + (isOpen ? ' open' : '') + '" id="fourKitCard">' +
+            '<button type="button" class="four-kit-trigger" id="btnToggleFourKit" aria-expanded="' + isOpen + '">' +
+              '<span>🎯 看盘终极四件套（正交四维 · 封顶不再加 MACD/KDJ/RSI）</span>' +
+              '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+            '</button>' +
+            '<div class="four-kit-body">' +
+              '<div class="kit-grid">' +
+                '<div class="kit-item kit-ma">' +
+                  '<div class="kit-item-title">1. 趋势方向｜MA20</div>' +
+                  '定多空方向与斜率；<strong>A股严禁在日线 MA20 下方开仓</strong>。' +
+                '</div>' +
+                '<div class="kit-item kit-ut">' +
+                  '<div class="kit-item-title">2. 止损执行｜UT Bot (10, 2, false)</div>' +
+                  '日线定趋势与硬止损位；<span class="hl-num">1H</span> 定缩量回踩接力点与高位锁利。' +
+                '</div>' +
+                '<div class="kit-item kit-chip">' +
+                  '<div class="kit-item-title">3. 空间成本｜筹码成本峰 (480, 88, 1)</div>' +
+                  '<strong>硬铁律：只看日线级别，切 1H 必须隐藏</strong>（1H 的 480 根仅回溯约半年，会导致高空套牢盘失真消失）。' +
+                '</div>' +
+                '<div class="kit-item kit-vol">' +
+                  '<div class="kit-item-title">4. 实时燃料｜主力量能意图 (30, 80, 64) / VOL</div>' +
+                  '看量柱高低对比为主，<strong>不迷信文字标签</strong>（绝不因出现“低位承接”而在 MA20 下方抄底）。' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* Module 2: Pre-Trade 4-Dimension Audit Checklist (Steps 1-4) */
+      function buildCnAuditChecklistHTML() {
+        const arr = state.checks.CN_AUDIT;
+        const doneCount = arr.filter(Boolean).length;
+        const totalCount = arr.length;
+
+        function auditRow(idx, htmlText) {
+          const checked = !!arr[idx];
+          return (
+            '<div class="check-item theme-buy' + (checked ? ' checked' : '') + '" data-check-key="CN_AUDIT" data-check-idx="' + idx + '" role="checkbox" aria-checked="' + checked + '" tabindex="0">' +
+              '<span class="check-box-ui">' + checkSvg() + '</span>' +
+              '<span class="check-text">' + htmlText + '</span>' +
+            '</div>'
+          );
+        }
+
+        function stepPill(indices) {
+          const d = indices.filter(function (i) { return !!arr[i]; }).length;
+          return '<span class="progress-pill">' + d + ' / ' + indices.length + '</span>';
+        }
+
+        const chipRefOpenCls = state.chipRefOpen ? ' open' : '';
+        const chipRelaxOpenCls = state.chipRelaxOpen ? ' open' : '';
+
+        return (
+          '<div class="step-group-card">' +
+            '<div class="step-group-head">' +
+              '<span class="step-group-title">🧪 开仓前四维体检（共 <span id="auditDoneCount">' + doneCount + '</span> / ' + totalCount + ' 项）</span>' +
+              '<button type="button" class="reset-mini-btn" id="btnResetAudit">重置全部勾选</button>' +
+            '</div>' +
+
+            '<!-- Step 1 -->' +
+            '<div style="margin-top:7px;">' +
+              '<div class="checklist-title-row">' +
+                '<span class="checklist-title">Step 1｜1～2 年全景辨股性（防僵尸筹码）</span>' +
+                stepPill([0]) +
+              '</div>' +
+              auditRow(0, '已缩小看 <strong>1～2 年全景</strong>：剔除反复画门插针股，且已手动标出历史大箱顶/平台压力位（防范 480 日窗口与均匀换手衰减导致的「老登股僵尸筹码隐身」盲区）。') +
+            '</div>' +
+
+            '<!-- Step 2 -->' +
+            '<div style="margin-top:7px;">' +
+              '<div class="checklist-title-row">' +
+                '<span class="checklist-title">Step 2｜日线筹码峰 3 秒快筛（仅在 UT Bot 翻红买点当天验收）</span>' +
+                stepPill([1, 2, 3, 4]) +
+              '</div>' +
+              '<p class="step-group-sub">⚠️ 验收时机：必须在 UT Bot 翻红买点当天验收，非绿线下跌途中。</p>' +
+              auditRow(1, '<strong>获利盘：</strong>处于 <span class="hl-num">50% ～ 85%</span> 黄金起爆区（<span class="hl-red">&lt; 50% 上方套牢重直接一票否决</span>；&gt; 95% 需区分低位防洗盘 vs 高位防派发）。') +
+              auditRow(2, '<strong>成本位置：</strong>现价站稳<strong>主峰（紫粉线）</strong>与<strong>平均成本（黄线）</strong>上方（实盘容错：获利盘过 50% + 站稳主峰 + 双集中度极窄 + 放量站上 MA20 时，距黄线仅差 1%～2% 可接受）。') +
+              auditRow(3, '<strong>双集中度：</strong>标准满足 <span class="hl-num">70% &lt; 10%</span> 且 <span class="hl-num">90% &lt; 15%</span>（若走「捞波段」放宽通道，需同时满足下方 3 条底线）。') +
+              auditRow(4, '<strong>形态合格：</strong>属于「真·低位密集单峰」或「下重上轻次级双峰」，且未出现“紧贴黄线/套牢峰下方连续 <span class="hl-num">2～3</span> 天缩量久攻不下”的脆弱形态。') +
+
+              '<div class="sub-accordion' + chipRefOpenCls + '" id="accChipRef">' +
+                '<button type="button" class="sub-acc-trigger" data-sub-acc="chipRefOpen" aria-expanded="' + (!!state.chipRefOpen) + '">' +
+                  '<span>📋 折叠卡 A｜四类筹码形态速查表</span>' +
+                  '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+                '</button>' +
+                '<div class="sub-acc-body">' +
+                  '<div class="chip-ref-item">🟢 <strong>真·低位密集单峰：</strong>唯一厚实红峰在脚下，<code>70% &lt; 10%</code> &amp; <code>90% &lt; 15%</code> &rarr; <strong>高优先级，等右侧点火</strong>。</div>' +
+                  '<div class="chip-ref-item">🔵 <strong>下重上轻次级双峰：</strong>主峰与黄线在脚下，双集中度达标，中间细腰由大阳线加速拉穿形成 &rarr; <strong>合格，按正常单峰对待</strong>。</div>' +
+                  '<div class="chip-ref-item">🟠 <strong>断层双峰（骆驼背）：</strong>中间裂出真空峡谷，头顶压着厚重青绿上峰 &rarr; <strong>禁追峡谷诱多反抽，等上峰熬没变单峰或巨量吞峰站稳后再看</strong>。</div>' +
+                  '<div class="chip-ref-item">🔴 <strong>伪单峰（长上尾）：</strong>上方拖长青绿尾巴，<code>90%</code> 飙至 <code>20%+</code> &rarr; <strong>默认剔除，仅符合「捞波段」放宽条件时例外</strong>。</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="sub-accordion' + chipRelaxOpenCls + '" id="accChipRelax">' +
+                '<button type="button" class="sub-acc-trigger" data-sub-acc="chipRelaxOpen" aria-expanded="' + (!!state.chipRelaxOpen) + '">' +
+                  '<span>🛟 折叠卡 B｜「捞波段」放宽 90% 集中度 3 条铁底线</span>' +
+                  '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+                '</button>' +
+                '<div class="sub-acc-body">' +
+                  '1. <strong><code>70% &lt; 10%</code> 绝不放宽</strong>（近处核心筹码必须统一）；<br />' +
+                  '2. <strong>高空尾巴必须又远又薄：</strong>悬在现价上方 <span class="hl-num">20%～30%</span> 以外且柱体纤薄，目标空间对止损的<strong>盈亏比必须 ≥ 2:1</strong>；<br />' +
+                  '3. <strong>止盈预期同步收紧：</strong>定位为吃中段波段鱼身，不幻想翻倍，近压即锁利。' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Step 3 -->' +
+            '<div style="margin-top:8px;">' +
+              '<div class="checklist-title-row">' +
+                '<span class="checklist-title">Step 3｜量价体检（突破要蓝柱，回踩要短灰柱）</span>' +
+                stepPill([5, 6]) +
+              '</div>' +
+              auditRow(5, '<strong>突破放量质量：</strong>突破时温和放大至 5 日均量 <span class="hl-num">1.3 ～ 2.5</span> 倍（若突破日砸出翻倍天量长阴/「高位抛压」，短线浮筹极重，严禁急接，必须等充分深洗）。') +
+              auditRow(6, '<strong>真缩量回撤验证：</strong>必须是<strong>先有放量突破</strong>，后回调量能<strong>直接腰斩（缩至突破量一半以下）</strong>；已排除“无放量突破的涨跌皆无量（弱反抽）”及“光脚大阴线平量阴杀”。') +
+            '</div>' +
+
+            '<!-- Step 4 -->' +
+            '<div style="margin-top:8px;">' +
+              '<div class="checklist-title-row">' +
+                '<span class="checklist-title">Step 4｜图外 3 道实战风控阀门</span>' +
+                stepPill([7, 8, 9]) +
+              '</div>' +
+              auditRow(7, '<strong>大盘总温控：</strong>已核对沪深300 / 中证1000；若大盘压在日线 <span class="hl-num">MA20</span> 下方，当前总仓位严格锁死在 <span class="hl-num">20% ～ 40%</span>（最多同时持 1～2 只）。') +
+              auditRow(8, '<strong>同板块限额：</strong>同一细分板块或高度联动大类，<strong>最多只持 1 只最强中军</strong>（不重复押注防共振扫损）。') +
+              auditRow(9, '<strong>10 秒非技术面排雷：</strong>已扫 F10 / 公告及 K 线底部 <code>E</code> 图标，确认未来 <span class="hl-num">3 ～ 5</span> 个交易日内无财报/业绩预告、大额解禁、股东减持或监管问询。') +
+            '</div>' +
+          '</div>'
+        );
+      }
       function buildCnComboCalcHTML(tabKey) {
         const calcKey = 'CN_' + tabKey;
         const isOpen = !!state.calcOpen[calcKey];
@@ -2674,21 +3113,30 @@
                   '<input type="number" id="inputCalcPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="如 42.10" value="' + escapeAttr(state.inputs.currPrice) + '" />' +
                 '</div>' +
                 '<div class="input-group">' +
-                  '<label for="inputRedLine">止损价 (日线红线)</label>' +
-                  '<input type="number" id="inputRedLine" class="num-input" inputmode="decimal" step="0.01" placeholder="如 39.20" value="' + escapeAttr(state.inputs.dailyRedLine) + '" />' +
+                  '<label for="inputRedLine">日线 UT Bot 红线价格 (止损价)</label>' +
+                  '<input type="number" id="inputRedLine" class="num-input" inputmode="decimal" step="0.01" placeholder="反算Tab B最高买入价" value="' + escapeAttr(state.inputs.dailyRedLine) + '" />' +
                 '</div>' +
               '</div>' +
               '<div class="input-row-2" style="margin-top:7px;">' +
                 '<div class="input-group">' +
                   '<label for="inputMa20Price">当前日线 MA20 价格 (选填)</label>' +
-                  '<input type="number" id="inputMa20Price" class="num-input" inputmode="decimal" step="0.01" placeholder="测算乖离防派发" value="' + escapeAttr(state.inputs.ma20Price) + '" />' +
+                  '<input type="number" id="inputMa20Price" class="num-input" inputmode="decimal" step="0.01" placeholder="测算乖离 ≤12%" value="' + escapeAttr(state.inputs.ma20Price) + '" />' +
                 '</div>' +
                 '<div class="input-group">' +
-                  '<label for="inputTargetPrice">目标价 (选填)</label>' +
+                  '<label for="inputTargetPrice">目标价 (选填 · 算盈亏比)</label>' +
                   '<input type="number" id="inputTargetPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="压力/前高" value="' + escapeAttr(state.inputs.targetPrice) + '" />' +
                 '</div>' +
               '</div>' +
               '<div id="sizingOutput"></div>' +
+              '<div class="sub-accordion' + (state.relayTipOpen ? ' open' : '') + '" id="accRelayTip" style="margin-top:8px;">' +
+                '<button type="button" class="sub-acc-trigger" data-sub-acc="relayTipOpen" aria-expanded="' + (!!state.relayTipOpen) + '">' +
+                  '<span>⚡ 小贴士｜高位中继票（空中加油 vs 高位派发）</span>' +
+                  '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+                '</button>' +
+                '<div class="sub-acc-body">' +
+                  '定位为<strong>次选高赔率战术单</strong>，仅在<strong>止损极窄（如 &lt; 5%）+ 回调极致缩量</strong>时观察，同样必须等 <strong>1H 翻红确认</strong>，且冲近前高若再爆天量滞涨果断撤退。' +
+                '</div>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
@@ -2746,9 +3194,9 @@
 
       function renderHeader() {
         const isUS = state.market === 'US';
-        appTitle.textContent = isUS ? 'UT Bot 纯 QQQ 三层仓位' : 'UT Bot A股 V1.0 闭环';
+        appTitle.textContent = isUS ? 'UT Bot 纯 QQQ 三层仓位' : 'A股 V2.0 四维共振实战版';
         badgePrimary.textContent = isUS ? '50底仓 · 30波段 · 20现金' : '3×20% + 40%现金';
-        badgeSecondary.textContent = isUS ? 'RTH 10, 2, false + MA20' : '前复权 10, 2, false';
+        badgeSecondary.textContent = isUS ? 'RTH 10, 2, false + MA20' : '前复权 · 正交四维';
         btnOpenScreener.style.display = isUS ? 'none' : '';
         btnOpenAlarm.style.display = isUS ? 'none' : '';
 
@@ -2811,14 +3259,16 @@
         );
 
         if (state.market === 'CN') {
+          html += buildFourKitCardHTML();
           if (tab === 'A') {
             html += (
               '<div class="us-notice-box notice-warn">' +
-                '⏰ <strong>执行动作：</strong>不看 <span class="hl-num">1H</span>；<span class="hl-num">9:30–10:29</span> 绝不买；统一等 <strong><span class="hl-num">14:50</span> 确认日线红线稳住、无长上影砸盘后一次性买入 <span class="hl-num">20%</span></strong>。若首红暴拉超线，强制放弃并转入 <strong><span class="hl-num">Tab B</span></strong> 观察。' +
+                '⏰ <strong>Tab A 执行动作：</strong>不看 <span class="hl-num">1H</span>；<span class="hl-num">9:30–10:29</span> 绝不买；统一等 <strong><span class="hl-num">14:50</span> 确认日线红线稳住、无长上影砸盘后一次性买入 <span class="hl-num">20%</span></strong>。若首红暴拉超线，强制放弃并转入 <strong><span class="hl-num">Tab B</span></strong> 观察。' +
               '</div>'
             );
             html += buildGainCardHTML();
-            html += buildChecklistHTML('CN_A', cfg.items, 'buy', '日线首红 · 闭环勾选');
+            html += buildCnAuditChecklistHTML();
+            html += buildChecklistHTML('CN_A', cfg.items, 'buy', 'Tab A 日线首红 · 触发执行勾选');
             html += buildCnComboCalcHTML('A');
           } else if (tab === 'B') {
             html += (
@@ -2835,20 +3285,47 @@
               '</div>'
             );
             html += buildGainCardHTML();
-            html += buildChecklistHTML('CN_B', cfg.items, 'buy', '1H 回踩二波 · 闭环勾选');
+            html += buildCnAuditChecklistHTML();
+            html += buildChecklistHTML('CN_B', cfg.items, 'buy', 'Tab B 1H 回踩二波 · 触发执行勾选');
             html += buildCnComboCalcHTML('B');
           } else if (tab === 'C') {
             html += (
-              '<div class="us-notice-box notice-sell">' +
-                '🔒 <strong>零滚仓铁律：</strong>买入后彻底屏蔽 <span class="hl-num">1H</span>，禁止中途按 <span class="hl-num">1H</span> 翻绿卖半再接回；<strong>卖掉的一半永不接回</strong>。' +
+              '<div class="scheme-b-card">' +
+                '<div class="scheme-b-head">' +
+                  '<h3 class="scheme-b-title">第一步｜高位戒备与降维卖半（锁定利润）</h3>' +
+                  '<span class="metric-tag tag-ok">不猜顶 · 锁鱼身</span>' +
+                '</div>' +
+                '<div class="plan-line"><strong>解锁条件（满足任意 1 条即刻触发）：</strong></div>' +
+                '<ol class="scheme-b-list">' +
+                  '<li>账面浮盈 <strong><span class="hl-num">≥ 15%</span></strong>；</li>' +
+                  '<li>出现<strong>高乖离（距 <span class="hl-num">MA20 &gt; 20%</span>）+ 获利盘 <span class="hl-num">&gt; 95%</span> + 高位筹码发散</strong>；</li>' +
+                  '<li>冲至全景图明确的历史老箱顶 / 大平台压力区且放量滞涨。</li>' +
+                '</ol>' +
+                '<div class="plan-tip tip-ok" style="margin-top:4px;">' +
+                  '⚡ <strong>机械动作：</strong>停止一切加仓，不猜顶提前清光，立刻切换至 <strong><span class="hl-num">1H</span> 周期</strong>监控；一旦 <strong><span class="hl-num">1H</span> 级别 <span class="hl-num">UT Bot</span> 翻绿</strong>，果断<strong>卖出一半</strong>落袋为安（卖掉的一半永不接回）。' +
+                '</div>' +
               '</div>'
             );
-            html += buildChecklistHTML('CN_C', cfg.items, 'sell', '持仓与日线离场 · 纪律核对');
             html += (
-              '<div class="us-notice-box notice-info">' +
-                '📌 <strong>取消硬性时间止损：</strong>只要日线红线不破、主线未死，允许中军股横盘蓄势；仅当 <strong>3 个坑位（60%）已满仓、且熟股池出现明显更强点火新票急需腾坑位</strong>时，才考虑主动换出横盘最弱的一只。' +
+              '<div class="scheme-b-card step-two">' +
+                '<div class="scheme-b-head">' +
+                  '<h3 class="scheme-b-title">第二步｜日线终结清底仓（防利润回吐与 A 杀）</h3>' +
+                  '<span class="metric-tag tag-danger">底仓零幻想</span>' +
+                '</div>' +
+                '<div class="plan-line">' +
+                  '剩余一半仓位全权交由<strong>日线趋势</strong>托管；只要<strong>日线 <span class="hl-num">UT Bot</span> 正式翻绿弹出「卖出」</strong>，收盘<strong>无条件清零全部底仓</strong>，绝不幻想反弹。' +
+                '</div>' +
               '</div>'
             );
+            html += (
+              '<div class="alarm-box-card">' +
+                '<p class="alarm-box-title">🚨 高位筹码大搬家｜3 大逃顶警报</p>' +
+                '<div class="alarm-item"><strong>警报 1：</strong>底部锁仓红峰肉眼缩水，高位鼓出青绿新峰，<strong>平均成本数日内急剧拉升</strong>；</div>' +
+                '<div class="alarm-item"><strong>警报 2：</strong>单根阴线即导致<strong>获利盘从 <span class="hl-num">95%+</span> 断崖跳水</strong>（如骤降 <span class="hl-num">15%～20%+</span>），说明山顶换手巨大且筹码极度脆弱；</div>' +
+                '<div class="alarm-item"><strong>警报 3：</strong>高乖离叠加<strong>宽幅巨震（单日高振幅 + 连续巨量）</strong>，属典型边拉边派发。</div>' +
+              '</div>'
+            );
+            html += buildChecklistHTML('CN_C', cfg.items, 'sell', '方案 B 执行阶段确认（点击记录）');
           }
         } else {
           // US Pure QQQ 4-State Closed Loop
@@ -2912,6 +3389,38 @@
          Bind Stage Events
          ======================================================================= */
       function bindStageEvents() {
+        // A-Share Four-Kit accordion
+        const btnToggleFourKit = document.getElementById('btnToggleFourKit');
+        const fourKitCard = document.getElementById('fourKitCard');
+        if (btnToggleFourKit && fourKitCard) {
+          btnToggleFourKit.addEventListener('click', function () {
+            state.fourKitOpen = !state.fourKitOpen;
+            fourKitCard.classList.toggle('open', state.fourKitOpen);
+            btnToggleFourKit.setAttribute('aria-expanded', String(state.fourKitOpen));
+          });
+        }
+
+        // Sub-accordions (Chip ref / Relax / High relay tip)
+        mainStage.querySelectorAll('[data-sub-acc]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const key = btn.getAttribute('data-sub-acc');
+            state[key] = !state[key];
+            const box = btn.closest('.sub-accordion');
+            if (box) box.classList.toggle('open', state[key]);
+            btn.setAttribute('aria-expanded', String(state[key]));
+          });
+        });
+
+        // Reset all audit checks button
+        const btnResetAudit = document.getElementById('btnResetAudit');
+        if (btnResetAudit) {
+          btnResetAudit.addEventListener('click', function () {
+            state.checks.CN_AUDIT = state.checks.CN_AUDIT.map(function () { return false; });
+            renderStage();
+            showToast('已重置四维体检全部勾选');
+          });
+        }
+
         // US QQQ quick calc accordion
         const btnToggleQqqCalc = document.getElementById('btnToggleQqqCalc');
         const qqqCalcCard = document.getElementById('qqqCalcCard');
@@ -2944,9 +3453,27 @@
             el.setAttribute('aria-checked', String(state.checks[key][idx]));
 
             const pill = document.getElementById('checkProgressPill');
-            if (pill) {
+            if (pill && key !== 'CN_AUDIT') {
               const arr = state.checks[key];
               pill.textContent = arr.filter(Boolean).length + ' / ' + arr.length;
+            }
+            if (key === 'CN_AUDIT') {
+              const cntEl = document.getElementById('auditDoneCount');
+              if (cntEl) cntEl.textContent = String(state.checks.CN_AUDIT.filter(Boolean).length);
+              // Update step pills without re-rendering whole stage
+              const groups = [
+                [0], [1, 2, 3, 4], [5, 6], [7, 8, 9]
+              ];
+              const stepCard = el.closest('.step-group-card');
+              if (stepCard) {
+                const pills = stepCard.querySelectorAll('.progress-pill');
+                groups.forEach(function (idxs, gIdx) {
+                  if (pills[gIdx]) {
+                    const done = idxs.filter(function (i) { return !!state.checks.CN_AUDIT[i]; }).length;
+                    pills[gIdx].textContent = done + ' / ' + idxs.length;
+                  }
+                });
+              }
             }
             updateVerdict();
           }
@@ -3131,10 +3658,43 @@
           html += '<div class="plan-tip tip-warn">⚠️ ' + c.targetError + '（目标价留空可自动倒推 1.5 / 2.0 / 3.0 盈亏比参考价）</div>';
         }
 
-        if (c.price === null && !c.stopError && !c.ma20Error && !c.targetError) {
-          html += '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">填入「现价 / 买入价」与「止损价（日线红线）」，自动输出止损空间、MA20 乖离、盈亏比及建议下单股数。</div>';
+        if (c.price === null && !c.hasStopValOnly && !c.stopError && !c.ma20Error && !c.targetError) {
+          html += '<div class="plan-tip" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">填入「日线 UT Bot 红线价格」即可反算 Tab B 最高买入价；再填「现价 / 买入价」自动输出止损空间、MA20 乖离、盈亏比及 20%/10% 下单股数。</div>';
           out.innerHTML = html;
           return;
+        }
+
+        // Tab B Ceiling Price Reverse Calculation: Daily Red Line / 0.92
+        if (c.hasStopValOnly && c.tabBCeilingPrice !== null) {
+          const ceil2 = c.tabBCeilingPrice.toFixed(2);
+          const ceil3 = c.tabBCeilingPrice.toFixed(3);
+          let ceilStatusHtml = '';
+          if (c.price !== null) {
+            if (c.price > c.tabBCeilingPrice + 1e-9) {
+              const overPct = ((c.price - c.tabBCeilingPrice) / c.tabBCeilingPrice) * 100;
+              ceilStatusHtml = '<div class="ceiling-status st-over">⛔ 当前现价 ¥' + c.price.toFixed(2) + ' 已超出天花板 +' + overPct.toFixed(2) + '%，止损必破 8%，坚决放弃不追！</div>';
+            } else {
+              const roomPct = ((c.tabBCeilingPrice - c.price) / c.price) * 100;
+              ceilStatusHtml = '<div class="ceiling-status st-ok">✅ 当前现价 ¥' + c.price.toFixed(2) + ' 位于天花板下方（尚有 +' + roomPct.toFixed(2) + '% 安全余量）</div>';
+            }
+          }
+          html += (
+            '<div class="ceiling-box">' +
+              '<div class="ceiling-head">' +
+                '<span>🚀 Tab B 最高买入天花板（日线红线 ÷ 0.92）</span>' +
+                '<span class="metric-tag tag-warn">硬红线 ≤8%</span>' +
+              '</div>' +
+              '<div class="ceiling-price-row">' +
+                '<span class="ceiling-price-val">¥' + ceil2 + ' <span style="font-size:11px;font-weight:700;color:#92400E;">(精确 ¥' + ceil3 + ')</span></span>' +
+                '<span class="ceiling-formula-note">超过此价止损必破 8%</span>' +
+              '</div>' +
+              ceilStatusHtml +
+              '<div class="ceiling-tips">' +
+                '• 严禁为贪当下止损窄在光脚大阴线时左侧接飞刀；健康缩量横盘会压缩 <strong>1H</strong> 波动率，自动把 <strong>1H</strong> 绿线拖低。<br />' +
+                '• 若 <strong>1H</strong> 绿线被拖低并在「最高买入价」以下翻红 &rarr; <strong style="color:var(--sell-dark);">果断按 Tab B 上车</strong>；若暴力高开 V 反拉穿「最高买入价」才翻红 &rarr; <strong style="color:var(--buy-dark);">坚决放弃不追</strong>。' +
+              '</div>' +
+            '</div>'
+          );
         }
 
         // MA20 Bias Warning (Optional MA20 input)
@@ -3389,54 +3949,59 @@
         const g = computeGain();
         const c = computeCnCombo();
         const limitPct = getCnGainLimit();
+        const auditRem = state.checks.CN_AUDIT.filter(function (v) { return !v; }).length;
 
         // CN Scenario A: 日线首红 (20%)
         if (tab === 'A') {
-          const rem = state.checks.CN_A.filter(function (v) { return !v; }).length;
+          const tabRem = state.checks.CN_A.filter(function (v) { return !v; }).length;
+          const totalRem = auditRem + tabRem;
 
           if (g.valid && g.pct >= limitPct - 1e-9) {
             verdictCard.classList.add('state-veto');
             verdictBadge.textContent = '红线拦截';
             verdictExtra.textContent = '+' + g.pct.toFixed(2) + '% ≥ ' + limitPct + '%';
             verdictHeadline.textContent = '首红暴拉超 ' + limitPct + '% 线（' + state.cnBoard + 'cm），强制放弃并转入 Tab B 观察！';
-            verdictSub.textContent = '不看 1H 抢跑，不追超线首红。';
+            verdictSub.textContent = '不看 1H 抢跑，等缩量回踩并在最高买入价以下翻红再看。';
             return;
           }
           if (c.hasValidStop && c.stopDistPct > 8 + 1e-9) {
             verdictCard.classList.add('state-veto');
             verdictBadge.textContent = '止损 >8% 拦截';
             verdictExtra.textContent = '止损 -' + c.stopDistPct.toFixed(1) + '%';
-            verdictHeadline.textContent = '现价距日线红线止损超 8%，强制放弃并转入 Tab B 观察！';
+            verdictHeadline.textContent = '拦截：现价距日线红线止损超 8%，强制放弃并转入 Tab B 观察！';
             verdictSub.textContent = '等日线红线爬升或缩量回踩压缩至 ≤ 8% 再评估买点 B。';
             return;
           }
-          if (rem > 0) {
-            verdictBadge.textContent = '暂缓执行';
-            verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '勾完 4 项核对后，等 14:50 确认稳住一次买入 20%';
-            verdictSub.textContent = '不看 1H；9:30–10:29 绝不买。';
+          if (totalRem > 0) {
+            verdictCard.classList.add('state-veto');
+            verdictBadge.textContent = '拦截 / 暂不入场';
+            verdictExtra.textContent = '体检差' + auditRem + '项 · 执行差' + tabRem + '项';
+            verdictHeadline.textContent = '四维体检或首红条件未全过（还差 ' + totalRem + ' 项），严禁提前入场！';
+            verdictSub.textContent = '任意硬红线未勾即拦截；全部通过后等 14:50 稳住一次买入 20%。';
             return;
           }
 
           verdictCard.classList.add('state-buy');
-          verdictBadge.textContent = '通过 · 日线首红 20%';
+          verdictBadge.textContent = '四维放行 · 首红 20%';
           if (c.orderReady && c.fullShares > 0) {
             verdictExtra.textContent = '20%满买: ' + c.fullShares + '股';
           }
-          verdictHeadline.textContent = '14:50 确认日线红线稳住、无长上影砸盘后一次性买入 20%！';
-          verdictSub.textContent = '买入后切到 Tab C 仅守日线红线，彻底屏蔽 1H。';
+          verdictHeadline.textContent = '四维共振全部通过！14:50 稳住无长上影砸盘后一次性买入 20%';
+          verdictSub.textContent = '买入后切到 Tab C 按方案 B 止盈逃顶（先切 1H 锁半、再交日线清底仓）。';
           return;
         }
 
         // CN Scenario B: 1H 回踩二波 (20%)
         if (tab === 'B') {
-          const rem = state.checks.CN_B.filter(function (v) { return !v; }).length;
+          const tabRem = state.checks.CN_B.filter(function (v) { return !v; }).length;
+          const totalRem = auditRem + tabRem;
+
           if (c.hasValidMa20 && c.ma20Over12) {
             verdictCard.classList.add('state-veto');
-            verdictBadge.textContent = '乖离 >12% 禁止';
+            verdictBadge.textContent = '乖离 >12% 拦截';
             verdictExtra.textContent = '乖离 +' + c.ma20BiasPct.toFixed(1) + '%';
             verdictHeadline.textContent = '乖离 > 12%，严防高位派发陷阱，禁止作为买点 B 介入！';
-            verdictSub.textContent = '进场时现价向上偏离日线 MA20 不得超过 10%～12%。';
+            verdictSub.textContent = '进场时现价向上偏离日线 MA20 不得超过 12%。';
             return;
           }
           if (g.valid && g.pct >= limitPct - 1e-9) {
@@ -3449,64 +4014,65 @@
           }
           if (c.hasValidStop && c.stopDistPct > 8 + 1e-9) {
             verdictCard.classList.add('state-veto');
-            verdictBadge.textContent = '止损 >8% 拦截';
+            verdictBadge.textContent = '超天花板 · 拦截';
             verdictExtra.textContent = '止损 -' + c.stopDistPct.toFixed(1) + '%';
-            verdictHeadline.textContent = '距日线红线止损超 8%，标红拦截禁止进场！';
-            verdictSub.textContent = '耐心等止损压缩至 ≤ 8%（一步打满需 ≤ 6%）且 1H 放量翻红。';
+            verdictHeadline.textContent = '现价超过 Tab B 最高买入价（止损 > 8%），坚决放弃不追！';
+            verdictSub.textContent = '等 1H 绿线被缩量横盘拖低并在最高买入价以下翻红再上车。';
             return;
           }
-          if (rem > 0) {
-            verdictBadge.textContent = '暂缓执行';
-            verdictExtra.textContent = '差 ' + rem + ' 项未勾';
-            verdictHeadline.textContent = '完成 4 项 1H 回踩二波核对后执行积极档建仓';
-            verdictSub.textContent = '9:30–10:29 绝不买；回调绿盘期间严禁左侧抄底。';
+          if (totalRem > 0) {
+            verdictCard.classList.add('state-veto');
+            verdictBadge.textContent = '拦截 / 暂不入场';
+            verdictExtra.textContent = '体检差' + auditRem + '项 · 执行差' + tabRem + '项';
+            verdictHeadline.textContent = '四维体检或买点 B 条件未全过（还差 ' + totalRem + ' 项），暂不入场！';
+            verdictSub.textContent = '9:30–10:29 绝不买；回调绿盘期间严禁左侧接飞刀。';
             return;
           }
 
           verdictCard.classList.add('state-buy');
-          verdictBadge.textContent = '通过 · 1H回踩二波';
+          verdictBadge.textContent = '四维放行 · 1H二波';
           if (c.orderReady && c.fullShares > 0) {
             verdictExtra.textContent = '满20%: ' + c.fullShares + '股 / 先10%: ' + c.halfShares + '股';
           }
           if (c.hasValidStop && c.stopDistPct <= 6 + 1e-9) {
-            verdictHeadline.textContent = '止损 ≤ 6% 满足缓冲！若 ETF 走强且 13–14 点倍量可 14:00 一步打满 20%';
+            verdictHeadline.textContent = '四维通过且止损 ≤ 6%！若 ETF 走强且 13–14 点倍量可 14:00 一步打满 20%';
             verdictSub.textContent = '否则默认 14:00 先买 10% + 14:50 补 10%；买完立刻关掉 1H 图！';
           } else {
-            verdictHeadline.textContent = '默认积极档：14:00 确认 1H 放量翻红先买 10%，14:50 未跳水补 10%';
-            verdictSub.textContent = '买入成交后立刻关掉 1H 图，持仓期彻底禁用 1H！';
+            verdictHeadline.textContent = '四维通过！默认积极档：14:00 确认 1H 放量翻红先买 10%，14:50 补 10%';
+            verdictSub.textContent = '买入成交后立刻关掉 1H 图，持仓期切到 Tab C 按方案 B 执行！';
           }
           return;
         }
 
-        // CN Scenario C: 持仓与日线离场
+        // CN Scenario C: 止盈与逃顶（正式定版：方案 B）
         if (tab === 'C') {
           const c0 = !!state.checks.CN_C[0];
           const c1 = !!state.checks.CN_C[1];
           const c2 = !!state.checks.CN_C[2];
           if (c2) {
             verdictCard.classList.add('state-clear');
-            verdictBadge.textContent = '日线破位 · 清仓';
-            verdictHeadline.textContent = '14:50 确认日线跌破红线（翻绿），无条件全仓清出！';
-            verdictSub.textContent = '若最后 10 分钟尾盘砸穿，次日开盘或早盘反抽无力直接补刀离场，绝不侥幸硬扛。';
+            verdictBadge.textContent = '第二步 · 清零底仓';
+            verdictHeadline.textContent = '日线 UT Bot 正式翻绿「卖出」，收盘无条件清零全部底仓！';
+            verdictSub.textContent = '绝不幻想反弹，机械完成本轮止盈/逃顶闭环，杜绝 A 杀腰斩。';
             return;
           }
           if (c1) {
             verdictCard.classList.add('state-sell');
-            verdictBadge.textContent = '弹性止盈 · 卖半';
-            verdictHeadline.textContent = '14:50 自主单向卖出半仓（10%）落袋，卖掉的一半永不接回！';
-            verdictSub.textContent = '剩余半仓全权交由日线红线博取主升浪，继续彻底屏蔽 1H。';
+            verdictBadge.textContent = '第一步 · 已卖半';
+            verdictHeadline.textContent = '1H UT Bot 翻绿已卖半落袋！剩余一半全权交由日线趋势托管';
+            verdictSub.textContent = '卖掉的一半永不接回；静待日线 UT Bot 翻绿收盘清零底仓。';
             return;
           }
           if (c0) {
             verdictCard.classList.add('state-warn');
-            verdictBadge.textContent = '持仓守日线';
-            verdictHeadline.textContent = '日线红线不破继续持有，彻底屏蔽 1H 波动！';
-            verdictSub.textContent = '无硬性时间止损；仅 3 坑位满仓且有更强点火新票急需腾坑位时才换出最弱一只。';
+            verdictBadge.textContent = '高位戒备 · 盯1H';
+            verdictHeadline.textContent = '已触发高位戒备！停止一切加仓，紧盯 1H UT Bot 翻绿信号';
+            verdictSub.textContent = '不猜顶提前清光，一旦 1H 翻绿立刻卖半落袋；同时留意筹码大搬家 3 大警报。';
             return;
           }
-          verdictBadge.textContent = '日线持仓闭环';
-          verdictHeadline.textContent = '买入后彻底屏蔽 1H，仅在 14:50 对照日线红线做离场/止盈决策';
-          verdictSub.textContent = '浮盈 < 8%～10% 且无极端长阴见顶时尽量不动手，保住盈亏比底线。';
+          verdictBadge.textContent = '方案 B · 趋势持仓';
+          verdictHeadline.textContent = '未触发高位戒备前稳守日线趋势；触发任一条件即切 1H 降维卖半';
+          verdictSub.textContent = '浮盈 ≥15%、高乖离(>20%)+获利盘>95%+发散、或撞老箱顶滞涨时解锁第一步。';
         }
       }
 
@@ -3641,7 +4207,7 @@
             renderStage();
             mainStage.scrollTop = 0;
             window.scrollTo(0, 0);
-            showToast(next === 'US' ? '已切换：美股 纯QQQ 三层仓位' : '已切换：A股 1D+1H');
+            showToast(next === 'US' ? '已切换：美股 纯QQQ 三层仓位' : '已切换：A股 V2.0 四维共振实战版');
           }
         });
       });
@@ -3687,6 +4253,7 @@
             state.checks[cnKey] = state.checks[cnKey].map(function () { return false; });
           }
           if (tab === 'A' || tab === 'B') {
+            state.checks.CN_AUDIT = state.checks.CN_AUDIT.map(function () { return false; });
             state.inputs.prevClose = '';
             state.inputs.currPrice = '';
             state.inputs.dailyRedLine = '';
