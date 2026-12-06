@@ -2148,6 +2148,283 @@
       line-height: 1.3;
     }
 
+    .pressure-note {
+      font-size: 10px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* Strictest 3-Ruler Ceiling Banner */
+    .strict-ceil-box {
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #F59E0B;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strict-ceil-box.ceil-over {
+      border-color: var(--buy-accent);
+      background: linear-gradient(180deg, #FFF1F0 0%, #FFFFFF 100%);
+    }
+
+    .strict-ceil-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .strict-ceil-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--warn-dark);
+    }
+
+    .strict-ceil-box.ceil-over .strict-ceil-label {
+      color: var(--buy-dark);
+    }
+
+    .strict-ceil-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      color: #B45309;
+      line-height: 1.1;
+    }
+
+    .strict-ceil-box.ceil-over .strict-ceil-val {
+      color: var(--buy-accent);
+    }
+
+    .strict-ceil-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .strict-ceil-reason {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .strict-ceil-box.ceil-over .strict-ceil-reason {
+      background-color: var(--buy-accent);
+      color: #FFFFFF;
+      border-color: var(--buy-accent);
+    }
+
+    .strict-ceil-sub {
+      font-size: 10px;
+      color: #64748B;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .rr-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rr-bar.rr-good {
+      background-color: var(--sell-bg);
+      border-color: var(--sell-border);
+      color: var(--sell-dark);
+    }
+
+    .rr-bar.rr-warn {
+      background-color: var(--buy-bg);
+      border-color: var(--buy-border);
+      color: var(--buy-dark);
+    }
+
+    .sniper-save-btn {
+      width: 100%;
+      appearance: none;
+      border: 1px solid #0284C7;
+      background: linear-gradient(90deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .sniper-save-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Sniper Card List */
+    .sniper-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sniper-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sniper-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sniper-clear-btn {
+      appearance: none;
+      border: 1px solid var(--border-med);
+      background-color: #F8FAFC;
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sniper-clear-btn.confirming {
+      background-color: var(--buy-accent);
+      border-color: var(--buy-accent);
+      color: #FFFFFF;
+    }
+
+    .sniper-empty {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .sniper-item {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid #0284C7;
+      border-radius: var(--radius-sm);
+      background-color: #F8FAFC;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sniper-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sniper-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .sniper-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sniper-mode-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+      white-space: nowrap;
+    }
+
+    .sniper-mode-tag.tag-mid {
+      background-color: var(--warn-bg);
+      color: var(--warn-dark);
+      border-color: var(--warn-border);
+    }
+
+    .sniper-ceil-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--buy-accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sniper-row-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sniper-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--text-sub);
+      min-width: 0;
+    }
+
+    .sniper-ops {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .sniper-op-btn {
+      appearance: none;
+      border: 1px solid var(--border-med);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .sniper-op-btn.op-del {
+      color: var(--buy-accent);
+      border-color: var(--buy-border);
+      background-color: var(--buy-bg);
+    }
+
     .punch-list {
       display: flex;
       flex-direction: column;
@@ -2804,6 +3081,24 @@
          ======================================================================= */
       const STORAGE_KEY_EQUITY_US = 'utbot_us_total_equity_v1';
       const STORAGE_KEY_MARKET = 'utbot_market_v1';
+      const STORAGE_KEY_SNIPER = 'utbot_cn_sniper_cards_v1';
+
+      function loadSniperCards() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_SNIPER);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveSniperCards(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY_SNIPER, JSON.stringify(list));
+        } catch (e) {}
+      }
 
       function loadTotalEquity(market) {
         if (market === 'US') {
@@ -2847,10 +3142,15 @@
         qqqLookupOpen: false,
         qqqCalcOpen: true,
         inputs: {
+          stockName: '',
           currPrice: '',
           dailyRedLine: '',
-          ma20Price: ''
+          ma20Price: '',
+          pressure: ''
         },
+        sniperCards: loadSniperCards(),
+        clearConfirmTimer: null,
+        clearConfirming: false,
         exitInputs: {
           cost: '',
           currPrice: '',
@@ -2998,19 +3298,37 @@
         return '$' + Math.round(num).toLocaleString('en-US');
       }
 
-      /* A-Share Minimalist Cockpit Calculator */
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatTodayShort() {
+        const d = new Date();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return mm + '-' + dd;
+      }
+
+      /* A-Share Minimalist Cockpit Calculator (with 3-Ruler Strictest Ceiling) */
       function computeCnCockpit() {
         const price = parsePos(state.inputs.currPrice);
         const red = parsePos(state.inputs.dailyRedLine);
         const ma20 = parsePos(state.inputs.ma20Price);
+        const pressure = parsePos(state.inputs.pressure);
 
         const priceRaw = String(state.inputs.currPrice || '').trim();
         const redRaw = String(state.inputs.dailyRedLine || '').trim();
         const ma20Raw = String(state.inputs.ma20Price || '').trim();
+        const pressureRaw = String(state.inputs.pressure || '').trim();
 
         const priceInvalid = priceRaw !== '' && price === null;
         const redInvalid = redRaw !== '' && red === null;
         const ma20Invalid = ma20Raw !== '' && ma20 === null;
+        const pressureInvalid = pressureRaw !== '' && pressure === null;
 
         // 1. Stop Rate = (price - red) / price * 100
         let stopRate = null;
@@ -3040,13 +3358,47 @@
           }
         }
 
-        // 3. Tab B Max Buy Price = red / 0.92
-        let tabBCeil = null;
+        // 3. 3-Ruler Strictest Ceiling Price
+        const ruler1 = red !== null ? red / 0.92 : null;      // 8% stop ceiling
+        const ruler2 = ma20 !== null ? ma20 * 1.12 : null;    // 12% bias ceiling
+        const pressureBelowRed = (pressure !== null && red !== null && pressure <= red);
+        const ruler3 = (pressure !== null && red !== null && pressure > red)
+          ? (pressure + 2 * red) / 3
+          : null; // Mid-term 2:1 R:R ceiling
+
+        const candidates = [];
+        if (ruler3 !== null) candidates.push({ val: ruler3, reason: '受中段2:1限制', key: 'r3' });
+        if (ruler1 !== null) candidates.push({ val: ruler1, reason: '受8%止损限制', key: 'r1' });
+        if (ruler2 !== null) candidates.push({ val: ruler2, reason: '受12%乖离限制', key: 'r2' });
+
+        let finalCeil = null;
+        let ceilReason = '';
         let ceilOver = false;
-        if (red !== null) {
-          tabBCeil = red / 0.92;
-          if (price !== null && price > tabBCeil + 1e-9) {
+        if (candidates.length > 0) {
+          let best = candidates[0];
+          for (let i = 1; i < candidates.length; i++) {
+            if (candidates[i].val < best.val - 1e-9) {
+              best = candidates[i];
+            }
+          }
+          finalCeil = best.val;
+          ceilReason = best.reason;
+          if (price !== null && price > finalCeil + 1e-9) {
             ceilOver = true;
+          }
+        }
+
+        // 4. R:R linkage when mid-term pressure is filled
+        let toPressurePct = null;
+        let rrRatio = null;
+        let rrState = 'none'; // 'none' | 'good' | 'low' | 'hit'
+        if (pressure !== null && price !== null) {
+          toPressurePct = ((pressure - price) / price) * 100;
+          if (pressure <= price) {
+            rrState = 'hit';
+          } else if (red !== null && price > red) {
+            rrRatio = (pressure - price) / (price - red);
+            rrState = rrRatio < 2.0 - 1e-9 ? 'low' : 'good';
           }
         }
 
@@ -3054,15 +3406,25 @@
           price: price,
           red: red,
           ma20: ma20,
+          pressure: pressure,
           priceInvalid: priceInvalid,
           redInvalid: redInvalid,
           ma20Invalid: ma20Invalid,
+          pressureInvalid: pressureInvalid,
+          pressureBelowRed: pressureBelowRed,
           stopRate: stopRate,
           stopState: stopState,
           biasRate: biasRate,
           biasState: biasState,
-          tabBCeil: tabBCeil,
-          ceilOver: ceilOver
+          ruler1: ruler1,
+          ruler2: ruler2,
+          ruler3: ruler3,
+          tabBCeil: finalCeil,
+          ceilReason: ceilReason,
+          ceilOver: ceilOver,
+          toPressurePct: toPressurePct,
+          rrRatio: rrRatio,
+          rrState: rrState
         };
       }
 
@@ -3181,11 +3543,17 @@
       function buildCnCockpitCalcHTML() {
         return (
           '<div class="cockpit-card">' +
-            '<div class="cockpit-inputs-3">' +
+            '<div class="input-row-2">' +
+              '<div class="input-group">' +
+                '<label for="inputCnStockName">股票名称 / 代码</label>' +
+                '<input type="text" id="inputCnStockName" class="num-input" style="font-family:inherit;font-size:12.5px;" placeholder="如 寒武纪 / 688256" value="' + escapeAttr(state.inputs.stockName) + '" />' +
+              '</div>' +
               '<div class="input-group">' +
                 '<label for="inputCnPrice">现价</label>' +
                 '<input type="number" id="inputCnPrice" class="num-input" inputmode="decimal" step="0.01" placeholder="如 42.10" value="' + escapeAttr(state.inputs.currPrice) + '" />' +
               '</div>' +
+            '</div>' +
+            '<div class="input-row-2">' +
               '<div class="input-group">' +
                 '<label for="inputCnRed">日线红线</label>' +
                 '<input type="number" id="inputCnRed" class="num-input" inputmode="decimal" step="0.01" placeholder="如 39.20" value="' + escapeAttr(state.inputs.dailyRedLine) + '" />' +
@@ -3195,12 +3563,76 @@
                 '<input type="number" id="inputCnMa20" class="num-input" inputmode="decimal" step="0.01" placeholder="如 38.50" value="' + escapeAttr(state.inputs.ma20Price) + '" />' +
               '</div>' +
             '</div>' +
-            '<div class="cockpit-results-3" id="cnCockpitResults">' +
+            '<div class="input-group">' +
+              '<label for="inputCnPressure">中段压力位（选填）</label>' +
+              '<input type="number" id="inputCnPressure" class="num-input" inputmode="decimal" step="0.01" placeholder="大趋势留空；填左上方最近反抽高点" value="' + escapeAttr(state.inputs.pressure) + '" />' +
+              '<span class="pressure-note">1年回撤≥20%填左上方最近反抽高点（保守取整）；大趋势留空</span>' +
+            '</div>' +
+            '<div class="strict-ceil-box" id="strictCeilBox">' +
+              '<div class="strict-ceil-top">' +
+                '<span class="strict-ceil-label">🎯 最终封顶价（三尺取严）</span>' +
+                '<span class="strict-ceil-val" id="valCeil">--</span>' +
+              '</div>' +
+              '<div class="strict-ceil-meta">' +
+                '<span class="strict-ceil-reason" id="tagCeil">待输入红线 / MA20</span>' +
+                '<span class="strict-ceil-sub" id="subCeilRulers">超价不追</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rr-bar" id="cnRrBar" style="display:none;"></div>' +
+            '<div class="cockpit-results-2" id="cnCockpitResults">' +
               '<div class="res-tile" id="tileStop"><span class="res-label">止损率 (≤8%)</span><span class="res-val" id="valStop">--</span><span class="res-tag" id="tagStop">待输入</span></div>' +
               '<div class="res-tile" id="tileBias"><span class="res-label">乖离率 (≤12%)</span><span class="res-val" id="valBias">--</span><span class="res-tag" id="tagBias">待输入</span></div>' +
-              '<div class="res-tile" id="tileCeil"><span class="res-label">Tab B 最高买价</span><span class="res-val" id="valCeil">--</span><span class="res-tag" id="tagCeil">超价不追</span></div>' +
             '</div>' +
+            '<button type="button" class="sniper-save-btn" id="btnSaveSniper">+ 存入狙击卡</button>' +
             '<p class="cockpit-hint">Tab A 首红涨幅 ≤7% · 盈亏比 ≥2:1 · 固定单笔 20%</p>' +
+          '</div>'
+        );
+      }
+
+      function buildCnSniperListHTML() {
+        const list = state.sniperCards || [];
+        let body = '';
+        if (list.length === 0) {
+          body = '<div class="sniper-empty">暂无狙击标的：填好股票名与封顶价后点击「+ 存入狙击卡」</div>';
+        } else {
+          for (let i = 0; i < list.length; i++) {
+            const c = list[i];
+            const hasPress = c.pressure !== null && c.pressure !== undefined && c.pressure !== '';
+            const modeTag = hasPress
+              ? '<span class="sniper-mode-tag tag-mid">中段 · 压' + escapeHTML(Number(c.pressure).toFixed(2)) + '</span>'
+              : '<span class="sniper-mode-tag">大趋势</span>';
+            const redText = c.red ? Number(c.red).toFixed(2) : '--';
+            const maText = c.ma20 ? Number(c.ma20).toFixed(2) : '--';
+            const ceilText = c.ceil ? Number(c.ceil).toFixed(2) : '--';
+            body += (
+              '<div class="sniper-item">' +
+                '<div class="sniper-row-top">' +
+                  '<div class="sniper-name-wrap">' +
+                    '<span class="sniper-name">' + escapeHTML(c.name) + '</span>' +
+                    modeTag +
+                  '</div>' +
+                  '<span class="sniper-ceil-val">封顶价 ' + ceilText + '</span>' +
+                '</div>' +
+                '<div class="sniper-row-bot">' +
+                  '<span class="sniper-meta">淘汰线(红线) ' + redText + ' · MA20 ' + maText + ' · ' + escapeHTML(c.date || '') + '</span>' +
+                  '<div class="sniper-ops">' +
+                    '<button type="button" class="sniper-op-btn" data-sniper-recalc="' + escapeAttr(c.id) + '">重算</button>' +
+                    '<button type="button" class="sniper-op-btn op-del" data-sniper-del="' + escapeAttr(c.id) + '">删除</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        }
+        return (
+          '<div class="sniper-section" id="sniperSection">' +
+            '<div class="sniper-head">' +
+              '<span class="sniper-title">🎯 明日狙击卡 (<span id="sniperCount">' + list.length + '</span>)</span>' +
+              (list.length > 0
+                ? '<button type="button" class="sniper-clear-btn' + (state.clearConfirming ? ' confirming' : '') + '" id="btnClearSniper">' + (state.clearConfirming ? '确认清空?' : '清空全部') + '</button>'
+                : '') +
+            '</div>' +
+            body +
           '</div>'
         );
       }
@@ -3354,6 +3786,7 @@
           if (tab === 'CALC') {
             html += buildCnCockpitCalcHTML();
             html += buildCnPunchHTML();
+            html += buildCnSniperListHTML();
           } else {
             html += buildCnExitCalcHTML();
             html += (
@@ -3447,11 +3880,18 @@
          Bind Stage Events
          ======================================================================= */
       function bindStageEvents() {
-        // CN 3 inputs
+        // CN inputs
+        const inName = document.getElementById('inputCnStockName');
         const inPrice = document.getElementById('inputCnPrice');
         const inRed = document.getElementById('inputCnRed');
         const inMa20 = document.getElementById('inputCnMa20');
+        const inPressure = document.getElementById('inputCnPressure');
 
+        if (inName) {
+          inName.addEventListener('input', function () {
+            state.inputs.stockName = inName.value;
+          });
+        }
         if (inPrice) {
           inPrice.addEventListener('input', function () {
             state.inputs.currPrice = inPrice.value;
@@ -3471,6 +3911,102 @@
             state.inputs.ma20Price = inMa20.value;
             updateCnCockpitDisplay();
             updateVerdict();
+          });
+        }
+        if (inPressure) {
+          inPressure.addEventListener('input', function () {
+            state.inputs.pressure = inPressure.value;
+            updateCnCockpitDisplay();
+            updateVerdict();
+          });
+        }
+
+        // Save to Sniper Card
+        const btnSaveSniper = document.getElementById('btnSaveSniper');
+        if (btnSaveSniper) {
+          btnSaveSniper.addEventListener('click', function () {
+            const name = String(state.inputs.stockName || '').trim();
+            const r = computeCnCockpit();
+            if (!name) {
+              showToast('请先填写股票名称 / 代码');
+              return;
+            }
+            if (r.tabBCeil === null) {
+              showToast('请先输入红线或 MA20 算出有效封顶价');
+              return;
+            }
+            if (r.pressureBelowRed) {
+              showToast('中段压力位须高于日线红线');
+              return;
+            }
+            const card = {
+              id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 6),
+              name: name,
+              ceil: Number(r.tabBCeil.toFixed(2)),
+              reason: r.ceilReason,
+              red: r.red,
+              ma20: r.ma20,
+              pressure: r.ruler3 !== null ? r.pressure : null,
+              date: formatTodayShort()
+            };
+            state.sniperCards.unshift(card);
+            saveSniperCards(state.sniperCards);
+            state.clearConfirming = false;
+            renderStage();
+            showToast('已存入明日狙击卡：' + name);
+          });
+        }
+
+        // Sniper List Actions: Recalc / Delete / Clear All (2-step confirm)
+        mainStage.querySelectorAll('[data-sniper-recalc]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-sniper-recalc');
+            const found = state.sniperCards.find(function (c) { return c.id === id; });
+            if (!found) return;
+            state.inputs.stockName = found.name || '';
+            state.inputs.dailyRedLine = found.red ? String(found.red) : '';
+            state.inputs.ma20Price = found.ma20 ? String(found.ma20) : '';
+            state.inputs.pressure = (found.pressure !== null && found.pressure !== undefined) ? String(found.pressure) : '';
+            renderStage();
+            mainStage.scrollTop = 0;
+            window.scrollTo(0, 0);
+            showToast('已回填「' + found.name + '」参数，可输入现价重算');
+          });
+        });
+
+        mainStage.querySelectorAll('[data-sniper-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-sniper-del');
+            state.sniperCards = state.sniperCards.filter(function (c) { return c.id !== id; });
+            saveSniperCards(state.sniperCards);
+            renderStage();
+            showToast('已删除该狙击卡');
+          });
+        });
+
+        const btnClearSniper = document.getElementById('btnClearSniper');
+        if (btnClearSniper) {
+          btnClearSniper.addEventListener('click', function () {
+            if (!state.clearConfirming) {
+              state.clearConfirming = true;
+              btnClearSniper.classList.add('confirming');
+              btnClearSniper.textContent = '确认清空?';
+              clearTimeout(state.clearConfirmTimer);
+              state.clearConfirmTimer = setTimeout(function () {
+                state.clearConfirming = false;
+                if (document.getElementById('btnClearSniper')) {
+                  btnClearSniper.classList.remove('confirming');
+                  btnClearSniper.textContent = '清空全部';
+                }
+              }, 3000);
+            } else {
+              clearTimeout(state.clearConfirmTimer);
+              state.clearConfirming = false;
+              state.sniperCards = [];
+              saveSniperCards(state.sniperCards);
+              renderStage();
+              showToast('已清空全部明日狙击卡');
+            }
           });
         }
 
@@ -3589,10 +4125,12 @@
         const tileBias = document.getElementById('tileBias');
         const valBias = document.getElementById('valBias');
         const tagBias = document.getElementById('tagBias');
-        const tileCeil = document.getElementById('tileCeil');
+        const ceilBox = document.getElementById('strictCeilBox');
         const valCeil = document.getElementById('valCeil');
         const tagCeil = document.getElementById('tagCeil');
-        if (!tileStop || !tileBias || !tileCeil) return;
+        const subCeil = document.getElementById('subCeilRulers');
+        const rrBar = document.getElementById('cnRrBar');
+        if (!tileStop || !tileBias || !ceilBox) return;
 
         const r = computeCnCockpit();
 
@@ -3634,19 +4172,52 @@
           tagBias.textContent = '红灯警示';
         }
 
-        // Tile 3: Tab B Max Buy Price
-        tileCeil.className = 'res-tile';
-        if (r.tabBCeil === null) {
+        // Strictest 3-Ruler Ceiling Banner
+        ceilBox.className = 'strict-ceil-box';
+        if (r.pressureBelowRed) {
+          valCeil.textContent = r.tabBCeil !== null ? r.tabBCeil.toFixed(2) : '--';
+          tagCeil.textContent = '压力位须高于红线';
+          subCeil.textContent = '中段尺未启用';
+        } else if (r.tabBCeil === null) {
           valCeil.textContent = '--';
-          tagCeil.textContent = r.redInvalid ? '红线须>0' : '超价不追';
-        } else if (r.ceilOver) {
-          tileCeil.classList.add('res-bad');
-          valCeil.textContent = r.tabBCeil.toFixed(2);
-          tagCeil.textContent = '已超天花板';
+          tagCeil.textContent = (r.redInvalid || r.ma20Invalid || r.pressureInvalid) ? '输入须>0' : '待输入红线 / MA20';
+          subCeil.textContent = '超价不追';
         } else {
-          tileCeil.classList.add('res-ceil');
           valCeil.textContent = r.tabBCeil.toFixed(2);
-          tagCeil.textContent = '超价不追';
+          if (r.ceilOver) {
+            ceilBox.classList.add('ceil-over');
+            tagCeil.textContent = '已超封顶 · ' + r.ceilReason;
+          } else {
+            tagCeil.textContent = r.ceilReason;
+          }
+          const parts = [];
+          if (r.ruler1 !== null) parts.push('止损' + r.ruler1.toFixed(2));
+          if (r.ruler2 !== null) parts.push('乖离' + r.ruler2.toFixed(2));
+          if (r.ruler3 !== null) parts.push('中段' + r.ruler3.toFixed(2));
+          subCeil.textContent = parts.join(' | ');
+        }
+
+        // R:R Linkage Bar when Mid-term Pressure is filled
+        if (rrBar) {
+          rrBar.className = 'rr-bar';
+          if (r.pressure !== null && r.price !== null) {
+            rrBar.style.display = 'flex';
+            const pctStr = (r.toPressurePct >= 0 ? '+' : '') + r.toPressurePct.toFixed(2) + '%';
+            if (r.rrState === 'hit') {
+              rrBar.classList.add('rr-warn');
+              rrBar.innerHTML = '<span>至压力位空间：' + pctStr + '</span><span>⚠️ 现价已触及/超过压力位</span>';
+            } else if (r.rrState === 'low') {
+              rrBar.classList.add('rr-warn');
+              rrBar.innerHTML = '<span>至压力位空间：' + pctStr + '</span><span>⚠️ 当前盈亏比 ' + r.rrRatio.toFixed(2) + ' : 1（赔率不足 2:1）</span>';
+            } else if (r.rrState === 'good') {
+              rrBar.classList.add('rr-good');
+              rrBar.innerHTML = '<span>至压力位空间：' + pctStr + '</span><span>✅ 当前盈亏比 ' + r.rrRatio.toFixed(2) + ' : 1</span>';
+            } else {
+              rrBar.innerHTML = '<span>至压力位空间：' + pctStr + '</span><span>填入红线算盈亏比</span>';
+            }
+          } else {
+            rrBar.style.display = 'none';
+          }
         }
       }
 
@@ -3851,6 +4422,14 @@
           verdictExtra.textContent = '乖离 +' + r.biasRate.toFixed(2) + '% > 12%';
           verdictHeadline.textContent = '乖离超标警示';
           verdictSub.textContent = '距日线 MA20 > 12%，严防高位派发陷阱。';
+          return;
+        }
+        if (r.rrState === 'low' || r.rrState === 'hit') {
+          verdictCard.classList.add('state-veto');
+          verdictBadge.textContent = '赔率不足 2:1';
+          verdictExtra.textContent = r.rrState === 'hit' ? '已触压力位' : ('盈亏比 ' + r.rrRatio.toFixed(2) + ':1');
+          verdictHeadline.textContent = '赔率不足 2:1，严禁在封顶价上方追高！';
+          verdictSub.textContent = '当前受中段2:1限制（封顶价 ' + r.tabBCeil.toFixed(2) + '），等回落后再看。';
           return;
         }
 
@@ -4058,9 +4637,11 @@
             renderStage();
             showToast('已重置持仓监控输入');
           } else {
+            state.inputs.stockName = '';
             state.inputs.currPrice = '';
             state.inputs.dailyRedLine = '';
             state.inputs.ma20Price = '';
+            state.inputs.pressure = '';
             state.checks.CN_PUNCH = [false, false, false, false];
             renderStage();
             showToast('已重置输入与打卡');
