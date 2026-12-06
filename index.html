@@ -2149,10 +2149,24 @@
     }
 
     .pressure-note {
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--text-sub);
-      line-height: 1.35;
+      white-space: normal;
+      line-height: 1.4;
       margin-top: 2px;
+    }
+
+    .pressure-near-warn {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: normal;
+      color: var(--warn-dark);
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
     }
 
     /* Strictest 3-Ruler Ceiling Banner */
@@ -3388,7 +3402,7 @@
           }
         }
 
-        // 4. R:R linkage when mid-term pressure is filled
+        // 4. R:R linkage & near-pressure warning when mid-term pressure is filled
         let toPressurePct = null;
         let rrRatio = null;
         let rrState = 'none'; // 'none' | 'good' | 'low' | 'hit'
@@ -3402,6 +3416,11 @@
           }
         }
 
+        const pressureNearWarn = pressure !== null && (
+          (red !== null && pressure <= red * 1.15 + 1e-9) ||
+          (price !== null && ((pressure - price) / price) < 0.10 - 1e-9)
+        );
+
         return {
           price: price,
           red: red,
@@ -3412,6 +3431,7 @@
           ma20Invalid: ma20Invalid,
           pressureInvalid: pressureInvalid,
           pressureBelowRed: pressureBelowRed,
+          pressureNearWarn: pressureNearWarn,
           stopRate: stopRate,
           stopState: stopState,
           biasRate: biasRate,
@@ -3565,8 +3585,8 @@
             '</div>' +
             '<div class="input-group">' +
               '<label for="inputCnPressure">中段压力位（选填）</label>' +
-              '<input type="number" id="inputCnPressure" class="num-input" inputmode="decimal" step="0.01" placeholder="大趋势留空；填左上方最近反抽高点" value="' + escapeAttr(state.inputs.pressure) + '" />' +
-              '<span class="pressure-note">1年回撤≥20%填左上方最近反抽高点（保守取整）；大趋势留空</span>' +
+              '<input type="number" id="inputCnPressure" class="num-input" inputmode="decimal" step="0.01" placeholder="大趋势留空；填1~2年历史大平台" value="' + escapeAttr(state.inputs.pressure) + '" />' +
+              '<span class="pressure-note">仅填1~2年全景大平台（高于现箱顶15%+）；近处箱顶颈线不填，大趋势留空</span>' +
             '</div>' +
             '<div class="strict-ceil-box" id="strictCeilBox">' +
               '<div class="strict-ceil-top">' +
@@ -3579,6 +3599,7 @@
               '</div>' +
             '</div>' +
             '<div class="rr-bar" id="cnRrBar" style="display:none;"></div>' +
+            '<div class="pressure-near-warn" id="cnPressureNearWarn">⚠️ 距现价偏近：若只是脚边箱顶颈线请留空，此处仅填1~2年历史大平台</div>' +
             '<div class="cockpit-results-2" id="cnCockpitResults">' +
               '<div class="res-tile" id="tileStop"><span class="res-label">止损率 (≤8%)</span><span class="res-val" id="valStop">--</span><span class="res-tag" id="tagStop">待输入</span></div>' +
               '<div class="res-tile" id="tileBias"><span class="res-label">乖离率 (≤12%)</span><span class="res-val" id="valBias">--</span><span class="res-tag" id="tagBias">待输入</span></div>' +
@@ -4130,6 +4151,7 @@
         const tagCeil = document.getElementById('tagCeil');
         const subCeil = document.getElementById('subCeilRulers');
         const rrBar = document.getElementById('cnRrBar');
+        const nearWarnEl = document.getElementById('cnPressureNearWarn');
         if (!tileStop || !tileBias || !ceilBox) return;
 
         const r = computeCnCockpit();
@@ -4218,6 +4240,10 @@
           } else {
             rrBar.style.display = 'none';
           }
+        }
+
+        if (nearWarnEl) {
+          nearWarnEl.style.display = r.pressureNearWarn ? 'block' : 'none';
         }
       }
 
